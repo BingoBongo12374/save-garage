@@ -55,12 +55,18 @@ SKIP = {w: '%s’s look was written, but without the game’s drawing data for i
 NOW_WARN = 'Written without the game’s drawing data'
 # 1.58.0's write of the four confirmed looks on test_mandysave_157's synthetic save (sha256, first 16 hex digits),
 # every part: the tag fix and the new rules must leave these byte for byte
-# 1.62.0 (vickihair-162): Vicki's whole look and hair part changed on purpose: the bun's cache entry 49ac91c5 is
-# written with tint 255 instead of the working save's fixed 0 (charlooks HAIR_TINT); every other part is unchanged
+# 1.62.0 (vickihair-162): Vicki's whole look and hair part changed on purpose: the bun's cache entry 49ac91c5 was
+# written with tint 255 instead of the working save's fixed 0 (charlooks HAIR_TINT); every other part is unchanged.
+# 1.64.0 (vickihair-164, commit d21325b2): that tint-255 theory was WRONG. The bun's own entry holds Vicki's real
+# magenta-over-black two-tone, which only draws at its confirmed tint 0 (SARC0007's own bytes); tint 255 made the game
+# override it with Light Blonde, so she came out blonde with no tattoos. HAIR_TINT is now empty, so the bun is written
+# at its own tint 0 again, byte-identical to the confirmed save. The same two hashes moved back: the whole look
+# a943e3983d836ea4 -> dcabbac77d96fad5 and the hair part 37fedc72198f2586 -> 76ee31c3d193036b; face, body and outfit
+# stand. This is a pure correction back to SARC0007, proven by charlooksworn: ALL_CACHE['49ac91c5'] is that save's bytes.
 CONFIRMED = {
     ('mandy', None): 'd322b0999ed014bd', ('mandy', 'face'): '0f01492ec04a7007', ('mandy', 'hair'): '89f8a360df0e8842',
     ('mandy', 'body'): '9ac7d20d504baf84', ('mandy', 'outfit'): 'b0b1fdf5a9758f6d',
-    ('vicki', None): 'a943e3983d836ea4', ('vicki', 'face'): '99cd69239ab7a2b6', ('vicki', 'hair'): '37fedc72198f2586',
+    ('vicki', None): 'dcabbac77d96fad5', ('vicki', 'face'): '99cd69239ab7a2b6', ('vicki', 'hair'): '76ee31c3d193036b',
     ('vicki', 'body'): '9c37e0114c1a5b1f', ('vicki', 'outfit'): '07be4935edeb7de8',   # 1.63.0 vicki1to1 + 1.63.1 vickibody: body + whole
     ('tal_sr', None): '9a4c9eb2bbabf3b6', ('tal_sr', 'face'): '0c8c1e05259d5752', ('tal_sr', 'hair'): 'c5e2f2279c2c8c99',
     ('tal_sr', 'body'): '7651e12722f1d3b3', ('tal_sr', 'outfit'): '3530c040212e9442',
@@ -136,7 +142,11 @@ class OwnSkin(unittest.TestCase):
         upper-body skin c4a50ff5 to match the full-body Vicki save, so those two hashes moved; the others stand.
         1.63.1 (vickibody) moved the same two hashes again: the Vicki body now also writes the three body kits the
         confirmed save SARC0007 holds that the generator cannot tag (LOOK_BODY_EXTRA: shape control 4f23a9d1 and the
-        further controls dd500b66, 1da907af). face, hair and outfit are untouched."""
+        further controls dd500b66, 1da907af). face, hair and outfit are untouched.
+        1.64.0 (vickihair-164, commit d21325b2) moved the Vicki whole-look and hair hashes once more, this time back:
+        the 1.62.0 tint-255 theory was wrong, so HAIR_TINT is now empty and the bun 49ac91c5 is written at its own
+        tint 0 again, byte-identical to SARC0007. whole a943e3983d836ea4 -> dcabbac77d96fad5, hair
+        37fedc72198f2586 -> 76ee31c3d193036b; face, body and outfit stand."""
         b = MS.save()
         own = L.read(b)['characters']['lucia']['own']
         for (pid, part), want in sorted(CONFIRMED.items(), key=str):
