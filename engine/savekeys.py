@@ -63,6 +63,7 @@ SECTION_NAMES = {
     0xe9bcf3c7: 'ScriptHeist',
     0xec2a7ce9: 'ScriptInitialSpawn',
     0xf0e30b1d: 'ScriptTutorials',
+    0xf3401149: 'NonInteractiveEvents',
     0xf3b0a9d2: 'InGameMedia',
     0xf74954e3: 'ScriptPlayerCharacterSchedule',
     0xf7b54200: 'ScriptMediaDisplay',
