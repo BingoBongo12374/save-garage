@@ -10530,5 +10530,6 @@
 "Colour themes change the Dark theme, so they show while Dark is in use.": "Farbschemas ändern das Design Dunkel und sind daher nur zu sehen, solange Dunkel aktiv ist.",
 "High contrast is on under Colours, so its own colours are in use.": "Hoher Kontrast ist unter Farben eingeschaltet, daher werden dessen eigene Farben verwendet.",
 "Some colours were adjusted so text stays readable.": "Einige Farben wurden angepasst, damit Text lesbar bleibt.",
-"Also on the police spec": "Auch auf Polizei-Spec"
+"Also on the police spec": "Auch auf Polizei-Spec",
+"Unique Playlists is the same: the game unlocks its tab in the Collections menu only once you scan one of its posters in the game. Save Garage can set the line to done but can’t set that poster scan, so the Unique Playlists tab can stay locked until you scan a poster in the game.": "Mit verschiedenen Playlists ist es genauso: Das Spiel schaltet ihren Reiter im Sammlungen-Menü erst frei, wenn du eines ihrer Poster im Spiel scannst. Save Garage kann die Zeile auf erledigt setzen, aber nicht diesen Poster-Scan, daher kann der Reiter für verschiedene Playlists gesperrt bleiben, bis du im Spiel ein Poster scannst."
 }

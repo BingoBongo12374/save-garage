@@ -10530,5 +10530,6 @@
 "Colour themes change the Dark theme, so they show while Dark is in use.": "カラーテーマはダークテーマを変更するため、ダークを使用している間に表示されます。",
 "High contrast is on under Colours, so its own colours are in use.": "カラーでハイコントラストがオンになっているため、その色が使われています。",
 "Some colours were adjusted so text stays readable.": "文字が読みやすいように一部の色を調整しました。",
-"Also on the police spec": "警察スペックにも"
+"Also on the police spec": "警察スペックにも",
+"Unique Playlists is the same: the game unlocks its tab in the Collections menu only once you scan one of its posters in the game. Save Garage can set the line to done but can’t set that poster scan, so the Unique Playlists tab can stay locked until you scan a poster in the game.": "ユニークプレイリストも同じです。ゲームがコレクションメニューのタブを解除するのは、ゲーム内でそのポスターの1枚をスキャンしたときだけです。Save Garage はその行を完了にできますが、ポスターのスキャンは設定できないため、ゲーム内でポスターをスキャンするまでユニークプレイリストのタブはロックされたままになることがあります。"
 }

@@ -1627,6 +1627,17 @@ def apply(b, choice=None):
         for row in (0x66d7b9dd, 0x69ed6abb):           # which is the flamingos and which the playlists is not known: both are 100
             put(TP, row, 100.0, 'Cocaine flamingos / unique playlists, part of 100% completion')
         log[:] = [x for x in log if x.get('what') != 'flamingo_percent_not_written']
+        if 'unidentified' in cats:
+            # UNIQUE PLAYLISTS (GitHub #543): the completion row is set, but the game unlocks the Collections tab for
+            # Unique Playlists only once a poster is scanned in the game. That per-poster record is not identified in any
+            # save here (the 5 poster keys are among the unnamed unique keys / the scan family, and no save with a scanned
+            # poster exists), and it is not the same as the 146-family scan record WAiNK and underwater get as they are
+            # played. So the line reads 100 but the in-game tab can stay locked until a poster is scanned in game; the
+            # record is not guessed (a key that isn't the game's is never written).
+            log.append({'what': 'playlists_tab_in_game', 'experimental': True,
+                        'note': 'The Unique Playlists line is set to 100, but the game unlocks its Collections tab only '
+                                'once one of its posters is scanned in the game. That per-poster record is not identified, '
+                                'so the tab can stay locked until a poster is scanned in game.'})
     if k_back and k_back['reset'] and k_back['counter'][1] is not None:   # the counter down to what the items still
         if k_back['counter'][1] != k_back['counter'][0]:                    # found back, and the line after it
             put(KENTON_SETS[0], KENTON_SETS[1], k_back['counter'][1], 'Kenton sets completed')
