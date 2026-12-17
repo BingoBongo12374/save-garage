@@ -14729,8 +14729,6 @@
       for (const pid of e.properties?.remove || []) if (/^[0-9a-f]{8}$/i.test(String(pid))) g.unown[String(pid).toLowerCase()] = true;
       // the out-of-order-safehouse recovery (garage.py RECOVERY, #544): this save's own, never copied to another
       for (const pid of e.properties?.recover || []) if (/^[0-9a-f]{8}$/i.test(String(pid))) g.recover[String(pid).toLowerCase()] = true;
-      // the per-item confirm for giving a story safehouse / unavailable / not-in-game garage (garage.py #544)
-      for (const pid of e.properties?.giveStory || []) if (/^[0-9a-f]{8}$/i.test(String(pid))) g.giveStory[String(pid).toLowerCase()] = true;
       for (const {key: ident, ...r} of e.replace || []) g.replace[ident] = {...r, ident};
       for (const key of e.untag || []) g.untag[key] = true;
       for (const key of e.untrack || []) g.untrack[key] = true;
@@ -14774,6 +14772,9 @@
         ...(!a.edition && a.trunkEdit && typeof a.trunkEdit === 'object' ? {trunkEdit: gaTrunkOut(a.trunkEdit)} : {})});
     }
     for (const pid of e.properties?.give || []) g.give[String(pid).toLowerCase()] = true;
+    // the per-item confirm for giving a story safehouse / unavailable / not-in-game garage (garage.py #544): it rides with
+    // the give, including to another save (copyedits.py re-derives it), so the copied give is not refused give_breaks_story
+    for (const pid of e.properties?.giveStory || []) if (/^[0-9a-f]{8}$/i.test(String(pid))) g.giveStory[String(pid).toLowerCase()] = true;
     for (const p of e.plates || []) {
       const pl = typeof p?.to === 'string' ? gaParsePlate(p.to) : null;
       if (/^[0-9a-f]{8}$/.test(String(p?.key)) && pl && !pl.error && (!pl.blank || e.experimental === true)) g.plates[p.key] = {key: p.key, from: String(p.from ?? ''), to: gaPlateOut(pl)};

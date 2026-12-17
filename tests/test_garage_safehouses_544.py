@@ -137,5 +137,19 @@ class Recovery(unittest.TestCase):
         self.assertEqual(str(e.exception), 'garage_has_cars')
 
 
+class MergeUi(unittest.TestCase):
+    """gaMerge restores the giveStory confirm with the give, outside the sameSave block, so a give of a story-breaking
+    kind copied to another save (copyedits.py re-derives giveStory) is not refused give_breaks_story there (GitHub #544)."""
+
+    def test_give_story_confirm_rides_with_the_give(self):
+        app = (pathlib.Path(__file__).resolve().parent.parent / 'ui' / 'app.js').read_text('utf-8')
+        add_loop = app.index('for (const a of e.add || [])')              # after the sameSave-only block
+        give_at = app.index('e.properties?.give || []) g.give[')
+        story_at = app.index('e.properties?.giveStory || [])')
+        self.assertGreater(give_at, add_loop, 'the give restore is outside the sameSave block')
+        self.assertGreater(story_at, give_at, 'the giveStory restore sits with the give, not inside sameSave')
+        self.assertLess(story_at - give_at, 400, 'the giveStory restore is adjacent to the give restore')
+
+
 if __name__ == '__main__':
     unittest.main()
