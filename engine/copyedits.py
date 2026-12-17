@@ -328,8 +328,13 @@ def _garage(dst, choice, skipped):
     if adds:
         out['add'] = adds
     if give:
-        # a garage removal (garage.py REMOVING A GARAGE) is one save's own: it is never copied
-        out['properties'] = dict({k: x for k, x in (choice.get('properties') or {}).items() if k != 'remove'}, give=give)
+        # a garage removal (garage.py REMOVING A GARAGE) and the out-of-order-safehouse recovery (RECOVERY, #544) are
+        # one save's own: they are never copied. The per-item confirm giveStory (#544) is kept only for the pids still
+        # being given here.
+        story = [hexid(x) for x in ((choice.get('properties') or {}).get('giveStory') or [])]
+        story = [p for p in give if p in story]
+        out['properties'] = dict({k: x for k, x in (choice.get('properties') or {}).items() if k not in ('remove', 'recover', 'giveStory')},
+                                 give=give, **({'giveStory': story} if story else {}))
     # the tracker removal (garage.py TRACKER REMOVAL) goes to a save it can still be written to: not one with Randy's
     # mission done, the values in already, or no showroom contact yet. The red-tag repair (untag) and the tracker
     # removal of one car (untrack) and the mods of a parked car (mods) name one save's own cars by record id, so like

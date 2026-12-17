@@ -94,7 +94,7 @@ class Engine(unittest.TestCase):
 
     def test_given_only_with_experimental(self):
         refused(self, 'experimental_only', {'properties': {'give': ['1d285cdb'], 'ledger': False}}, self.base)
-        out, _ = g.apply(self.base, {'experimental': True, 'properties': {'give': ['1d285cdb'], 'ledger': False}})
+        out, _ = g.apply(self.base, {'experimental': True, 'properties': {'give': ['1d285cdb'], 'giveStory': ['1d285cdb'], 'ledger': False}})
         r = g.read(out)
         self.assertTrue(next(p for p in r['properties'] if p['id'] == '1d285cdb')['owned'])
         ocean = [s for s in r['spots'] if s['property'] == '1d285cdb']
@@ -106,7 +106,7 @@ class Engine(unittest.TestCase):
         g.apply(self.base, {'properties': {'give': ['846ae545'], 'ledger': False}})
 
     def test_no_car_goes_there_by_itself(self):
-        out, _ = g.apply(self.base, {'experimental': True, 'properties': {'give': ['1d285cdb'], 'ledger': False}})
+        out, _ = g.apply(self.base, {'experimental': True, 'properties': {'give': ['1d285cdb'], 'giveStory': ['1d285cdb'], 'ledger': False}})
         free = g.read(out)['freeSpots']
         self.assertGreater(free, 0)
         models = road_cars(free + 1)
@@ -121,7 +121,7 @@ class Engine(unittest.TestCase):
         refused(self, 'no_free_spot', {'add': [dict(add)]}, b)
 
     def test_spot_auto_there_goes_elsewhere(self):
-        out, _ = g.apply(self.base, {'experimental': True, 'properties': {'give': ['1d285cdb'], 'ledger': False}})
+        out, _ = g.apply(self.base, {'experimental': True, 'properties': {'give': ['1d285cdb'], 'giveStory': ['1d285cdb'], 'ledger': False}})
         b, _ = g.apply(out, {'experimental': True, 'add': [{'model': fl.hexid(BANSHEE), 'record': 'donor',
                                                              'spot': '1d285cdb:0', 'spotAuto': True}]})
         where = parked_in(b)
@@ -131,7 +131,7 @@ class Engine(unittest.TestCase):
     def test_named_spot_still_taken_and_removable(self):
         # a player who names its spot gets the car there (the page warns first); the garage can then be emptied and
         # taken back out with Remove a garage
-        out, _ = g.apply(self.base, {'experimental': True, 'properties': {'give': ['1d285cdb'], 'ledger': False}})
+        out, _ = g.apply(self.base, {'experimental': True, 'properties': {'give': ['1d285cdb'], 'giveStory': ['1d285cdb'], 'ledger': False}})
         b, _ = g.apply(out, {'experimental': True, 'add': [{'model': fl.hexid(BANSHEE), 'record': 'donor', 'spot': '1d285cdb:0'}]})
         self.assertEqual(parked_in(b), ['1d285cdb'])
         p = next(x for x in g.read(b)['properties'] if x['id'] == '1d285cdb')
