@@ -1,6 +1,10 @@
-"""Three books by title (GitHub #266): Lethal By Design, Ashes of Glory and Orca: A Whole Different Animal, tied to
-their keys by saves made before and after each pickup in one player's fresh game. Checks the titles are the map text's,
-that each key is one of the books the game writes, the read output and the ID lookup."""
+# Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+"""Three books named by their keys (engine/collectibles2.py MAGAZINE_BOOK_TITLES, GitHub #266, jimbofreedman): Lethal
+By Design (f23c4e7e), Ashes of Glory (01832c64) and Orca: A Whole Different Animal (970debe3), tied to their keys by
+game-written saves made before and after each pickup in one fresh game. Checked: the titles are the map text's
+(ui/map/places.json), each key is one of the books the game writes, the read's bookTitles, and the ID lookup's labels.
+
+Synthetic saves only (tests/synth.py); the save is test_collectibles2_kenton's own."""
 import pathlib
 import sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
