@@ -10530,5 +10530,6 @@
 "Colour themes change the Dark theme, so they show while Dark is in use.": "配色主題改變的是深色主題，因此只在使用深色時顯示。",
 "High contrast is on under Colours, so its own colours are in use.": "顏色中已開啟高對比，因此使用其本身的顏色。",
 "Some colours were adjusted so text stays readable.": "已調整部分顏色，讓文字保持清晰易讀。",
-"Also on the police spec": "同時採用警用規格"
+"Also on the police spec": "同時採用警用規格",
+"Unique Playlists is the same: the game unlocks its tab in the Collections menu only once you scan one of its posters in the game. Save Garage can set the line to done but can’t set that poster scan, so the Unique Playlists tab can stay locked until you scan a poster in the game.": "獨特播放清單也一樣：只有在遊戲中掃描它的一張海報後，遊戲才會在收藏選單中解鎖它的分頁。Save Garage 可以把該行標記為完成，但無法設定那次海報掃描，所以在你於遊戲中掃描一張海報之前，獨特播放清單的分頁可能一直維持鎖定狀態。"
 }

@@ -10530,5 +10530,6 @@
 "Colour themes change the Dark theme, so they show while Dark is in use.": "Renk temaları Koyu temayı değiştirir, bu yüzden Koyu kullanılırken görünür.",
 "High contrast is on under Colours, so its own colours are in use.": "Renkler bölümünde Yüksek kontrast açık, bu yüzden onun kendi renkleri kullanılıyor.",
 "Some colours were adjusted so text stays readable.": "Metin okunabilir kalsın diye bazı renkler ayarlandı.",
-"Also on the police spec": "Ayrıca polis özelliğinde"
+"Also on the police spec": "Ayrıca polis özelliğinde",
+"Unique Playlists is the same: the game unlocks its tab in the Collections menu only once you scan one of its posters in the game. Save Garage can set the line to done but can’t set that poster scan, so the Unique Playlists tab can stay locked until you scan a poster in the game.": "Benzersiz çalma listelerinde de aynısı geçerli: oyun, Koleksiyonlar menüsündeki sekmelerini ancak oyun içinde posterlerinden birini taradığınızda açar. Save Garage satırı tamamlandı olarak işaretleyebilir ama o poster taramasını ayarlayamaz, bu yüzden oyunda bir poster tarayana kadar benzersiz çalma listeleri sekmesi kilitli kalabilir."
 }

@@ -10530,5 +10530,6 @@
 "Colour themes change the Dark theme, so they show while Dark is in use.": "색상 테마는 다크 테마를 바꾸므로 다크를 사용하는 동안 보입니다.",
 "High contrast is on under Colours, so its own colours are in use.": "색상에서 고대비가 켜져 있어 고대비 색상이 사용됩니다.",
 "Some colours were adjusted so text stays readable.": "텍스트를 읽기 쉽도록 일부 색상을 조정했습니다.",
-"Also on the police spec": "경찰 사양으로도"
+"Also on the police spec": "경찰 사양으로도",
+"Unique Playlists is the same: the game unlocks its tab in the Collections menu only once you scan one of its posters in the game. Save Garage can set the line to done but can’t set that poster scan, so the Unique Playlists tab can stay locked until you scan a poster in the game.": "고유 재생목록도 마찬가지입니다. 게임은 게임 내에서 포스터 중 하나를 스캔해야만 컬렉션 메뉴의 해당 탭을 잠금 해제합니다. Save Garage는 해당 항목을 완료로 표시할 수 있지만 그 포스터 스캔은 설정할 수 없으므로, 게임에서 포스터를 스캔하기 전까지 고유 재생목록 탭은 잠긴 상태로 남을 수 있습니다."
 }

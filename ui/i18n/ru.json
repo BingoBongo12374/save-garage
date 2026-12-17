@@ -10530,5 +10530,6 @@
 "Colour themes change the Dark theme, so they show while Dark is in use.": "Цветовые темы меняют тему «Тёмный», поэтому видны, пока используется «Тёмный».",
 "High contrast is on under Colours, so its own colours are in use.": "В разделе «Цвета» включён высокий контраст, поэтому используются его цвета.",
 "Some colours were adjusted so text stays readable.": "Некоторые цвета изменены, чтобы текст оставался читаемым.",
-"Also on the police spec": "Также на полицейской спецификации"
+"Also on the police spec": "Также на полицейской спецификации",
+"Unique Playlists is the same: the game unlocks its tab in the Collections menu only once you scan one of its posters in the game. Save Garage can set the line to done but can’t set that poster scan, so the Unique Playlists tab can stay locked until you scan a poster in the game.": "С уникальными плейлистами то же самое: игра открывает их вкладку в меню «Коллекции» только после того, как вы отсканируете один из их постеров в игре. Save Garage может отметить строку как выполненную, но не может задать это сканирование постера, поэтому вкладка уникальных плейлистов может оставаться заблокированной, пока вы не отсканируете постер в игре."
 }
