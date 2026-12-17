@@ -957,6 +957,11 @@ def worn_of(p):
 # 1.60.0 (npcskin): a look's skin (module docstring, THE SKIN OF A LOOK NOBODY HAS CONFIRMED)
 SKIN_ROLES = frozenset({'hands', 'feet', 'complexion', 'overlay', 'skinset'})
 SKIN_NOTE = 'Skin may not match this character in game (not confirmed on a PS5).'
+# 1.65.0 (npcskin-165, GitHub #539): a face-and-hair swap ('people' or faceOnly) changes the head and hair and keeps the
+# player's own body and skin tone, so the neck and skin may not line up perfectly, and eye colour is not modelled in the
+# save so it is left as it was. A look with its own LOOK_NOTES note keeps that (look_note); this is the plain default.
+FACE_LOOK_NOTE = ('This is a face and hair look. The neck and skin tone may not perfectly match the body, and eye '
+                  'colour is not changed.')
 
 
 def _role(who, kit):
@@ -1202,6 +1207,10 @@ def keeps_own(who, kit, preset):
     r = C.OWN[who].get(kit)
     if r in SKIN_ROLES and preset.get('ownSkin'):        # 1.60.0 (npcskin): the player's own skin stays (own_skin)
         return True
+    if r == 'complexion':                                # 1.65.0 (npcskin-165, GitHub #539): the player's own complexion
+        return 'complexion' not in roles                 # stays unless the look brings its own, so a face-only swap that
+                                                          # carries no complexion no longer strips it and drops the body
+                                                          # to a wrong default tone under the new head (sunburnt/neck seam)
     if r in OWN_ONE:
         return r not in roles
     if (r in KEEP_ROLES or kit in OWN_KEEP[who]) and kit not in dropped_keep(who, preset):
@@ -2692,9 +2701,15 @@ def _short(p):
 
 def look_note(p):
     """read()'s 'lookNote' of a look with LOOK_NOTES (1.61.0, bones: how its tattoos come) and its 'aka' (baldnpcs: a
-    name players search for, absent when it has none), {} for every other look."""
+    name players search for, absent when it has none). 1.65.0 (npcskin-165, GitHub #539): a face-and-hair swap with no
+    note of its own gets FACE_LOOK_NOTE, the plain caveat that the body and skin tone stay the player's own and eye
+    colour does not change. {} for every other look."""
     d = LOOK_NOTES.get((p['who'], p['id']))
-    return {'lookNote': d['note'], **({'aka': d['aka']} if d.get('aka') else {})} if d else {}
+    if d:
+        return {'lookNote': d['note'], **({'aka': d['aka']} if d.get('aka') else {})}
+    if p.get('kind') == 'people' or p.get('faceOnly'):
+        return {'lookNote': FACE_LOOK_NOTE}
+    return {}
 
 
 def pieces_entry(p):
