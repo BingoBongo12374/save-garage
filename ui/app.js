@@ -11322,12 +11322,17 @@
       if (!got) { toast(T('That isn’t a body code. A code starts with SGBODY1.'), 'error'); return; }
       if (pk.restore) { toast(T('Sliders can’t go with putting the own look back. Undo that first.')); return; }
       // shapesync-164 (GitHub #506): make the save hold exactly the code. With no look staged, only the controls that
-      // differ from what the save holds now (eff) are staged. With a look staged, its own body is the baseline the
+      // differ from the body the engine writes onto are staged. With a look staged, its own body is the baseline the
       // engine writes under the sliders and the page doesn't hold that look's shape, so pin every slider layer (the
       // code's kit, or '' to take it out): the write is the code's body, never the look's values for controls the code
       // did not set.
-      const sh = {}, pinAll = !!pk.preset;
-      for (const x of R.sliders || []) { const k = got[x.id] || '', has = eff?.[x.id] || ''; if (pinAll || k !== has) sh[x.id] = k; }
+      // bodyslider-165 (GitHub #541): the baseline is the download's own shape (c.shape), the save the engine overlays
+      // the pick onto (patch_prepare always patches the original, not the edited copy), NOT the last-written shape
+      // (eff). shapesync-164 used eff here; once the session had a saved slider or look edit, eff differed from the
+      // original, so a code's control whose value matched the last-written state was skipped and never written onto the
+      // original, dropping those sliders and, when the whole code matched, serializing the body change to zero.
+      const sh = {}, pinAll = !!pk.preset, base = c.shape || {};
+      for (const x of R.sliders || []) { const k = got[x.id] || '', has = base[x.id] || ''; if (pinAll || k !== has) sh[x.id] = k; }
       if (c.now === 'own' && c.own && !Object.keys(c.shape || {}).length && Object.keys(sh).length) clKeep(s.file, who, c.own);
       const rest0 = pk.preset ? {preset: pk.preset, parts: pk.parts, ...(pk.ownSkin ? {ownSkin: true} : {}), ...(pk.addPieces ? {addPieces: true} : {})} : null;
       const rest = pk.custom ? {...(rest0 || {}), custom: pk.custom, ...(pk.hashes ? {hashes: pk.hashes} : {})} : rest0;   // 1.62.0 (anyhash-162): custom hashes stay
