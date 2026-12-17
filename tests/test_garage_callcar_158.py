@@ -388,7 +388,7 @@ class PageSource(unittest.TestCase):
 
     def test_the_request_and_its_parts(self):
         self.assertIn("...(g.renumber ? {renumber: 'all'} : {})", self.app)
-        self.assertIn('g.exp || unown.length || g.renumber ? {experimental: true}', self.app)
+        self.assertIn('g.exp || unown.length || recover.length || giveStory.length || g.renumber ? {experimental: true}', self.app)
         self.assertIn("if (a === 'ga-renumber')", self.app)
         self.assertIn('gaGarages(s, plan) + gaNumberClash(s) + gaTracker(s)', self.app)
         self.assertIn('(g?.renumber ? 1 : 0)', self.app)

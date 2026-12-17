@@ -136,7 +136,7 @@ class Engine(unittest.TestCase):
 
     def test_given_in_the_same_edit_named(self):
         ordinary = next(p for p in self.garage['properties'] if p['kind'] == 'garage' and not p['owned'] and p['label'] == 'Ocean Beach garage')
-        detail = self.refusal(self.base, {'experimental': True, 'properties': {'give': [ordinary['id']]},
+        detail = self.refusal(self.base, {'experimental': True, 'properties': {'give': [ordinary['id']], 'giveStory': [ordinary['id']]},
                                           'add': [dict(self.pick(*ts.GOLD), spot=ordinary['id'] + ':0')]})
         self.assertTrue(detail.startswith("Ocean Beach garage can't take a standout: it's given in this edit"), detail)
 

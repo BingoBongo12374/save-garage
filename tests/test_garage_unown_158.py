@@ -125,8 +125,13 @@ def unown(b, *pids, **kw):
 
 def give(b, *pids, **kw):
     # 1.62.0: a garage the game doesn't show (garage.py NOT_IN_GAME, the Ocean Beach garage) is given only with experimental
-    exp = {'experimental': True} if any(p in garage.NOT_IN_GAME for p in pids) else {}
-    return garage.apply(b, dict({'properties': dict({'give': ['%08x' % p for p in pids]}, **kw)}, **exp))
+    # 1.65.0 (#544): a story-breaking property (GIVE_BREAKS_KINDS or NOT_IN_GAME) needs the per-item confirm giveStory too
+    story = ['%08x' % p for p in pids if garage._give_breaks_story(p)]
+    exp = {'experimental': True} if story else {}
+    props = dict({'give': ['%08x' % p for p in pids]}, **kw)
+    if story:
+        props['giveStory'] = story
+    return garage.apply(b, dict({'properties': props}, **exp))
 
 
 def checking(b):
