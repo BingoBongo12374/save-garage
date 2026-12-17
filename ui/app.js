@@ -17678,6 +17678,17 @@
       <option value="" ${a.police ? '' : 'selected'}>${esc(T('Standard'))}</option>
       <option value="police" ${a.police ? 'selected' : ''}>${esc(T('Police look'))}</option></select></label>`;
   }
+  // #523 (StackTheFennec): a police look (or variant) can also go on the model's police spec in the one add. garage.py
+  // takes "police" and "policeSpec" together (POLICE SPEC: _with_spec on the police build), so the look is kept and the
+  // record's spec word set. Before, the Police & emergency section offered the look and the spec as two separate cards
+  // and no control asked for both, so a marked police car on the spec took two steps. The checkbox adds the spec to a
+  // look pick; experimental unless a PS5 has shown this model's spec (POLICE_SPEC_PS5 -> policeSpecTested), as for the
+  // in-place switch (gaSpecCtl). gaExpOff drops the spec and keeps the look when Experimental goes off (gaPickExp)
+  function gaPickSpec(file, key, a, m) {
+    if (!a.police || !m?.policeSpec) return '';
+    const on = !!a.policeSpec, held = !on && !m.policeSpecTested && !gaExpOn(file);
+    return `<label class="ga-sel ga-pick-spec" for="ga-pspec-add-${a.uid}"><input type="checkbox" id="ga-pspec-add-${a.uid}" data-ga-pick-pspec="${esc(key)}"${on ? ' checked' : ''}${held ? ' disabled' : ''}><span>${esc(T('Also on the police spec'))}${m.policeSpecTested ? '' : ' ' + riskTag('experimental')}</span></label>`;
+  }
   // an aircraft called with ScooterBrothers (garage.py AIRCRAFT CALLED WITH SCOOTERBROTHERS; experimental, tested on a
   // PS5 by a community tester, 1.53.0): it takes a road car's inventory slot, so the app lists and delivers it under that
   // car's name and the aircraft comes. Offered on a pick read() marks callable, with Experimental on: since 1.53.1 every
@@ -17782,7 +17793,7 @@
       const pickOwner = expOn && !a.edition ? `<label class="ga-sel" for="ga-pown-${a.uid}"><span>Registered to</span><select id="ga-pown-${a.uid}" data-ga-pick-owner="${esc(key)}"><option value=""${!a.owner ? ' selected' : ''}>Shared</option><option value="jason"${a.owner === 'jason' ? ' selected' : ''}>Jason</option><option value="lucia"${a.owner === 'lucia' ? ' selected' : ''}>Lucia</option></select></label>` : '';
       const call = so?.called ? gaCallSlotOnly(X, key, a) : gaCallOk(expOn, a, m, so) ? gaCallSelect(X, key, a) : '';
       return `<li>${gaPic(gaPickModel(m, a), 'ga-thumb', so?.look || so?.game || so?.called || so?.mission ? null : so)}<span class="ga-pick-nm"><span class="nm" data-no-i18n>${esc((so ? so.name : pv ? pv.label : a.police && m ? `Police ${m.label || m.name}` : m?.label || a.model) + (a.policeSpec ? ' (police spec)' : ''))}</span>${so && m ? `<span class="sub" data-no-i18n>${esc(m.label || m.name)}</span>` : m ? `<span class="sub">${esc(gaClass(m.class))}</span>` : ''}</span>
-        <span class="ga-pick-ctl">${gaSpotSelect(s.file, plan, key, a)}${pickOwner}${so || a.policeSpec ? '' : gaLookSelect(s.file, key, a, m)}${a.police || so || a.slotModel || a.policeSpec ? '' : gaRecordSelect(s.file, key, a, m)}${call}${gaPickPlate(key, a, so?.plate || GA_DONOR)}
+        <span class="ga-pick-ctl">${gaSpotSelect(s.file, plan, key, a)}${pickOwner}${so || (a.policeSpec && !a.police) ? '' : gaLookSelect(s.file, key, a, m)}${a.police || so || a.slotModel || a.policeSpec ? '' : gaRecordSelect(s.file, key, a, m)}${gaPickSpec(s.file, key, a, m)}${call}${gaPickPlate(key, a, so?.plate || GA_DONOR)}
         <button class="btn small quiet" data-act="ga-remove" data-key="${esc(key)}">Remove</button></span>${gaBulletproofCtl(s.file, null, a)}${a.moved ? `<p class="note warn ga-moved-note" id="ga-moved-${a.uid}">${esc(T(GA_MOVED_NOTE))}</p>` : ''}${a.record === 'donor' ? gaPlateErr('ga-pplate-err-' + a.uid) : ''}${/:ambient:/.test(a.spot || '') ? gaParkWarn(X.props.get(a.spot.split(':')[0]) || {id: a.spot.split(':')[0]}, false) : ''}${so?.called ? gaStandoutNotes(X, a) : call && a.slotModel ? gaCallNotes(X, a) : ''}${call ? gaCallWarn(s.file, X, a) : ''}${a.policeSpec ? `<p class="note ga-pspec-note">${esc(GA_PSPEC_NOTE)}</p>` : ''}${a.policeSpec && m?.callable ? `<p class="note warn ga-pspec-nocall">${esc(GA_PSPEC_NO_CALL)}</p>${m.special ? '' : `<p class="note warn ga-call-note ga-call-off">${esc(T(GA_CALL_OFF))}</p>`}` : ''}${GA_PSPEC_FIXED[a.pspecFixed] ? `<p class="note warn ga-pspec-fixed">${esc(GA_PSPEC_FIXED[a.pspecFixed])}</p>` : ''}${gaCrashWarn(s.file, a, m, so)}${m?.editionMissing && !a.edition ? `<p class="note ga-edmiss-note">${esc(GA_ED_MISSING_NOTE)}</p>` : ''}</li>`;
     }).join('')}</ul>${gaAddNote(picks.some(([, a]) => a.police))}`;
   }
@@ -24986,6 +24997,11 @@
       if (!v?.specEdit) return;
       if (el.checked && !v.specTested && !gaExpOn(s.file)) return;
       if (el.checked === !!v.policeSpec) delete g.specs[k]; else g.specs[k] = el.checked;
+    } else if (d.gaPickPspec !== undefined) {        // #523: a police look to add also put on the model's police spec (garage.py takes police + policeSpec)
+      const a = g.add[d.gaPickPspec], m = a && gaIndex(G).byId.get(a.model);
+      if (!a || !a.police || !m?.policeSpec) return;
+      if (el.checked && !m.policeSpecTested && !gaExpOn(s.file)) { el.checked = false; return; }   // on an untested model it needs Experimental
+      if (el.checked) { a.policeSpec = true; a.record = 'donor'; } else delete a.policeSpec;
     } else if (d.gaCall !== undefined) {             // a callable vehicle called with ScooterBrothers (experimental): the Banshee's slot first
       const a = g.add[d.gaCall], slot = a && gaSlotFor(s.file, a);
       // a call taken off a vehicle the game only keeps as a call: asked first (GA_CALL_OFF_ASK), the box stays ticked on No
@@ -25329,6 +25345,9 @@
       delete a.bulletproof;
       delete a.mods; delete a.siren; delete a.owner; delete a.slotModel; delete a.armed;   // experimental: mods and liveries (garage.py MODS), the roof
       // light bar (LIGHTS AND SIREN) and the character (OWNERS)
+      // #523: a police look's added police spec is experimental on an untested model; take the spec off and keep the look
+      // (dropping the whole pick over the spec alone would lose the look too), unless the look itself is experimental
+      if (a.police && a.policeSpec && m && !m.policeSpecTested) delete a.policeSpec;
       if (a.standout || /:ambient:/.test(a.spot || '') || (m && m.tag === 'garage_unseen' && !m.special && !a.police) || gaBare(m) || (m?.editionMissing && !a.edition) || gaPickExp(X, a)) delete g.add[k];
       else if (a.edition && (G.editionCars || []).find(e => e.model === a.model)?.experimental) delete g.add[k];
     }
