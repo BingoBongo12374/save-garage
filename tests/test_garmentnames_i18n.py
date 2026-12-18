@@ -21,9 +21,11 @@ ENGINE = ROOT / 'engine'
 LANGS_JS = (ROOT / 'ui' / 'i18n.js').read_text('utf-8').split('const LANGS = ', 1)[1].split(';', 1)[0]
 PAGE_LANGS = re.findall(r"\['([a-zA-Z-]+)', '", LANGS_JS)
 GAME = {h for h, p in GN.LABELS.items() if p[4] == 'game'}
-# the other characters' pieces offered to try on (items.TRY_ON, 1.53.1 and 1.54.0) keep their English names, as the owner
+# the other characters' pieces offered to try on (items.TRY_ON, 1.53.1 and 1.54.0), and the hand-added NPC-only display
+# names (hairstyles and character chains, GN.NPC_ENGLISH_ONLY, 1.65.0 hair165), keep their English names, as the owner
 # asked: they are not counted
-OWN = {h for h, p in GN.LABELS.items() if p[4] != 'game' and h not in items.TRY_ON}
+KEEP_ENGLISH = set(items.TRY_ON) | GN.NPC_ENGLISH_ONLY
+OWN = {h for h, p in GN.LABELS.items() if p[4] != 'game' and h not in KEEP_ENGLISH}
 
 
 class Languages(unittest.TestCase):

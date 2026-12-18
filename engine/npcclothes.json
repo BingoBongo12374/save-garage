@@ -1,18 +1,19 @@
 {
  "version": "1.65.0",
- "note": "NPC clothes (garment) hashes mined from the game's other-people looks: charlooksworn (confirmed), charlooksdata presets, charlooksnpc (generated), plus named character chains (tryonpieces) no look wears. De-duplicated by (hash, state). slot and name from npcpiecedata; body from the looks that wear the piece. Display data only; no save is read or written.",
+ "note": "NPC clothes (garment) hashes mined from the game's other-people looks: charlooksworn (confirmed), charlooksdata presets, charlooksnpc (generated), plus named character chains (tryonpieces) and a batch of male hairstyles plus Raymond's chain (hair165) no look wears. De-duplicated by (hash, state). slot and name from npcpiecedata, except the hand-added hair and chain rows (slot hair/acc, model name null, no 3D model); body from the looks that wear the piece. Display data only; no save is read or written.",
  "base_state": "44e21c90",
  "slots": [
   "acc",
   "bottoms",
   "feet",
   "full",
+  "hair",
   "other",
   "tops",
   "under",
   "unknown"
  ],
- "count": 4765,
+ "count": 4802,
  "entries": [
   {
    "hash": "000e4270",
@@ -877,6 +878,14 @@
    "body": "male",
    "name": "tanktopcasual_mr1_000",
    "source": "charlooksnpc:ped_293f20c5"
+  },
+  {
+   "hash": "05e5ce95",
+   "state": "44e21c90",
+   "slot": "hair",
+   "body": "male",
+   "name": null,
+   "source": "hair165:05e5ce95"
   },
   {
    "hash": "05f3010b",
@@ -1903,6 +1912,14 @@
    "source": "charlooksnpc:jerry_turner"
   },
   {
+   "hash": "0c6e6288",
+   "state": "44e21c90",
+   "slot": "hair",
+   "body": "male",
+   "name": null,
+   "source": "hair165:0c6e6288"
+  },
+  {
    "hash": "0c8aac06",
    "state": "8b0d4335",
    "slot": "tops",
@@ -2093,6 +2110,14 @@
    "body": "male",
    "name": "bootslogger_mr1_001",
    "source": "charlooksdata:erjon"
+  },
+  {
+   "hash": "0e24e4bf",
+   "state": "44e21c90",
+   "slot": "hair",
+   "body": "male",
+   "name": null,
+   "source": "hair165:0e24e4bf"
   },
   {
    "hash": "0e6b3925",
@@ -2359,6 +2384,14 @@
    "source": "charlooksnpc:s_m_x_aa_officeworkercasual_00"
   },
   {
+   "hash": "0fdc1235",
+   "state": "44e21c90",
+   "slot": "hair",
+   "body": "male",
+   "name": null,
+   "source": "hair165:0fdc1235"
+  },
+  {
    "hash": "0fdd89f0",
    "state": "44e21c90",
    "slot": "acc",
@@ -2485,6 +2518,14 @@
    "body": "female",
    "name": "necklacependant_fr1_000",
    "source": "tryonpieces:10591fb9"
+  },
+  {
+   "hash": "1081af08",
+   "state": "44e21c90",
+   "slot": "hair",
+   "body": "male",
+   "name": null,
+   "source": "hair165:1081af08"
   },
   {
    "hash": "108526db",
@@ -2735,6 +2776,14 @@
    "source": "charlooksnpc:yolanda"
   },
   {
+   "hash": "12107937",
+   "state": "44e21c90",
+   "slot": "hair",
+   "body": "male",
+   "name": null,
+   "source": "hair165:12107937"
+  },
+  {
    "hash": "122a5aaa",
    "state": "44e21c90",
    "slot": "other",
@@ -2845,6 +2894,14 @@
    "body": "female",
    "name": "brabikini_fr1_003",
    "source": "charlooksnpc:ped_4bd3ec5d"
+  },
+  {
+   "hash": "1359dc9b",
+   "state": "44e21c90",
+   "slot": "hair",
+   "body": "male",
+   "name": null,
+   "source": "hair165:1359dc9b"
   },
   {
    "hash": "136066da",
@@ -4031,6 +4088,14 @@
    "source": "charlooksnpc:swamp_witch"
   },
   {
+   "hash": "1bafc1ee",
+   "state": "44e21c90",
+   "slot": "hair",
+   "body": "male",
+   "name": null,
+   "source": "hair165:1bafc1ee"
+  },
+  {
    "hash": "1bb3e9ba",
    "state": "44e21c90",
    "slot": "acc",
@@ -5181,6 +5246,14 @@
    "body": "male",
    "name": "pantstactical_mr1_001",
    "source": "charlooksnpc:g_m_m_coa_cartel_00"
+  },
+  {
+   "hash": "2349f3ac",
+   "state": "44e21c90",
+   "slot": "hair",
+   "body": "male",
+   "name": null,
+   "source": "hair165:2349f3ac"
   },
   {
    "hash": "23689e82",
@@ -6343,6 +6416,14 @@
    "source": "charlooksworn:vicki"
   },
   {
+   "hash": "2bf43e3f",
+   "state": "44e21c90",
+   "slot": "hair",
+   "body": "male",
+   "name": null,
+   "source": "hair165:2bf43e3f"
+  },
+  {
    "hash": "2c03aa5f",
    "state": "44e21c90",
    "slot": "acc",
@@ -6717,6 +6798,14 @@
    "body": "female",
    "name": "hatcapcasual_fr1_007",
    "source": "charlooksnpc:a_f_y_aa_hiphop_casual_mixed_mid_00"
+  },
+  {
+   "hash": "2e3c75eb",
+   "state": "44e21c90",
+   "slot": "hair",
+   "body": "male",
+   "name": null,
+   "source": "hair165:2e3c75eb"
   },
   {
    "hash": "2e8e39eb",
@@ -7485,6 +7574,14 @@
    "body": "female",
    "name": "shoessandals_fr1_007",
    "source": "charlooksnpc:ped_2040fb08"
+  },
+  {
+   "hash": "332bb5d4",
+   "state": "44e21c90",
+   "slot": "hair",
+   "body": "male",
+   "name": null,
+   "source": "hair165:332bb5d4"
   },
   {
    "hash": "332bde79",
@@ -10623,6 +10720,14 @@
    "source": "charlooksnpc:ped_6999833a"
   },
   {
+   "hash": "46f9a75f",
+   "state": "44e21c90",
+   "slot": "hair",
+   "body": "male",
+   "name": null,
+   "source": "hair165:46f9a75f"
+  },
+  {
    "hash": "470656bd",
    "state": "d0e9dcbf",
    "slot": "tops",
@@ -11927,6 +12032,14 @@
    "source": "charlooksnpc:g_m_m_san4san_00_hair16"
   },
   {
+   "hash": "4e975100",
+   "state": "44e21c90",
+   "slot": "hair",
+   "body": "male",
+   "name": null,
+   "source": "hair165:4e975100"
+  },
+  {
    "hash": "4eb793ed",
    "state": "8b3a54bc",
    "slot": "tops",
@@ -12527,6 +12640,14 @@
    "source": "charlooksnpc:felipe"
   },
   {
+   "hash": "52b350d7",
+   "state": "44e21c90",
+   "slot": "hair",
+   "body": "male",
+   "name": null,
+   "source": "hair165:52b350d7"
+  },
+  {
    "hash": "52ba25e4",
    "state": "44e21c90",
    "slot": "acc",
@@ -12685,6 +12806,14 @@
    "body": "male",
    "name": "shadesaviators_mr1_002",
    "source": "charlooksnpc:amb_race_organizer"
+  },
+  {
+   "hash": "540491da",
+   "state": "44e21c90",
+   "slot": "hair",
+   "body": "male",
+   "name": null,
+   "source": "hair165:540491da"
   },
   {
    "hash": "5406d934",
@@ -13847,6 +13976,14 @@
    "source": "charlooksdata:cesar_navarro"
   },
   {
+   "hash": "5b420f3e",
+   "state": "44e21c90",
+   "slot": "hair",
+   "body": "male",
+   "name": null,
+   "source": "hair165:5b420f3e"
+  },
+  {
    "hash": "5b630c44",
    "state": "d859b1dc",
    "slot": "tops",
@@ -14197,6 +14334,14 @@
    "body": "male",
    "name": "jacketdenim_mr1_000",
    "source": "charlooksnpc:dunk"
+  },
+  {
+   "hash": "5e5ba844",
+   "state": "44e21c90",
+   "slot": "hair",
+   "body": "male",
+   "name": null,
+   "source": "hair165:5e5ba844"
   },
   {
    "hash": "5e5e5f5a",
@@ -16359,6 +16504,14 @@
    "source": "charlooksnpc:g_f_m_polillanegra_00"
   },
   {
+   "hash": "6d0cd71a",
+   "state": "44e21c90",
+   "slot": "hair",
+   "body": "male",
+   "name": null,
+   "source": "hair165:6d0cd71a"
+  },
+  {
    "hash": "6d24a02d",
    "state": "44e21c90",
    "slot": "acc",
@@ -17239,6 +17392,14 @@
    "source": "charlooksnpc:s_m_x_aa_clubdj_00"
   },
   {
+   "hash": "72b5a434",
+   "state": "44e21c90",
+   "slot": "hair",
+   "body": "male",
+   "name": null,
+   "source": "hair165:72b5a434"
+  },
+  {
    "hash": "72c582dc",
    "state": "44e21c90",
    "slot": "tops",
@@ -17325,6 +17486,14 @@
    "body": "male",
    "name": "shirtcasual_mr1_006",
    "source": "charlooksnpc:s_m_x_aa_shopelectronicslow_00"
+  },
+  {
+   "hash": "7348fd6e",
+   "state": "44e21c90",
+   "slot": "hair",
+   "body": "male",
+   "name": null,
+   "source": "hair165:7348fd6e"
   },
   {
    "hash": "735a5ca2",
@@ -19351,6 +19520,14 @@
    "source": "charlooksnpc:g_f_y_pttyoungins_00_hair4"
   },
   {
+   "hash": "814e4530",
+   "state": "44e21c90",
+   "slot": "hair",
+   "body": "male",
+   "name": null,
+   "source": "hair165:814e4530"
+  },
+  {
    "hash": "814ff799",
    "state": "44e21c90",
    "slot": "tops",
@@ -19573,6 +19750,14 @@
    "body": "female",
    "name": "hatfedora_fr1_001",
    "source": "charlooksnpc:a_f_x_aa_tourist_mixed_mixed_mid_00"
+  },
+  {
+   "hash": "82d92be1",
+   "state": "44e21c90",
+   "slot": "hair",
+   "body": "male",
+   "name": null,
+   "source": "hair165:82d92be1"
   },
   {
    "hash": "82eff928",
@@ -21359,6 +21544,14 @@
    "source": "charlooksnpc:vinny_capsik"
   },
   {
+   "hash": "8dd3af92",
+   "state": "44e21c90",
+   "slot": "hair",
+   "body": "male",
+   "name": null,
+   "source": "hair165:8dd3af92"
+  },
+  {
    "hash": "8dd757fa",
    "state": "44e21c90",
    "slot": "bottoms",
@@ -21653,6 +21846,14 @@
    "body": "female",
    "name": "shadeswrap_fr1_001",
    "source": "charlooksnpc:ped_6d5e02e0"
+  },
+  {
+   "hash": "8f9848fa",
+   "state": "44e21c90",
+   "slot": "hair",
+   "body": "male",
+   "name": null,
+   "source": "hair165:8f9848fa"
   },
   {
    "hash": "8fa32cec",
@@ -22975,6 +23176,14 @@
    "source": "charlooksnpc:courtney_maypole"
   },
   {
+   "hash": "9890ac85",
+   "state": "44e21c90",
+   "slot": "hair",
+   "body": "male",
+   "name": null,
+   "source": "hair165:9890ac85"
+  },
+  {
    "hash": "98d282a8",
    "state": "4052167a",
    "slot": "tops",
@@ -23605,6 +23814,14 @@
    "body": "male",
    "name": "shoesloafers_mr1_001",
    "source": "charlooksnpc:cryptonut"
+  },
+  {
+   "hash": "9d5af8a6",
+   "state": "44e21c90",
+   "slot": "hair",
+   "body": "male",
+   "name": null,
+   "source": "hair165:9d5af8a6"
   },
   {
    "hash": "9d5dbea7",
@@ -24255,6 +24472,14 @@
    "source": "charlooksnpc:theimmigrator"
   },
   {
+   "hash": "a258122c",
+   "state": "44e21c90",
+   "slot": "hair",
+   "body": "male",
+   "name": null,
+   "source": "hair165:a258122c"
+  },
+  {
    "hash": "a26ab309",
    "state": "cf0f312f",
    "slot": "tops",
@@ -24653,6 +24878,14 @@
    "body": "male",
    "name": "neckwearsailortie_mr1_001",
    "source": "charlooksnpc:g_m_m_san4san_00_hair3"
+  },
+  {
+   "hash": "a5431c7e",
+   "state": "44e21c90",
+   "slot": "acc",
+   "body": "both",
+   "name": null,
+   "source": "hair165:a5431c7e"
   },
   {
    "hash": "a546a0c2",
@@ -27615,6 +27848,14 @@
    "source": "charlooksnpc:cal_sister"
   },
   {
+   "hash": "ba178a12",
+   "state": "44e21c90",
+   "slot": "hair",
+   "body": "male",
+   "name": null,
+   "source": "hair165:ba178a12"
+  },
+  {
    "hash": "ba39ceef",
    "state": "44e21c90",
    "slot": "under",
@@ -29159,6 +29400,14 @@
    "source": "charlooksnpc:a_m_x_aa_activewear_sport_mixed_mid_00"
   },
   {
+   "hash": "c2ac4dc2",
+   "state": "44e21c90",
+   "slot": "hair",
+   "body": "male",
+   "name": null,
+   "source": "hair165:c2ac4dc2"
+  },
+  {
    "hash": "c2ae77c7",
    "state": "44e21c90",
    "slot": "bottoms",
@@ -30151,6 +30400,14 @@
    "source": "charlooksnpc:ped_01e08696_hair3"
   },
   {
+   "hash": "c968174a",
+   "state": "44e21c90",
+   "slot": "hair",
+   "body": "male",
+   "name": null,
+   "source": "hair165:c968174a"
+  },
+  {
    "hash": "c97a2346",
    "state": "44e21c90",
    "slot": "bottoms",
@@ -31119,6 +31376,14 @@
    "source": "charlooksnpc:s_f_x_di_daltonislandhousekeeper_00"
   },
   {
+   "hash": "cf9daedc",
+   "state": "44e21c90",
+   "slot": "hair",
+   "body": "male",
+   "name": null,
+   "source": "hair165:cf9daedc"
+  },
+  {
    "hash": "cfa1621c",
    "state": "0ca9532a",
    "slot": "bottoms",
@@ -31869,6 +32134,14 @@
    "body": "male",
    "name": "pantsjeans_mr1_027",
    "source": "charlooksnpc:ped_08850bb7"
+  },
+  {
+   "hash": "d4acf877",
+   "state": "44e21c90",
+   "slot": "hair",
+   "body": "male",
+   "name": null,
+   "source": "hair165:d4acf877"
   },
   {
    "hash": "d4d2be98",
@@ -35463,6 +35736,22 @@
    "source": "charlooksnpc:a_f_x_aa_golfer_sport_mixed_mid_00"
   },
   {
+   "hash": "ecdc7f12",
+   "state": "44e21c90",
+   "slot": "hair",
+   "body": "male",
+   "name": null,
+   "source": "hair165:ecdc7f12"
+  },
+  {
+   "hash": "ecdd83ec",
+   "state": "44e21c90",
+   "slot": "hair",
+   "body": "male",
+   "name": null,
+   "source": "hair165:ecdd83ec"
+  },
+  {
    "hash": "ed13ec97",
    "state": "1e2f0834",
    "slot": "feet",
@@ -35589,6 +35878,14 @@
    "body": "male",
    "name": "tshirtpolo_mr1_001",
    "source": "charlooksnpc:leif_aland"
+  },
+  {
+   "hash": "ee257325",
+   "state": "44e21c90",
+   "slot": "hair",
+   "body": "male",
+   "name": null,
+   "source": "hair165:ee257325"
   },
   {
    "hash": "ee2f9d5c",

@@ -113,13 +113,19 @@ class TestNpcClothesCatalog(unittest.TestCase):
         self.assertEqual(pierce['slot'], 'acc')
 
     def test_slot_and_name_agree_with_npcpiecedata(self):
-        # The catalog's slot and name are exactly npcpiecedata's group and model (no invention).
+        # The catalog's slot and name are exactly npcpiecedata's group and model (no invention), except the
+        # hand-added hair165 rows (the male hairstyles and Raymond's chain), which are not in npcpiecedata by design:
+        # their slot is hair/acc and their model name is always null (no 3D model, nothing invented).
         checked = 0
         for e in NC.ENTRIES:
             p = PD.PIECES.get(e['hash'])
             if p is None:
-                self.assertEqual(e['slot'], 'unknown')
-                self.assertIsNone(e['name'])
+                if e['source'].startswith('hair165:'):
+                    self.assertIn(e['slot'], ('hair', 'acc'), e)
+                    self.assertIsNone(e['name'], e)
+                else:
+                    self.assertEqual(e['slot'], 'unknown')
+                    self.assertIsNone(e['name'])
                 continue
             model, group = p[0], p[1]
             self.assertEqual(e['slot'], group if group in SLOTS else 'other')

@@ -5,27 +5,30 @@ hashes worn by the game's other people, so a player can browse and try them on. 
 The data lives in engine/npcclothes.json, generated offline by tools/gen_npcclothes.py from the engine's own look
 data: charlooksworn (clothes confirmed worn on a console), charlooksdata presets (hand-made / picked outfits) and
 charlooksnpc (the generated NPC looks, whose last field is the outfit kit), plus a short hand list of named character
-chains (tryonpieces.py) that no mined look wears. Each entry is one garment worn at one StateName (variation); the
-same hash can appear at several states, so the catalog is de-duplicated by (hash, state).
+chains (tryonpieces.py) and a batch of male hairstyles plus Raymond's chain (hair165) that no mined look wears. Each
+entry is one garment worn at one StateName (variation); the same hash can appear at several states, so the catalog is
+de-duplicated by (hash, state).
 
 Entry fields:
   hash   - the garment item code, 8 hex digits, lower case.
   state  - its StateName (variation), 8 hex digits; BASE is 44e21c90. Vicki's jean shorts 25a82663, for one, is
            worn at 3b8f741e, not base.
   slot   - best-effort category from npcpiecedata: tops, bottoms, feet, acc (accessories), under (underwear),
-           full (full-body), other, or unknown when the piece is not in npcpiecedata.
+           full (full-body), other, or unknown when the piece is not in npcpiecedata; plus hair for the hand-added
+           hairstyles (hair165), which are not in npcpiecedata.
   body   - 'female' (Lucia / fr1), 'male' (Jason / mr1) or 'both', from the looks that wear the piece.
-  name   - the garment model name from npcpiecedata (e.g. tanktopcropped_fr1_004), or null when unresolved.
+  name   - the garment model name from npcpiecedata (e.g. tanktopcropped_fr1_004), or null when unresolved (always
+           null for the hand-added hairstyles and Raymond's chain, which are not in npcpiecedata and have no 3D model).
   source - a look/file the piece was taken from (charlooksworn / charlooksdata / charlooksnpc + the look id, or
-           tryonpieces + the hash for a named character chain no look wears); the most authoritative source wins
-           (confirmed worn > preset > generated > character chain).
+           tryonpieces + the hash for a named character chain no look wears, or hair165 + the hash for a hand-added
+           hairstyle / chain); the most authoritative source wins (confirmed worn > preset > generated > hand list).
 """
 import json
 import os
 
 BASE_STATE = '44e21c90'
 BODIES = ('female', 'male', 'both')
-SLOTS = ('tops', 'bottoms', 'feet', 'acc', 'under', 'full', 'other', 'unknown')
+SLOTS = ('tops', 'bottoms', 'feet', 'acc', 'under', 'full', 'hair', 'other', 'unknown')
 
 _PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'npcclothes.json')
 
