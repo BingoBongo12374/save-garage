@@ -468,9 +468,14 @@ input.ip { width: 11.5rem; font-weight: 600; direction: ltr; }
 .signin-code .addr { font-family: var(--sg-font-mono); color: var(--sg-text-1); overflow-wrap: anywhere; direction: ltr; unicode-bidi: isolate; }
 
 /* ================================================================ edit: the saves, the round section buttons, the overview */
-.saves { display: flex; gap: var(--sg-space-2); overflow-x: auto; padding: 4px 4px 8px; margin: -4px -4px var(--sg-space-5); scrollbar-width: thin; scrollbar-color: var(--sg-night-700) transparent; }
+/* the save cards: a grid of equal columns that fills the row and wraps, so the cards line up at every width
+   (one column on a narrow phone, two from ~22rem, as many as fit after that; a short list stretches to fill the row) */
+.saves { --save-min: 12.5rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--save-min)), 1fr)); align-items: stretch;
+  gap: var(--sg-space-2); padding: 4px; margin: -4px -4px var(--sg-space-5); }
+@media (max-width: 30rem) { .saves { --save-min: 9.5rem; } }
+.saves:has(> .save:only-child) { grid-template-columns: minmax(0, 20rem); }     /* one save alone stays card-sized */
 .save {
-  flex: none; display: grid; align-content: start; gap: 2px; min-width: 10.5rem; max-width: 16rem; padding: .6rem .9rem .7rem; text-align: start; border-radius: var(--sg-radius-sm);
+  display: grid; align-content: start; gap: .2rem; min-width: 0; padding: .6rem .9rem .7rem; text-align: start; border-radius: var(--sg-radius-sm);
   border: 1px solid var(--sg-line-2); background: var(--sg-surface-1); color: var(--sg-text-1); cursor: pointer;
   transition: border-color var(--sg-dur-fast), background-color var(--sg-dur-fast), box-shadow var(--sg-dur-base);
 }
@@ -485,6 +490,9 @@ input.ip { width: 11.5rem; font-weight: 600; direction: ltr; }
 .slot-id { display: inline-flex; align-items: center; margin-inline-start: .4rem; font: 500 .75rem/1.4 var(--sg-font-mono); letter-spacing: .02em;
   color: var(--sg-text-3); white-space: nowrap; direction: ltr; unicode-bidi: isolate; }
 .save .k { display: flex; flex-wrap: wrap; align-items: center; row-gap: .15rem; }
+/* a long badge (the Autosave's) wraps inside the card instead of running out of it */
+.save .slot-tag { width: auto; max-width: 100%; white-space: normal; }
+.save .slot-tag.is-auto { border-radius: .6rem; }
 .review .slot-id, .from-to .slot-id { margin-inline: .35rem 0; }
 .dl-title .slot-id { font-weight: 500; }
 .dl-tag.newest { min-height: 1.25rem; padding: 0 .5rem; border-radius: var(--sg-radius-pill); border: 1px solid var(--sg-line-control);
@@ -508,6 +516,9 @@ input.ip { width: 11.5rem; font-weight: 600; direction: ltr; }
    sunset: that means "act" or "yours". */
 .saved { display: flex; flex-wrap: wrap; align-items: center; gap: .2rem .45rem; font: var(--sg-text-weight) var(--sg-text-label)/1.35 var(--sg-font-text); color: var(--sg-text-2); }
 .saved time { white-space: nowrap; }
+/* on a card: "Saved" and its date always on two lines, so every card's date sits at the same place */
+.save .saved .sv { display: grid; }
+.save .saved time { white-space: normal; }
 .newest { display: inline-flex; align-items: center; min-height: 1.25rem; padding: 0 .5rem; border-radius: var(--sg-radius-pill); border: 1px solid var(--sg-line-control);
   color: var(--sg-text-1); font-size: .75rem; font-weight: 600; line-height: 1.15; white-space: nowrap; }
 @media (hover: hover) and (pointer: fine) { .save:hover { border-color: rgb(255 255 255 / .3); background: var(--sg-surface-2); } }
@@ -3380,7 +3391,7 @@ div.help { display: grid; gap: var(--sg-space-6); align-items: start; }   /* the
 }
 .dl-slots:empty { display: none; }
 .dl-slots { display: grid; gap: var(--sg-space-2); padding-inline-start: calc(2.75rem + var(--sg-space-4) + 1rem); }
-.saves.wrap { flex-wrap: wrap; overflow: visible; margin: 0; padding: 0; }
+.saves.wrap { margin: 0; padding: 0; }
 .dl-more > summary {
   display: inline-flex; align-items: center; gap: .55rem; min-height: var(--sg-control-h); cursor: pointer; list-style: none; border-radius: var(--sg-radius-sm);
   font-weight: 600; color: var(--sg-text-2);
