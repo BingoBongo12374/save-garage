@@ -11,6 +11,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import money, garlic, garlicstats, savedit, updater, slotreuse, savetimes, gtatitles, drafts, slotnotes
 import removedsaves
 import poolrouting
+import velocity
 import winpath
 import saveline
 import winfirewall
@@ -493,6 +494,49 @@ POOL_KEYS = _pool_keys_service()
 POOL_CRYPT = _pool_crypt_service()
 
 
+# ---- the Velocity crypt failover (velocityfail-165): GarlicSaves primary -> Velocity -> Save Garage pool/backup ------
+# Velocity (engine/velocity.py, api.vty.dev) is the DEFAULT failover behind GarlicSaves: no SAVEGARAGE_CRYPT env and no
+# consent toggle (unlike the pool's opt-in crypt consent, which stays off by default). It is one Member of the crypt
+# chain, slotted in by _crypt_fallback after the user's own console and before the pool / maintainer backup, so the
+# effective order is GarlicSaves (the FailoverGarlic primary) -> Velocity -> pool -> backup. Two safety rules:
+#   * OFF SWITCH: SAVEGARAGE_VELOCITY=off (velocity.failover_on) drops the member entirely, so the chain is exactly
+#     today's; nothing else turns Velocity on or off.
+#   * PRIORITY GUARD: a Garlic Priority account is never failed over to Velocity (it stays on GarlicSaves). The member
+#     gate velocity_allowed() says yes only for an account KNOWN to have no Priority (account_priority() is False); a
+#     Priority account (True), an unknown state (None: a possibly-Priority account whose check never answered) and any
+#     gate error (Member.ok() treats an exception as no) all keep the account off Velocity. This is the conservative
+#     reading asked for: never interrupt a possibly-Priority user. A signed-in free account reads False from its
+#     GarlicSaves sign-in answer, so the common non-priority user gets the failover by default.
+def velocity_failover_on():
+    """Whether the Velocity crypt failover member is on (default on; SAVEGARAGE_VELOCITY=off turns it off)."""
+    return velocity.failover_on()
+
+
+def _velocity_crypt():
+    """The VelocityCrypt that stands behind GarlicSaves as the default crypt failover, or None when it is switched off
+    (SAVEGARAGE_VELOCITY=off) or cannot be built. No account, no token: a self-contained client of api.vty.dev."""
+    if not velocity_failover_on():
+        return None
+    try:
+        return velocity.from_env(version=VERSION)
+    except Exception:
+        return None
+
+
+def velocity_allowed():
+    """The Velocity member gate: ON BY DEFAULT, but never for a Garlic Priority account. Yes only when the account is
+    known to have no Priority (account_priority() is False); a Priority account (True), an unknown state (None) or an
+    error all mean no, so a priority or possibly-priority user is never failed over to Velocity and stays on
+    GarlicSaves. There is no consent toggle: unlike the pool, consent is not required for this maintainer-run failover."""
+    try:
+        return account_priority() is False
+    except Exception:
+        return False
+
+
+VELOCITY_CRYPT = _velocity_crypt()
+
+
 def crypto_failover(op, phase, error):
     """FailoverGarlic's notify: a line in the job log each time the fallback steps in for GarlicSaves, and, when it is
     Save Garage's backup service, the step marked in state.job.backup so the page can say so (state.job.worker when it
@@ -596,10 +640,11 @@ def relayworker_pool_service():
         return 'a community console in the Save Garage pool'
 
 
-# An off-device service is one that is not the player's own hardware: the maintainer's backup service, or a volunteer
-# console in the pool. The page names such a step as the backup (state.job.backup/backupBy); the user's own worker is
-# not. Checked by the service's own SERVICE string, so a new own-worker name is never mistaken for off-device.
-OFFDEVICE_SERVICES = ("Save Garage's backup service", relayworker_pool_service())
+# An off-device service is one that is not the player's own hardware: the maintainer's backup service, a volunteer
+# console in the pool, or the Velocity API (api.vty.dev). The page names such a step as the backup
+# (state.job.backup/backupBy); the user's own worker is not. Checked by the service's own SERVICE string, so a new
+# own-worker name is never mistaken for off-device.
+OFFDEVICE_SERVICES = ("Save Garage's backup service", relayworker_pool_service(), velocity.VelocityCrypt.SERVICE)
 
 
 def offdevice_service(name):
@@ -680,17 +725,24 @@ def _key_fallback(local):
 
 def _crypt_fallback(fallback, backup):
     """GarlicSaves' save-crypto fallback (FailoverGarlic.fallback): `fallback` (the user's own console when it is the
-    fallback and not asked first, else the maintainer backup, exactly as #200 built it) with the pool folded in
-    (poolrouting.CryptChain) when a pool crypt service exists. Own console always allowed; the maintainer backup keeps
-    its backup-switch gate; the pool keeps its separate crypt consent. With no pool service this is `fallback`
+    fallback and not asked first, else the maintainer backup, exactly as #200 built it) with Velocity (the default
+    failover, velocityfail-165) and the pool folded in (poolrouting.CryptChain). Order: the user's own console (most
+    private), then Velocity (default on, off only by env, and never for a Priority account), then the pool (its
+    separate crypt consent), then the maintainer backup (the backup switch). So the effective order behind GarlicSaves
+    is own console -> Velocity -> pool -> backup, which is GarlicSaves -> Velocity -> pool/backup in the common case
+    (no own-console fallback). With Velocity off (SAVEGARAGE_VELOCITY=off) and no pool service this is `fallback`
     itself, byte-for-byte #200."""
-    if POOL_CRYPT is None:
+    velo = VELOCITY_CRYPT
+    if POOL_CRYPT is None and velo is None:
         return fallback                                 # byte-for-byte #200: the single bare crypt fallback (or None)
     own_fb = fallback if (fallback is not None and fallback is not backup) else None
     ms = []
     if own_fb is not None:
         ms.append(poolrouting.Member(own_fb))           # the user's own console: always allowed
-    ms.append(poolrouting.Member(POOL_CRYPT, pool_crypt_allowed))   # the pool: the separate crypt consent
+    if velo is not None:
+        ms.append(poolrouting.Member(velo, velocity_allowed))   # Velocity: default on, blocked for a Priority account
+    if POOL_CRYPT is not None:
+        ms.append(poolrouting.Member(POOL_CRYPT, pool_crypt_allowed))   # the pool: the separate crypt consent
     if backup is not None:
         ms.append(poolrouting.Member(backup, backup_on))  # the maintainer backup: the backup switch
     return poolrouting.CryptChain(ms, default_service=ms[0].service.SERVICE)
