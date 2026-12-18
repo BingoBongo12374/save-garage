@@ -509,6 +509,10 @@ proxy `GET /api/models3d/file`, its setting and `POST /api/models3d/settings`):
   `http://127.0.0.1:<port>/` and `http://localhost:<port>/`), or `""` (3D off). There is no setting in the page. The
   page reads `<base>manifest.json` itself. Without an engine (the savegarage.dev demo) the page tries `/assets3d/` on
   its own site.
+- `assets.cache` (GitHub #606): `true` when config.json `"models3d": {"cache": true}` is on and there is a valid
+  grant: `assets.base` is then this server's `http://<host>:<port>/assets3d-local/`, and `GET /assets3d-local/<file>`
+  answers with the file kept on this computer, fetched once from savegarage.dev under the grant. Without a grant it
+  answers 404 and `assets.base` is as without the cache.
 
   From 1.51.0 the manifest is the web3d export's, `"format": "save-garage-web3d/1"`:
 

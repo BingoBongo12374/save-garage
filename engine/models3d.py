@@ -100,13 +100,18 @@ def needs_grant(cfg):
 
 
 GRANT_RE = re.compile(r'[0-9]{10}\.[A-Za-z0-9_-]{22}\Z')
+# GitHub #606: this server's own address for the models kept on this computer (engine/assetcache.py), by the host the
+# page was opened at (app.py checks it against OK_HOSTS before it gets here)
+LOCAL_BASE = re.compile(r'^http://[A-Za-z0-9.-]{1,253}(?::[0-9]{2,5})?/assets3d-local/$')
 
 
-def index(cfg, grant=None):
+def index(cfg, grant=None, local_base=None):
     """GET /api/models3d: where the Save Garage 3D models are ('' when off), and (when on) where each character's
     wardrobe manifest is under that address. grant (assetgrant.Grants.get, for the default address only): with one,
     the address is under it and 'gate' is {'state': 'ok', 'expires', 'renewAt'} (the page asks again after renewAt);
-    without, the plain address and 'gate' {'state': why}. None: no grant asked (another address, or the grant off)."""
+    without, the plain address and 'gate' {'state': why}. None: no grant asked (another address, or the grant off).
+    local_base (GitHub #606, config.json "models3d": {"cache": true}): this server's /assets3d-local/ address, used in
+    place of the grant's only when there is a valid grant; 'cache' then says so."""
     base = settings(cfg)['assetsBase']
     assets = {'base': base, 'default': DEFAULT_ASSETS}
     if base == DEFAULT_ASSETS and isinstance(grant, dict):
@@ -117,6 +122,10 @@ def index(cfg, grant=None):
                               'renewAt': int(grant.get('renewAt') or 0)}
         else:
             assets['gate'] = {'state': str(grant.get('state') or 'unavailable')[:20]}
+    if local_base and assets.get('gate', {}).get('state') == 'ok' and LOCAL_BASE.match(local_base):
+        # GitHub #606: only under a valid grant, the same files read through this server and kept on this computer
+        assets['base'] = base = local_base
+        assets['cache'] = True
     if base:
         assets['wardrobe'] = dict(WARDROBE)
         assets['npc'] = NPC

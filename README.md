@@ -812,6 +812,11 @@ Explorer (six.mics.dev). An item without a model is marked "No 3D model yet". Fo
 the page at another copy (`"models3d": {"assetsBase": "https://host/folder/"}`, or `""` to turn 3D off); there is no
 setting in the page.
 
+`config.json` `"models3d": {"cache": true}` keeps the models you open on this computer (GitHub #606), in the `data`
+folder's `assets3d-cache`: each one is fetched from savegarage.dev the first time, then read from disk, so it opens
+faster and again without the network. It works only while this copy of Save Garage may read savegarage.dev's models
+(an official release), and is off by default. Delete the folder to empty it.
+
 From version 1.30.0, Save Garage also asks GitHub whether a new version is out (see [Updates](#updates)). That request
 carries nothing about you, your PS5 or your saves.
 If you click Download the key file (for saves from other platforms), it downloads that one file from GitHub; that request
