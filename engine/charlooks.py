@@ -504,6 +504,8 @@ REFUSED (FeatureError, nothing written)
   ('cacheSkipped', 'note': CACHE_SKIP; the job's log, Show details). 1.57.0 refused the whole edit (looks_layout
   'cache').
 """
+import contextlib
+import contextvars
 import json
 import os
 import re
@@ -1149,6 +1151,41 @@ _HAIR = (SH.STORY_STYLE_IDS | hairdata.STYLES | hairdata.COLOURS | {SH.STORY_COL
 _FACE = BB.BROW_IDS | BB.LASH_IDS
 _BEARD = BB.BEARD_KITS | set(BB.BC_ITEMS) | set(BB.BC_SUBS) | {int(x, 16) for x in BD.ALL_BEARD_COLOURS}
 
+# 1.65.0 (kerosene-165): "Add a character (Kerosene)" (charlooksadd.py). A look a player pastes this editing session is
+# merged into the preset lookup for the request only, never into the module-level PRESETS (which is shared by every
+# session the server handles). _SESSION is a ContextVar, so a session scope set in one request's handler thread is
+# invisible to any other; apply(), generated() and read() consult _preset()/_session() so a session look resolves by
+# (who, id) and lists in the catalogue exactly like a generated one, without a permanent mutation.
+_SESSION = contextvars.ContextVar('charlooks_session', default=None)
+
+
+@contextlib.contextmanager
+def session_scope(customs):
+    """Make `customs` ({(who, id): preset}, or None/empty) resolvable as presets for the duration of this block, on
+    this thread only. PRESETS is never mutated. Used by engine/app.py around the GET /api/charlooks/presets and the
+    save-apply calls, from the session's store (STATE)."""
+    token = _SESSION.set({k: v for k, v in customs.items()} if customs else None)
+    try:
+        yield
+    finally:
+        _SESSION.reset(token)
+
+
+def _session():
+    return _SESSION.get() or {}
+
+
+def _preset(who, pid):
+    """A preset by (who, id): the session's custom look first (session_scope), else the module PRESETS."""
+    s = _session()
+    if (who, pid) in s:
+        return s[(who, pid)]
+    return PRESETS.get((who, pid))
+
+
+def _has_preset(who, pid):
+    return (who, pid) in _session() or (who, pid) in PRESETS
+
 
 def group_of(who, kit):
     """The group a kit of this character's look records is in ('face', 'hair', 'body'), or None (kept as it is)."""
@@ -1494,7 +1531,7 @@ def now(who, recs):
         return None
     head = lambda k: (C.OWN[who].get(k) or ROLES.get(k)) == 'head'          # noqa: E731
     cands = {}                                             # look id -> [its look kits], one list per way it was written
-    for (w, pid), p in PRESETS.items():
+    for (w, pid), p in {**PRESETS, **_session()}.items():  # 1.65.0 (kerosene-165): this session's custom looks too
         if w == who and any(k in heads for k, _ in p['face'] if head(k)):
             cands.setdefault(pid, []).append({k for g in GROUPS for k, _ in p[g] if k not in C.OWN[who]})
     for (w, pid), ks in LEGACY.items():                    # 1.60.0: as an earlier version wrote it (1.59.1's Niko)
@@ -1586,14 +1623,14 @@ def _choice(who, c):
             return ('preset', ({**p, 'hashes': rh} if rh else p, list(GROUPS)), None, None, None)
         return ('restore', recs, size, ptr, row, whole, rh)
     pid = c['preset']
-    p = PRESETS.get((who, pid)) if isinstance(pid, str) else None
+    p = _preset(who, pid) if isinstance(pid, str) else None
     parts = c.get('parts', list(PARTS if p and p.get('cw') else GROUPS))
     if not isinstance(pid, str) or not isinstance(parts, list) or not parts or set(parts) - set(PARTS):
         raise fl.FeatureError('bad_request', who)
-    if (who, pid) not in PRESETS:
-        other = next((w for w in WHO if (w, pid) in PRESETS), None)
+    if not _has_preset(who, pid):
+        other = next((w for w in WHO if _has_preset(w, pid)), None)
         raise fl.FeatureError('not_offered', other)
-    p = PRESETS[(who, pid)]
+    p = _preset(who, pid)
     if p.get('whole'):                # 1.60.0 (nikolook): a confirmed recipe goes in whole, whatever parts are ticked
         parts = list(PARTS)
     parts = [g for g in PARTS if g in parts and p.get(g) and (g != 'outfit' or p.get('cw') or p.get('pieces'))]
@@ -2762,13 +2799,20 @@ _GEN = None
 
 
 def generated():
-    """{who: [read()'s entry of each generated look]}: the same for every save (GET /api/charlooks/presets)."""
+    """{who: [read()'s entry of each generated look]}: the same for every save, plus this session's custom looks
+    ("Add a character (Kerosene)", charlooksadd.py, 1.65.0) when a session_scope is active (GET /api/charlooks/presets).
+    The session looks are appended fresh each call (never cached in _GEN, which is shared by every save)."""
     global _GEN
     if _GEN is None:
         _GEN = {w: [_short(p) for (x, _), p in PRESETS.items() if x == w and p.get('gen')] for w in WHO}
-    if not PLAYER_CONFIRMED:
-        return _GEN
-    return {w: [_players(e, PRESETS[(w, e['id'])]) for e in g] for w, g in _GEN.items()}   # the reports as they are now
+    base = _GEN if not PLAYER_CONFIRMED else {w: [_players(e, PRESETS[(w, e['id'])]) for e in g] for w, g in _GEN.items()}
+    s = _session()
+    if not s:
+        return base
+    out = {w: list(base[w]) for w in WHO}
+    for (who, _pid), p in s.items():                       # the session's custom looks, shaped like a generated one
+        out[who].append({**_short(p), 'custom': True})
+    return out
 
 
 def cache_missing(t, who):
