@@ -10572,5 +10572,7 @@
 "That is as many added characters as you can keep at once.": "Dit is het maximale aantal toegevoegde personages dat je tegelijk kunt bewaren.",
 "That isn’t a character Save Garage can read.": "Dat is geen personage dat Save Garage kan lezen.",
 "Save Garage couldn’t add that character. Try again.": "Save Garage kon dat personage niet toevoegen. Probeer het opnieuw.",
-"Save Garage couldn’t update the added characters. Try again.": "Save Garage kon de toegevoegde personages niet bijwerken. Probeer het opnieuw."
+"Save Garage couldn’t update the added characters. Try again.": "Save Garage kon de toegevoegde personages niet bijwerken. Probeer het opnieuw.",
+"Loads the game’s default": "Laadt de standaard van het spel",
+"May load the game’s default": "Laadt mogelijk de standaard van het spel"
 }

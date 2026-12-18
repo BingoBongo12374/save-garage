@@ -10575,5 +10575,7 @@
 "That is as many added characters as you can keep at once.": "这已是你一次能保留的添加角色上限。",
 "That isn’t a character Save Garage can read.": "这不是 Save Garage 能读取的角色。",
 "Save Garage couldn’t add that character. Try again.": "Save Garage 无法添加该角色。请重试。",
-"Save Garage couldn’t update the added characters. Try again.": "Save Garage 无法更新已添加的角色。请重试。"
+"Save Garage couldn’t update the added characters. Try again.": "Save Garage 无法更新已添加的角色。请重试。",
+"Loads the game’s default": "将加载游戏的默认设置",
+"May load the game’s default": "可能会加载游戏的默认设置"
 }
