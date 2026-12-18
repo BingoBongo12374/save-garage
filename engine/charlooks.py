@@ -1068,6 +1068,11 @@ EXPERIMENTAL = (
     # colour. Like every model of many people, these are face and hair only: no body kit, no skin kit
     # (complexion, overlay) so the player keeps their own body and skin (skin_unsure stays off), and no outfit (an
     # outfit here would also perturb the npcpieces catalogue). EXPERIMENTAL, never tested on a console; the page says so.
+    # SHARED HEAD + EYES, considered and safe (nowshare-160): bella_npc15 shares head 0729c39e AND eyes 3cd8ba84 with
+    # Tourist Vacation Shopping (F) (ped_faca9bc2). now() tells them apart by absolute kit overlap, and bella always
+    # writes a full face and hair (eight non-own kits) while they share only those two, so a bella save resolves to
+    # bella and a tourist save to the tourist. Only a degenerate record of the two shared kits alone would be ambiguous
+    # (it falls to the fraction tiebreak and picks the tourist), and no reachable write produces such a record.
     {'id': 'bella_npc15', 'model': '0x08DF843E0D78A193', 'who': 'lucia', 'fit': 'fr1', 'name': 'Bella (JOH Hostess)',
      'about': '', 'src': 'gen', 'gen': True, 'kind': 'people', 'outfits': 11,
      'face': [['3cd8ba84', BASE], ['9a20772d', BASE], ['adb206b7', BASE], ['0729c39e', BASE], ['2c95832e', BASE],
@@ -1558,11 +1563,20 @@ def now(who, recs):
         if w == who and any(head(k) for k in ks & heads):
             cands.setdefault(pid, []).append(ks)
     found = set(cands)
-    if len(found) > 1:      # looks with the same head (1.59.1: Niko Bellic's save keeps Kodak's head kit): the one of
-        have = {k for _, _, kits in recs if kits for k, _ in kits}       # which the records hold the largest share
+    if len(found) > 1:      # looks with the same head (1.59.1: Niko Bellic's save keeps Kodak's head kit): the one the
+        have = {k for _, _, kits in recs if kits for k, _ in kits}       # records best account for (nowshare-160)
+        # Prefer the look that EXPLAINS MORE of the present kits (the greatest ABSOLUTE overlap len(ks & have)), with
+        # the fraction kept only as a secondary tiebreak. A fraction on its own is biased to the smaller kit set, so a
+        # save holding only PART of a big look loses to a small look it merely brushes: a save of redneck17b's earlier
+        # face-and-hair-only form (git 5a894a8c) shares just its head and eyes with Yacht Crew Mid (F), yet those two
+        # kits were a larger fraction of Yacht's six than of redneck's ~16, so now() mis-read a redneck save as Yacht.
+        # Absolute overlap reads it as redneck (it accounts for five of the save's kits, Yacht for two), while the
+        # fraction tiebreak still lets a save holding ALL of a small look beat a bigger look it is a subset of.
+        # Niko-over-Kodak is unchanged: a Niko save holds Niko's whole kit set and none of Kodak's own body or skin, so
+        # Niko wins on absolute overlap too.
         share = {}
         for pid in found:
-            share[pid] = max(len(ks & have) / len(ks) if ks else 0 for ks in cands[pid])
+            share[pid] = max((len(ks & have), len(ks & have) / len(ks)) if ks else (0, 0) for ks in cands[pid])
         top = max(share.values())
         best = [pid for pid in found if share[pid] == top]
         if len(best) == 1:
