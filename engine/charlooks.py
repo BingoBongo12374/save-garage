@@ -1014,30 +1014,48 @@ def skin_fill(who, group):
     return out
 
 
-# 1.64.0 (redneck17b-164): a HAND-BUILT, BEST-EFFORT experimental 'people' look for a heavily-requested female redneck
-# ambient ped (model 0x5d4c75e3a4f64366, her look 17 of 20; the "white hair" redneck). Her ped-variation data is not on
-# this machine and the mod menu could not give a per-slot dump, so tools/gen_charlooksnpc.py cannot build her and this
-# look is NOT in the generated engine/charlooksnpc.py block (the generator's --check is untouched). It is carried here,
-# in the hand-maintained module, like the other hand-made looks. The face and hair kits were classified from the
-# trainer outfit her look 17 holds (look17-untrusted/redneck.json, identical to Vice Outfit 17), by charlooks.ROLES:
-# FACE group = head 85b3e49b (distinctive, in 3 of her 20 looks) with the female base her sibling 'people' rows also
-# carry (eyes 9aafe86d, teeth 9a20772d, eyecaps adb206b7, lashes da4d2c04, brows ed030e9a); HAIR group = her hairstyle
-# d0ca3df5 (in only 2 of 20, her identity) with her two hair-colour kits 2610cc2d and b729b424 (her white strand
-# colour, as near as the ped-variation kits represent it). Her clothing and body kits are dropped, and so is her skin
-# (the complexion kit 69967828): a 'people' look is face and hair only, like Yacht Crew Mid (F) and the Nudist rows, so
-# the player's own body AND skin stay (no skin role is written, skin_unsure stays off). Her head 85b3e49b is also the Yacht Crew
-# Mid (F) head, so now() tells them apart by the share of each look's kits the records hold (she writes all of hers);
-# no SHARED entry is needed. EXPERIMENTAL and never console-tested: built from incomplete data, the hair colour may be
-# wrong or load as a default, and it NEEDS a PS5 A/B. 'gen' marks it never-tested like the generated people looks;
-# LOOK_NOTES says the rest. Safety is proven here: it applies on SARC0000, round-trips byte for byte, a reapply is a
-# no-op, and it never touches the body or any other look (tests/test_redneck17_164.py).
+# 1.64.0 (redneck17b-164) / 1.65.0 (redneckfull-165): a HAND-BUILT, BEST-EFFORT experimental full look for a
+# heavily-requested female redneck ambient ped (model 0x5d4c75e3a4f64366, her look 17 of 20; the "white hair"
+# redneck). Her ped-variation data is not on this machine and the mod menu could not give a per-slot dump, so
+# tools/gen_charlooksnpc.py cannot build her and this look is NOT in the generated engine/charlooksnpc.py block (the
+# generator's --check is untouched). It is carried here, in the hand-maintained module, like the other hand-made looks.
+# 1.64.0 wrote her face and hair only (a 'people' look); that left her with the player's own skin tone and Lucia's
+# body, so she did not look like herself (the reported issue). 1.65.0 rebuilds her as a full 'cast' look from the
+# authoritative dump of this exact ped (Vice Outfit 17, model 0x5d4c75e3a4f64366, classified by charlooksadd.classify),
+# every kit at its own variation from the dump (all 0x44e21c90 = BASE here):
+#   FACE (7): eyes 9aafe86d, teeth 9a20772d, eye caps adb206b7, head 85b3e49b, lashes da4d2c04, brows ed030e9a and her
+#     complexion 69967828 (the skin tone the 1.64.0 look was missing).
+#   HAIR (3): her hairstyle d0ca3df5 (in only 2 of 20, her identity) with her two hair-colour kits 2610cc2d and
+#     b729b424 (her white strand colour, as near as the ped-variation kits represent it).
+#   BODY (10): her hands 806b7d17, her feet 2d338191 and her eight body-shape controls (role 'shape': b98321b7
+#     53f9a174 1d7862a3 f4c409ac 10ab62cb e619434a 0a287f71 e50b1137). The eight shape kits are her small, petite
+#     build; they are the same eight the generated female cast looks Bailey Moore and Bianca Celestino carry. All ten
+#     already have a known role (charlooksdata/charlooks.ROLES: hands, feet, 8 x shape), so no redneck-specific role
+#     map is needed (unlike VICKI_BODY_ROLES, whose kits the game's data gave no role).
+# Because her head AND body now both come from the redneck, her own complexion replaces the player's (keeps_own's
+# complexion branch, npcskin-165) and her own hands and feet skin show: head and body are internally consistent, no
+# sunburn seam. She brings NO upper-body (torso) skin of her own, so Lucia's own upper-body skin c4a50ff5 stays as
+# every look keeps it (OWN_KEEP); there is no second torso-skin kit to fight it, so no DROP_OWN_KEEP entry is needed
+# (that was only for Vicki, who writes her own torso skin). Dropped on purpose, exactly as classify() marks them: her
+# clothing (883a2724 87f58d72 11a1bdcf, a confirmed-save part), her make-up overlay/decal 9f50f269 (an overlay breaks a
+# byte no-op), and the kits our data gives no role (dca87be2 2f57e688 cf400ab1 ba216314 20150ff9 abb428e3 2dd24e78
+# 768f20fb bbb50fe2 2cea4222 f9d4f535), none of which are ours to write. Her head 85b3e49b is also the Yacht Crew Mid
+# (F) head, so now() tells them apart by the share of each look's kits the records hold (she writes all of hers); no
+# SHARED entry is needed. Because she now writes her own skin kits (complexion, hands, feet), skin_unsure is on and the
+# page offers Keep the player's own skin (own_skin_strips), like every other cast look of another character.
+# EXPERIMENTAL and never console-tested: built from dump data without the game's ped files, the hair colour may be
+# wrong or load as a default, and it NEEDS a PS5 A/B. 'gen' marks it never-tested like the generated looks; LOOK_NOTES
+# says the rest. Safety is proven here: it applies on the synth save, round-trips byte for byte, a reapply is a no-op,
+# and it writes only her own face, hair and body and no other look (tests/test_redneck17_164.py).
 EXPERIMENTAL = (
     {'id': 'redneck17b', 'model': '0x5d4c75e3a4f64366', 'who': 'lucia', 'fit': 'fr1', 'name': 'Redneck Pool (F)',
-     'about': '', 'src': 'gen', 'gen': True, 'kind': 'people', 'outfits': 20,
+     'about': '', 'src': 'gen', 'gen': True, 'kind': 'cast', 'outfits': 20,
      'face': [['9aafe86d', BASE], ['9a20772d', BASE], ['adb206b7', BASE], ['85b3e49b', BASE], ['da4d2c04', BASE],
-              ['ed030e9a', BASE]],
+              ['ed030e9a', BASE], ['69967828', BASE]],
      'hair': [['d0ca3df5', BASE], ['2610cc2d', BASE], ['b729b424', BASE]],
-     'body': [], 'outfit': []},
+     'body': [['806b7d17', BASE], ['2d338191', BASE], ['b98321b7', BASE], ['53f9a174', BASE], ['1d7862a3', BASE],
+              ['f4c409ac', BASE], ['10ab62cb', BASE], ['e619434a', BASE], ['0a287f71', BASE], ['e50b1137', BASE]],
+     'outfit': []},
     # 1.65.0 (npcimport-165): two looks the community produced with the "add an NPC from a hash line" method (an older
     # community/AI upload of charlooksnpc.py). engine/charlooksnpc.py is generated and verified against its generator,
     # so it is not hand-edited; these are carried here like redneck17b. Only these two have a model no generated look
@@ -1047,7 +1065,7 @@ EXPERIMENTAL = (
     # where charlooksdata.ROLES knows its role (the upload grouped some garment kits, e.g. bella's afbd04f3 and
     # 3a1dc245, as face; those are dropped, never guessed). bella_npc15 came as a raw hash line
     # (npc.15=0x08DF843E0D78A193|look:11,=KIT:CAT,...); its face kits are a whole head set, its hair a style with a
-    # colour. Like redneck17b and every model of many people, these are face and hair only: no body kit, no skin kit
+    # colour. Like every model of many people, these are face and hair only: no body kit, no skin kit
     # (complexion, overlay) so the player keeps their own body and skin (skin_unsure stays off), and no outfit (an
     # outfit here would also perturb the npcpieces catalogue). EXPERIMENTAL, never tested on a console; the page says so.
     {'id': 'bella_npc15', 'model': '0x08DF843E0D78A193', 'who': 'lucia', 'fit': 'fr1', 'name': 'Bella (JOH Hostess)',
@@ -1070,10 +1088,12 @@ EXPERIMENTAL = (
 EXPERIMENTAL_IDS = frozenset((p['who'], p['id']) for p in EXPERIMENTAL)
 LOOK_NOTES[('lucia', 'redneck17b')] = {
     'tattoos': frozenset(),
-    'note': 'This is a hand-built, best-effort look for a requested redneck character, made from incomplete save data '
-            'without the game’s ped files, so it is experimental and not tested on a console. Her face and hair '
-            'are written; your own body and skin stay. Her white hair may load in a different or default colour. To '
-            'take it off again, put Lucia’s own look back.'}
+    'note': 'This is a hand-built, best-effort look for a requested redneck character, made from a dump of this exact '
+            'ped without the game’s ped files, so it is experimental and not tested on a console. Her face, hair and '
+            'her own small build (her skin tone, hands, feet and body shape) are all written, so she comes out as '
+            'herself and not as Lucia’s body. Her white hair may load in a different or default colour. If you would '
+            'rather keep your own skin, tick Keep the player’s own skin. To take it off again, put Lucia’s own look '
+            'back.'}
 
 
 def _presets():
