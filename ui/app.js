@@ -30918,6 +30918,11 @@
   function uploadNoFilesHelp(hint, seen) {
     if (!NO_FILES.includes(hint)) return '';
     const again = !!seen?.again, ended = !!seen?.ended;
+    // latekeys: the PS5 stopped before any file while its transfer keys came late (job.keyBusy): the keys, not a save
+    // left on the PS5. Said as it is, with no step to delete anything.
+    if (hint === 'upload_no_files_yet' && seen?.keysLate) return `<div class="callout warn no-files" role="alert"><strong class="no-files-title">The PS5 gave up waiting for its transfer keys</strong>
+      <div>${esc('GarlicSaves took too long to send the keys, so the PS5 stopped before any file. This is not about a save left on the PS5: there is nothing to delete.')}</div>
+      <div>${esc('The PS5 tries again by itself while Data Transfer stays open. If it keeps stopping, cancel and send again when GarlicSaves’ queue is shorter. Your save is safe on this computer.')}</div></div>`;
     const lead = hint === 'upload_overwrite_rejected'
       ? 'The PS5 read the save list and stopped without taking the save, likely because the existing GTA VI save is still on the PS5.'
       : hint === 'upload_save_on_ps5'
@@ -30999,7 +31004,7 @@
   }
   function sendRefusal(job) {
     if (job.kind !== 'upload') return null;
-    if (job.status === 'running' && NO_FILES.includes(job.hint)) return {hint: job.hint};
+    if (job.status === 'running' && NO_FILES.includes(job.hint)) return {hint: job.hint, keysLate: !!job.keyBusy};
     const r = S.noFiles;
     if (!r || r.id !== job.id) return null;
     if (job.status === 'running') return {hint: r.hint, again: true};

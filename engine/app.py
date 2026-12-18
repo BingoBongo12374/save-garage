@@ -1346,7 +1346,8 @@ def key_line(msg):
     if msg.startswith('Key service: your PS5 answered'):       # the user's own worker gave the keys (1.56.0)
         own_did('keys')
         return
-    if msg.startswith('Key service:') and not msg.startswith('Key service: answered in'):
+    late = re.match(r'Key service: answered in ([0-9.]+) s', msg)        # latekeys: an answer after the PS5's ~30 s is late too
+    if msg.startswith('Key service:') and (not late or float(late.group(1)) > KEY_WAIT):
         with LOCK:
             if JOB.get('kind') == 'upload' and JOB.get('status') == 'running':
                 JOB['keyBusy'] = True
