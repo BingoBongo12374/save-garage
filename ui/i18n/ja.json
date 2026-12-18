@@ -10574,5 +10574,14 @@
 "Save Garage couldn’t add that character. Try again.": "Save Garage はそのキャラクターを追加できませんでした。もう一度お試しください。",
 "Save Garage couldn’t update the added characters. Try again.": "Save Garage は追加したキャラクターを更新できませんでした。もう一度お試しください。",
 "Loads the game’s default": "ゲームの初期設定が読み込まれます",
-"May load the game’s default": "ゲームの初期設定が読み込まれる場合があります"
+"May load the game’s default": "ゲームの初期設定が読み込まれる場合があります",
+"NPC clothes": "NPCの服",
+"Your wardrobe": "あなたのワードローブ",
+"What to browse": "表示する対象",
+"These are clothes the game’s other characters wear. Try them on. Some have no 3D model yet, and some need Experimental options turned on to write.": "これはゲームの他のキャラクターが着ている服です。試着してみましょう。まだ3Dモデルがないものや、書き込むには実験的オプションを有効にする必要があるものもあります。",
+"The game has no wearable state for this on your character.": "この服をあなたのキャラクターが着られる状態がゲームにありません。",
+"Made for another character. A PS5 may drop it from a saved outfit.": "別のキャラクター用です。PS5では保存した衣装から外れることがあります。",
+"Your Xbox save never shows this one.": "あなたのXboxセーブではこれは表示されません。",
+"This one can’t be written to your save.": "これはあなたのセーブに書き込めません。",
+"Turn on Experimental options to write this one.": "これを書き込むには実験的オプションを有効にしてください。"
 }

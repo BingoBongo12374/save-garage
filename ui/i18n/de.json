@@ -10574,5 +10574,14 @@
 "Save Garage couldn’t add that character. Try again.": "Save Garage konnte diese Figur nicht hinzufügen. Versuche es erneut.",
 "Save Garage couldn’t update the added characters. Try again.": "Save Garage konnte die hinzugefügten Figuren nicht aktualisieren. Versuche es erneut.",
 "Loads the game’s default": "Lädt die Standardvorgabe des Spiels",
-"May load the game’s default": "Lädt möglicherweise die Standardvorgabe des Spiels"
+"May load the game’s default": "Lädt möglicherweise die Standardvorgabe des Spiels",
+"NPC clothes": "NPC-Kleidung",
+"Your wardrobe": "Deine Garderobe",
+"What to browse": "Was durchsuchen",
+"These are clothes the game’s other characters wear. Try them on. Some have no 3D model yet, and some need Experimental options turned on to write.": "Das sind Kleidungsstücke, die andere Figuren im Spiel tragen. Probiere sie an. Einige haben noch kein 3D-Modell, und einige lassen sich nur schreiben, wenn die experimentellen Optionen eingeschaltet sind.",
+"The game has no wearable state for this on your character.": "Das Spiel hat dafür keinen tragbaren Zustand für deine Figur.",
+"Made for another character. A PS5 may drop it from a saved outfit.": "Für eine andere Figur gemacht. Eine PS5 entfernt es womöglich aus einem gespeicherten Outfit.",
+"Your Xbox save never shows this one.": "Dein Xbox-Spielstand zeigt dieses nie an.",
+"This one can’t be written to your save.": "Dieses lässt sich nicht in deinen Spielstand schreiben.",
+"Turn on Experimental options to write this one.": "Schalte die experimentellen Optionen ein, um dieses zu schreiben."
 }

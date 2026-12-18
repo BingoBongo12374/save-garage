@@ -1,0 +1,50 @@
+/* Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
+   The NPC clothes view inside Browse (lane D's private file, ui/wardrobe/browse-npc.js). Every class starts with
+   wdx-npc-; sizes, colours and motion come from tokens.css (--sg-*). Logical properties only, so Arabic mirrors by
+   itself. */
+.wdx .wdx-npc { display: flex; flex-direction: column; gap: var(--sg-space-3); block-size: 100%; min-block-size: 0; }
+.wdx .wdx-npc[hidden] { display: none; }
+.wdx .wdx-npc-intro { margin: 0; color: var(--sg-text-2); font-size: .9em; line-height: 1.4; }
+.wdx .wdx-npc-search { position: relative; display: flex; align-items: center; }
+.wdx .wdx-npc-sicon { position: absolute; inset-inline-start: .6rem; inline-size: 1.05em; block-size: 1.05em; color: var(--sg-text-3); pointer-events: none; }
+.wdx .wdx-npc-q {
+  inline-size: 100%; min-block-size: 40px; padding-block: .4rem; padding-inline: 2.2rem 2.2rem;
+  border: 1px solid var(--sg-line-2); border-radius: var(--sg-radius-md); background: var(--sg-surface-2); color: var(--sg-text-1); font: inherit;
+}
+.wdx .wdx-npc-q:focus-visible { outline: 2px solid var(--sg-accent-solid); outline-offset: 1px; }
+.wdx .wdx-npc-qx { position: absolute; inset-inline-end: .4rem; display: inline-flex; padding: .3rem; border: 0; border-radius: 50%; background: transparent; color: var(--sg-text-2); cursor: pointer; }
+.wdx .wdx-npc-qx[hidden] { display: none; }
+.wdx .wdx-npc-list { flex: 1 1 auto; min-block-size: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+.wdx .wdx-npc-empty { padding: var(--sg-space-4); color: var(--sg-text-2); text-align: center; }
+.wdx .wdx-npc-sec { margin-block-end: var(--sg-space-4); }
+.wdx .wdx-npc-h { display: flex; align-items: center; gap: .45rem; margin: 0 0 var(--sg-space-2); font-size: .95em; font-weight: 700; color: var(--sg-text-1); }
+.wdx .wdx-npc-hic { inline-size: 1.05em; block-size: 1.05em; color: var(--sg-text-2); }
+.wdx .wdx-npc-n { margin-inline-start: auto; color: var(--sg-text-3); font-weight: 600; font-variant-numeric: tabular-nums; }
+.wdx .wdx-npc-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: var(--sg-space-2); }
+.wdx .wdx-npc-tile { min-inline-size: 0; }
+.wdx .wdx-npc-b {
+  inline-size: 100%; display: flex; flex-direction: column; gap: .35rem; padding: .4rem;
+  border: 1px solid var(--sg-line-1); border-radius: var(--sg-radius-md); background: var(--sg-surface-2); color: inherit; font: inherit; text-align: start; cursor: pointer;
+}
+.wdx .wdx-npc-b:hover { border-color: var(--sg-line-2); }
+.wdx .wdx-npc-b:focus-visible { outline: 2px solid var(--sg-accent-solid); outline-offset: 2px; }
+.wdx .wdx-npc-tile.wdx-is-worn .wdx-npc-b { border-color: var(--sg-accent-solid); box-shadow: inset 0 0 0 1px var(--sg-accent-solid); }
+.wdx .wdx-npc-pic {
+  position: relative; display: block; aspect-ratio: 1; border-radius: var(--sg-radius-sm); overflow: hidden;
+  background: radial-gradient(110% 80% at 50% 18%, #8b889f 0%, #5f5c76 48%, #3a3853 100%);
+}
+.wdx .wdx-npc-pic img, .wdx .wdx-npc-cell { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; object-fit: contain; }
+.wdx .wdx-npc-cell { background-repeat: no-repeat; background-position: center; background-size: cover; }
+.wdx .wdx-npc-pic.wdx-is-icon { display: flex; align-items: center; justify-content: center; }
+.wdx .wdx-npc-ic { inline-size: 42%; block-size: 42%; color: #cfccdd; opacity: .8; }
+.wdx .wdx-npc-txt { display: flex; flex-direction: column; gap: 1px; min-inline-size: 0; }
+.wdx .wdx-npc-name { font-size: .82em; font-weight: 600; line-height: 1.2; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.wdx .wdx-npc-hash { font-size: .72em; color: var(--sg-text-3); font-variant-numeric: tabular-nums; }
+.wdx .wdx-npc-marks { display: flex; flex-direction: column; gap: 2px; }
+.wdx .wdx-npc-pill { display: inline-flex; align-items: center; gap: .25rem; align-self: flex-start; padding: 1px .4rem; border-radius: 999px; font-size: .68em; font-weight: 700; background: var(--sg-surface-3); color: var(--sg-text-2); }
+.wdx .wdx-npc-pill .icon { inline-size: .9em; block-size: .9em; }
+.wdx .wdx-npc-limit { font-size: .7em; line-height: 1.25; color: var(--sg-warn, var(--sg-text-2)); }
+.wdx .wdx-npc-limit[hidden] { display: none; }
+.wdx .wdx-npc-limit[data-wdx-state="refused"] { color: var(--sg-danger, var(--sg-text-2)); }
+.wdx .wdx-npc-secfoot { margin-block-start: var(--sg-space-2); }
+.wdx .wdx-npc-more { inline-size: 100%; }

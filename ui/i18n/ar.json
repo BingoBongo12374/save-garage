@@ -10574,5 +10574,14 @@
 "Save Garage couldn’t add that character. Try again.": "تعذّر على Save Garage إضافة تلك الشخصية. حاول مرة أخرى.",
 "Save Garage couldn’t update the added characters. Try again.": "تعذّر على Save Garage تحديث الشخصيات المُضافة. حاول مرة أخرى.",
 "Loads the game’s default": "يُحمّل الإعداد الافتراضي للعبة",
-"May load the game’s default": "قد يُحمّل الإعداد الافتراضي للعبة"
+"May load the game’s default": "قد يُحمّل الإعداد الافتراضي للعبة",
+"NPC clothes": "ملابس الشخصيات",
+"Your wardrobe": "خزانة ملابسك",
+"What to browse": "ما الذي تتصفحه",
+"These are clothes the game’s other characters wear. Try them on. Some have no 3D model yet, and some need Experimental options turned on to write.": "هذه ملابس يرتديها شخصيات اللعبة الأخرى. جرّبها. بعضها ليس له نموذج ثلاثي الأبعاد بعد، وبعضها يحتاج إلى تفعيل الخيارات التجريبية ليُكتب.",
+"The game has no wearable state for this on your character.": "ليس للعبة حالة يمكن ارتداؤها لهذا على شخصيتك.",
+"Made for another character. A PS5 may drop it from a saved outfit.": "مصنوع لشخصية أخرى. قد تحذفه PS5 من زيٍّ محفوظ.",
+"Your Xbox save never shows this one.": "حفظ Xbox الخاص بك لا يُظهر هذا أبدًا.",
+"This one can’t be written to your save.": "لا يمكن كتابة هذا في حفظك.",
+"Turn on Experimental options to write this one.": "فعّل الخيارات التجريبية لكتابة هذا."
 }

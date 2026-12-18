@@ -10574,5 +10574,14 @@
 "Save Garage couldn’t add that character. Try again.": "Save Garage не смог добавить этого персонажа. Попробуй ещё раз.",
 "Save Garage couldn’t update the added characters. Try again.": "Save Garage не смог обновить добавленных персонажей. Попробуй ещё раз.",
 "Loads the game’s default": "Загрузит стандартное из игры",
-"May load the game’s default": "Может загрузить стандартное из игры"
+"May load the game’s default": "Может загрузить стандартное из игры",
+"NPC clothes": "Одежда NPC",
+"Your wardrobe": "Ваш гардероб",
+"What to browse": "Что просматривать",
+"These are clothes the game’s other characters wear. Try them on. Some have no 3D model yet, and some need Experimental options turned on to write.": "Это одежда, которую носят другие персонажи игры. Примерьте её. У некоторых пока нет 3D-модели, а некоторые можно записать, только включив экспериментальные параметры.",
+"The game has no wearable state for this on your character.": "В игре нет носимого состояния для этого на вашем персонаже.",
+"Made for another character. A PS5 may drop it from a saved outfit.": "Сделано для другого персонажа. PS5 может убрать это из сохранённого наряда.",
+"Your Xbox save never shows this one.": "В вашем сохранении Xbox это никогда не показывается.",
+"This one can’t be written to your save.": "Это нельзя записать в ваше сохранение.",
+"Turn on Experimental options to write this one.": "Включите экспериментальные параметры, чтобы записать это."
 }

@@ -10574,5 +10574,14 @@
 "Save Garage couldn’t add that character. Try again.": "O Save Garage não conseguiu adicionar esse personagem. Tente de novo.",
 "Save Garage couldn’t update the added characters. Try again.": "O Save Garage não conseguiu atualizar os personagens adicionados. Tente de novo.",
 "Loads the game’s default": "Carrega o padrão do jogo",
-"May load the game’s default": "Pode carregar o padrão do jogo"
+"May load the game’s default": "Pode carregar o padrão do jogo",
+"NPC clothes": "Roupas de NPC",
+"Your wardrobe": "Seu guarda-roupa",
+"What to browse": "O que explorar",
+"These are clothes the game’s other characters wear. Try them on. Some have no 3D model yet, and some need Experimental options turned on to write.": "Estas são roupas que outros personagens do jogo vestem. Experimente. Algumas ainda não têm modelo 3D, e outras precisam das opções experimentais ativadas para serem gravadas.",
+"The game has no wearable state for this on your character.": "O jogo não tem um estado vestível para isto no seu personagem.",
+"Made for another character. A PS5 may drop it from a saved outfit.": "Feito para outro personagem. Um PS5 pode removê-lo de um conjunto salvo.",
+"Your Xbox save never shows this one.": "Seu save de Xbox nunca mostra este.",
+"This one can’t be written to your save.": "Este não pode ser gravado no seu save.",
+"Turn on Experimental options to write this one.": "Ative as opções experimentais para gravar este."
 }

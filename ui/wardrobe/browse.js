@@ -221,6 +221,9 @@ export function create(ctx = {}) {
   let composing = false, filtersOpen = false, revealId = null, autoFrom = null, typed = false, framing = false, hoverId = null;
   let redrawing = false;
   let meta = null;                             // {who, cat: {id: label}, sub: {id: label}} from data.categories()
+  // 1.65.0 (npcclothesui): the source toggle at the top of Browse. 'wardrobe' is this panel; 'npc' hands the panel
+  // over to the NPC clothes view (browse-npc.js, this lane's private file), fed by GET /api/npc-clothes, not a facet.
+  let srcMode = 'wardrobe', npc = null, npcPending = null;
 
   const who = () => store?.get().who || host.who?.() || 'lucia';
   const B = () => ({...localB, ...(store?.get().browse || {})});
@@ -838,8 +841,35 @@ export function create(ctx = {}) {
 
   // ---- events -------------------------------------------------------------------------------------------------------
   const tileOf = e => e.target.closest?.('[data-wdx-i]');
+  // 1.65.0 (npcclothesui): switch the panel between the wardrobe grid and the NPC clothes view. The NPC view is this
+  // lane's private file, imported once the first time it is asked for (dynamic import with the page version, as the
+  // contract asks of a private file) and mounted into the panel's own host element.
+  function setSource(mode) {
+    mode = mode === 'npc' ? 'npc' : 'wardrobe';
+    if (!box) { srcMode = mode; return; }
+    srcMode = mode;
+    const toNpc = mode === 'npc';
+    for (const b of box.querySelectorAll('[data-wdx-src]')) {
+      const on = b.dataset.wdxSrc === mode;
+      b.setAttribute('aria-pressed', String(on));
+      b.classList.toggle('wdx-is-on', on);
+    }
+    const wd = box.querySelector('[data-wdx-br-wd]'), nhost = box.querySelector('[data-wdx-br-npc-host]');
+    if (wd) { wd.hidden = toNpc; wd.inert = toNpc; }
+    if (nhost) nhost.hidden = !toNpc;
+    if (toNpc) {
+      if (!npc && !npcPending && nhost) {
+        npcPending = import('./browse-npc.js' + (typeof import.meta !== 'undefined' ? new URL(import.meta.url).search : ''))
+          .then(m => { if (!el) return; npc = m.create(ctx); npc.mount(nhost); return npc.activate(); })
+          .catch(err => { try { bus?.emit('error', {module: NAME, code: 'npc', detail: String(err?.message || err)}); } catch { /* quiet */ } });
+      } else if (npc) { npc.activate(); }
+    } else if (npc) { npc.deactivate(); }
+  }
+
   function onClick(e) {
     const t = e.target;
+    const src = t.closest('[data-wdx-src]');
+    if (src) { setSource(src.dataset.wdxSrc); return; }
     const cat = t.closest('[data-wdx-cat]');
     if (cat) { setCategory(cat.dataset.wdxCat, 'all'); if (e.detail > 0) toPieces(); return; }
     const sub = t.closest('[data-wdx-sub]');
@@ -993,6 +1023,11 @@ export function create(ctx = {}) {
     // 1.57.0 (wardrobeux): the search on top; under it the categories, a list beside the pieces when Browse is wide
     // enough (browse.css, container wdx-br) and wrapping chips above them when it isn't; every category always on view
     el.insertAdjacentHTML('beforeend', `<div class="wdx-br" data-wdx-browse>
+      <div class="wdx-br-src" role="group" aria-label="What to browse">
+        <button type="button" class="wdx-br-srcb wdx-is-on" data-wdx-src="wardrobe" aria-pressed="true">${icon('hanger')}<span>Your wardrobe</span></button>
+        <button type="button" class="wdx-br-srcb" data-wdx-src="npc" aria-pressed="false">${icon('bag')}<span>NPC clothes</span></button>
+      </div>
+      <div class="wdx-br-wd" data-wdx-br-wd>
       <div class="wdx-br-search">${icon('search', 'wdx-br-sicon')}
         <input type="search" class="wdx-br-q" data-wdx-q placeholder="Search every piece" aria-label="Search the wardrobe" autocomplete="off" spellcheck="false" enterkeyhint="search">
         <button type="button" class="wdx-br-qx" data-wdx-qclear aria-label="Clear the search" hidden>${icon('x')}</button>
@@ -1023,6 +1058,8 @@ export function create(ctx = {}) {
       </div>
       <p class="wdx-br-hint">Hover or hold a piece to preview it. A click, a tap or Enter puts it on or takes it off, F keeps it as a favourite, [ and ] change its colour.</p>
       </div></div>
+      </div>
+      <div class="wdx-br-npc-host" data-wdx-br-npc-host hidden></div>
     </div>`);
     box = el.querySelector('[data-wdx-browse]');
     scroller = box.querySelector('[data-wdx-scroll]');
@@ -1096,6 +1133,8 @@ export function create(ctx = {}) {
     raf = 0;
     ro?.disconnect();
     ro = null;
+    try { npc?.dispose?.(); } catch { /* gone */ }
+    npc = npcPending = null;
     for (const f of offs.splice(0)) { try { f(); } catch { /* gone */ } }
     rows.clear();
     box?.remove?.();

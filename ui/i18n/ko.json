@@ -10574,5 +10574,14 @@
 "Save Garage couldn’t add that character. Try again.": "Save Garage가 그 캐릭터를 추가하지 못했습니다. 다시 시도하세요.",
 "Save Garage couldn’t update the added characters. Try again.": "Save Garage가 추가한 캐릭터를 업데이트하지 못했습니다. 다시 시도하세요.",
 "Loads the game’s default": "게임 기본값으로 로드됩니다",
-"May load the game’s default": "게임 기본값으로 로드될 수 있습니다"
+"May load the game’s default": "게임 기본값으로 로드될 수 있습니다",
+"NPC clothes": "NPC 의상",
+"Your wardrobe": "내 옷장",
+"What to browse": "둘러볼 항목",
+"These are clothes the game’s other characters wear. Try them on. Some have no 3D model yet, and some need Experimental options turned on to write.": "게임의 다른 캐릭터가 입는 옷입니다. 입어 보세요. 아직 3D 모델이 없는 것도 있고, 저장하려면 실험적 옵션을 켜야 하는 것도 있습니다.",
+"The game has no wearable state for this on your character.": "게임에 이 옷을 당신의 캐릭터가 착용할 수 있는 상태가 없습니다.",
+"Made for another character. A PS5 may drop it from a saved outfit.": "다른 캐릭터용입니다. PS5에서는 저장된 복장에서 빠질 수 있습니다.",
+"Your Xbox save never shows this one.": "당신의 Xbox 세이브에서는 이것이 표시되지 않습니다.",
+"This one can’t be written to your save.": "이것은 당신의 세이브에 저장할 수 없습니다.",
+"Turn on Experimental options to write this one.": "이것을 저장하려면 실험적 옵션을 켜세요."
 }

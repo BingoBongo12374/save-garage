@@ -10794,6 +10794,21 @@ class H(BaseHTTPRequestHandler):
             except Exception as e:
                 code = str(e) if type(e).__name__ == 'FeatureError' else 'internal'
                 return self._send(400 if code != 'internal' else 500, {'error': code, 'detail': self._why(e) if code == 'internal' else scrub(repr(e))[:300]})
+        if path == '/api/npc-clothes':                 # 1.65.0 NPC clothes: the garments the game's other people wear (npcclothes.py)
+            try:                                       # static: no save read, nothing written
+                import featurelib as _fl
+                import npcclothes
+                c = npcclothes.counts()
+                items = {b: [] for b in ('female', 'male', 'both')}
+                for e in npcclothes.all_entries():
+                    items[e['body']].append({'hash': e['hash'], 'state': e['state'], 'slot': e['slot'], 'name': e['name']})
+                out = {'version': npcclothes.version(), 'count': npcclothes.count(), 'slots': list(npcclothes.slots()),
+                       'bodies': list(npcclothes.BODIES), 'counts': c, 'items': items}
+                return self._send(200, out)
+            except _fl.FeatureError as e:
+                return self._send(200, {'refused': str(e)})
+            except Exception as e:
+                return self._send(500, {'error': 'internal', 'detail': self._why(e)})
         if path == '/api/garage/mods':                 # the Garage mod editor's slots and options for some models (static data)
             try:
                 import garage

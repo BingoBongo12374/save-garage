@@ -10574,5 +10574,14 @@
 "Save Garage couldn’t add that character. Try again.": "Save Garage o karakteri ekleyemedi. Tekrar dene.",
 "Save Garage couldn’t update the added characters. Try again.": "Save Garage eklenen karakterleri güncelleyemedi. Tekrar dene.",
 "Loads the game’s default": "Oyunun varsayılanını yükler",
-"May load the game’s default": "Oyunun varsayılanını yükleyebilir"
+"May load the game’s default": "Oyunun varsayılanını yükleyebilir",
+"NPC clothes": "NPC kıyafetleri",
+"Your wardrobe": "Gardırobun",
+"What to browse": "Neye göz atılacak",
+"These are clothes the game’s other characters wear. Try them on. Some have no 3D model yet, and some need Experimental options turned on to write.": "Bunlar oyundaki diğer karakterlerin giydiği kıyafetlerdir. Dene. Bazılarının henüz 3D modeli yok ve bazılarının yazılması için Deneysel seçeneklerin açık olması gerekir.",
+"The game has no wearable state for this on your character.": "Oyunda bunun karakterinde giyilebilir bir durumu yok.",
+"Made for another character. A PS5 may drop it from a saved outfit.": "Başka bir karakter için yapılmış. PS5 bunu kayıtlı bir kıyafetten çıkarabilir.",
+"Your Xbox save never shows this one.": "Xbox kaydın bunu asla göstermez.",
+"This one can’t be written to your save.": "Bu, kaydına yazılamaz.",
+"Turn on Experimental options to write this one.": "Bunu yazmak için Deneysel seçenekleri aç."
 }

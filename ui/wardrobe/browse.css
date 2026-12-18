@@ -366,3 +366,20 @@
   .wdx .wdx-br-chip.wdx-is-on, .wdx .wdx-br-view[aria-pressed="true"] { outline: 2px solid Highlight; outline-offset: -2px; }
   .wdx .wdx-tile.wdx-is-worn .wdx-tile-pic { outline: 3px solid Highlight; outline-offset: -3px; }
 }
+
+/* 1.65.0 (npcclothesui): the source toggle at the top of Browse, and the two panels it switches between (the wardrobe
+   grid, data-wdx-br-wd, and the NPC clothes host, data-wdx-br-npc-host). Logical properties only. */
+.wdx .wdx-br-src { display: flex; gap: 2px; padding: 3px; border: 1px solid var(--sg-line-2); border-radius: var(--sg-radius-md); background: var(--sg-surface-2); }
+.wdx .wdx-br-srcb {
+  flex: 1 1 0; display: inline-flex; align-items: center; justify-content: center; gap: .4rem;
+  min-block-size: 34px; padding-inline: .6rem; border: 0; border-radius: var(--sg-radius-sm);
+  background: transparent; color: var(--sg-text-2); font: inherit; font-weight: 600; cursor: pointer;
+}
+.wdx .wdx-br-srcb .icon { inline-size: 1.1em; block-size: 1.1em; }
+.wdx .wdx-br-srcb.wdx-is-on { background: var(--sg-surface-1); color: var(--sg-text-1); box-shadow: var(--sg-elev-1); }
+.wdx .wdx-br-srcb:focus-visible { outline: 2px solid var(--sg-accent-solid); outline-offset: 2px; }
+.wdx .wdx-br-wd, .wdx .wdx-br-npc-host { display: flex; flex-direction: column; gap: var(--sg-space-3); flex: 1 1 auto; min-block-size: 0; min-inline-size: 0; }
+.wdx .wdx-br-wd[hidden], .wdx .wdx-br-npc-host[hidden] { display: none; }
+@media (forced-colors: active) {
+  .wdx .wdx-br-srcb.wdx-is-on { outline: 2px solid Highlight; outline-offset: -2px; }
+}
