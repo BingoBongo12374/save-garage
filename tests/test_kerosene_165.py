@@ -123,17 +123,19 @@ class LineFormat(unittest.TestCase):
         ps = pairs if pairs is not None else [(k2, '44e21c90') for k2 in FACE + HAIR] + [(UNKNOWN, '44e21c90')]
         return 'npc.%d=%s|look:%d,=%s' % (n, model, k, ','.join('=%s:%s' % (a, b) for a, b in ps))
 
-    def test_state_is_a_variation_not_a_category(self):
-        """The value after the colon is the kit's STATE (variation), kept as the pair's state."""
+    def test_second_field_is_a_category_kit_taken_at_base(self):
+        """The value after the colon in a line is the kit's component CATEGORY, not a StateName, so the kit is taken at
+        BASE. (Proven from the data: for the same ped the line's 2nd field never equals the JSON var, which is BASE.)"""
         e = A.parse('npc.1=cs_vicki|look:2,=25f7f467:e42fa6f7,=d0145b07:d7c6badd')
         self.assertEqual(e[0]['model'], 'cs_vicki')
         self.assertEqual(e[0]['look'], 2)
-        self.assertEqual(e[0]['items'], [['25f7f467', 'e42fa6f7'], ['d0145b07', 'd7c6badd']])
+        self.assertEqual(e[0]['items'], [['25f7f467', L.BASE], ['d0145b07', L.BASE]])
 
     def test_malformed_pairs_dropped_not_fixed(self):
-        """A token that is not KIT:STATE (both 8 hex) is dropped; a leading '=' and blanks are tolerated."""
+        """A token that is not KIT:CATEGORY (both 8 hex) is dropped; a leading '=' and blanks are tolerated. The kept
+        kits are at BASE, not the category."""
         e = A.parse('npc.9=cs_vicki|look:1,=25f7f467:e42fa6f7,=,=zzzz:1111,=d0145b07,=614a8cef:b7f3eca1')
-        self.assertEqual(e[0]['items'], [['25f7f467', 'e42fa6f7'], ['614a8cef', 'b7f3eca1']])
+        self.assertEqual(e[0]['items'], [['25f7f467', L.BASE], ['614a8cef', L.BASE]])
 
     def test_several_lines_each_a_look(self):
         txt = self.line(model='cs_a', n=1) + '\n' + self.line(model='cs_b', n=2)

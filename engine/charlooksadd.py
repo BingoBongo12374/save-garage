@@ -8,12 +8,15 @@ disk; the added look lives in the app session only (engine/app.py, cleared when 
 
 THE PASTED TEXT (two formats; both reduce to a model and a list of (kit, state) pairs)
   FORMAT A, the Kerosene "Saved NPCs" line (the primary one, what the panel shows), one look per line:
-      npc.<N>=<MODEL>|look:<K>,=<KIT>:<STATE>,=<KIT>:<STATE>,...
+      npc.<N>=<MODEL>|look:<K>,=<KIT>:<CATEGORY>,=<KIT>:<CATEGORY>,...
     for example (Vicki): npc.1=cs_vicki|look:2,=25f7f467:e42fa6f7,=d0145b07:d7c6badd,...
     The text before the first "|" is "npc.N=MODEL": the model is the text after "=" (a model NAME like cs_vicki, or a
-    0x hash). After the "|" comes "look:K," and then the pairs. Each pair is "<KIT>:<STATE>" (the ":STATE" is the
-    kit's VARIATION / StateName, the same value the JSON "var" holds, NOT a category). A paste may hold several npc.N
-    lines; each is one look and each is imported.
+    0x hash). After the "|" comes "look:K," and then the pairs. Each pair is "<KIT>:<CATEGORY>": the 2nd field is the
+    kit's component CATEGORY (eyes / heads / teeth / piercings / a body-slider layer ...), NOT the StateName. The line
+    carries no StateName, so each kit is taken at BASE (0x44e21c90): the restore_point triple
+    =KIT:CATEGORY:44e21c90{KIT}:... makes BASE explicit, and the same ped's JSON "var" is BASE too. This is the one place
+    FORMAT A differs from FORMAT B: the JSON "var" is a real StateName (often but not always BASE), kept as is; the
+    line's 2nd field is a category and is dropped for BASE. A paste may hold several npc.N lines; each is one look.
   FORMAT B, a SixNG / Vice Outfit JSON dump:
     {"model_hash64": "0x..64-bit..", "items": [{"item": "0x<kit>", "var": "0x<state>"}, ...], "hair_color_primary",
      "hair_color_secondary", "name", ...}. Only "items" (the (kit, state) pairs) and the two hair_color_* keys are
@@ -166,11 +169,15 @@ def _parse_lines(text):
             if len(items) >= MAX_ITEMS:
                 break
             tok = tok.strip().lstrip('=').strip()
-            kit, _, state = tok.partition(':')
-            kit, state = kit.strip().lower(), state.strip().lower()
-            if _kit(kit) and HEX8.fullmatch(state) and kit not in seen:
+            kit, _, cat = tok.partition(':')
+            kit, cat = kit.strip().lower(), cat.strip().lower()
+            # the line's 2nd field is the kit's component CATEGORY (eyes/heads/piercings/a body-slider layer...), NOT a
+            # StateName: the line carries no StateName, so each kit is taken at BASE (the restore_point triple
+            # =KIT:CATEGORY:44e21c90{KIT}:... makes BASE explicit, and the JSON "var" of the same ped is BASE too). The
+            # category itself is not stored; OUR role data classifies the kit (group_of).
+            if _kit(kit) and HEX8.fullmatch(cat) and kit not in seen:
                 seen.add(kit)
-                items.append([kit, state])
+                items.append([kit, L.BASE])
         if items:
             out.append({'name': '', 'model': model, 'look': look, 'items': items})
     return out
