@@ -10574,5 +10574,20 @@
 "Save Garage couldn’t add that character. Try again.": "Save Garage не смог добавить этого персонажа. Попробуй ещё раз.",
 "Save Garage couldn’t update the added characters. Try again.": "Save Garage не смог обновить добавленных персонажей. Попробуй ещё раз.",
 "Loads the game’s default": "Загрузит стандартное из игры",
-"May load the game’s default": "Может загрузить стандартное из игры"
+"May load the game’s default": "Может загрузить стандартное из игры",
+"Your wardrobe": "Ваш гардероб",
+"What to browse": "Что просматривать",
+"The game has no wearable state for this on your character.": "В игре нет носимого состояния для этого на вашем персонаже.",
+"Made for another character. A PS5 may drop it from a saved outfit.": "Сделано для другого персонажа. PS5 может убрать это из сохранённого наряда.",
+"Your Xbox save never shows this one.": "В вашем сохранении Xbox это никогда не показывается.",
+"This one can’t be written to your save.": "Это нельзя записать в ваше сохранение.",
+"Turn on Experimental options to write this one.": "Включите экспериментальные параметры, чтобы записать это.",
+"Other Clothing Items": "Другая одежда",
+"Add any item": "Добавить любой предмет",
+"Type or paste an item code (8 hex)": "Введите или вставьте код предмета (8 hex)",
+"Both characters": "Оба персонажа",
+"Outerwear": "Верхняя одежда",
+"Previewed on the model.": "Предпросмотр на модели.",
+"Category": "Категория",
+"Every clothing item in the game, other characters’ pieces included. Try one on, or paste any item code below. Some have no 3D model yet, and writing one needs Experimental options turned on.": "Вся одежда в игре, включая вещи других персонажей. Примерьте что-нибудь или вставьте ниже любой код предмета. У некоторых пока нет 3D-модели, а для записи нужно включить экспериментальные параметры."
 }

@@ -10577,5 +10577,20 @@
 "Save Garage couldn’t add that character. Try again.": "Save Garage 无法添加该角色。请重试。",
 "Save Garage couldn’t update the added characters. Try again.": "Save Garage 无法更新已添加的角色。请重试。",
 "Loads the game’s default": "将加载游戏的默认设置",
-"May load the game’s default": "可能会加载游戏的默认设置"
+"May load the game’s default": "可能会加载游戏的默认设置",
+"Your wardrobe": "你的衣橱",
+"What to browse": "浏览内容",
+"The game has no wearable state for this on your character.": "游戏中没有可供你的角色穿着此物的状态。",
+"Made for another character. A PS5 may drop it from a saved outfit.": "为其他角色制作。PS5 可能会把它从已保存的套装中移除。",
+"Your Xbox save never shows this one.": "你的 Xbox 存档从不显示这一件。",
+"This one can’t be written to your save.": "这一件无法写入你的存档。",
+"Turn on Experimental options to write this one.": "开启实验性选项以写入这一件。",
+"Other Clothing Items": "其他服装物品",
+"Add any item": "添加任意物品",
+"Type or paste an item code (8 hex)": "输入或粘贴物品代码（8 位十六进制）",
+"Both characters": "两个角色",
+"Outerwear": "外套",
+"Previewed on the model.": "已在模型上预览。",
+"Category": "类别",
+"Every clothing item in the game, other characters’ pieces included. Try one on, or paste any item code below. Some have no 3D model yet, and writing one needs Experimental options turned on.": "游戏中的每一件衣物，包括其他角色的。试穿一件，或在下方粘贴任意物品代码。有些还没有 3D 模型，写入时需要开启实验性选项。"
 }

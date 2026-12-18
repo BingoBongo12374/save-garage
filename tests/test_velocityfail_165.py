@@ -58,8 +58,10 @@ class DefaultOn(unittest.TestCase):
         self.assertTrue(app.velocity_failover_on())                     # the process default, no env set in the suite
 
     def test_velocity_is_a_chain_member_by_default(self):
-        # a source build has no pool and no backup; the chain is still built, with Velocity the one member
-        cf = app._crypt_fallback(None, None)
+        # a source build has no pool and no backup; the chain is still built, with Velocity the one member.
+        # POOL_CRYPT is pinned to None so the case does not depend on whether this checkout has a pool configured.
+        with patch.object(app, 'POOL_CRYPT', None):
+            cf = app._crypt_fallback(None, None)
         self.assertIsInstance(cf, poolrouting.CryptChain)
         svc = [m.service for m in cf.members]
         self.assertEqual([getattr(s, 'SERVICE', None) for s in svc], [VSVC])

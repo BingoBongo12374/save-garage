@@ -10574,5 +10574,20 @@
 "Save Garage couldn’t add that character. Try again.": "Save Garage non è riuscito ad aggiungere quel personaggio. Riprova.",
 "Save Garage couldn’t update the added characters. Try again.": "Save Garage non è riuscito ad aggiornare i personaggi aggiunti. Riprova.",
 "Loads the game’s default": "Carica quello predefinito del gioco",
-"May load the game’s default": "Potrebbe caricare quello predefinito del gioco"
+"May load the game’s default": "Potrebbe caricare quello predefinito del gioco",
+"Your wardrobe": "Il tuo guardaroba",
+"What to browse": "Cosa sfogliare",
+"The game has no wearable state for this on your character.": "Il gioco non ha uno stato indossabile per questo sul tuo personaggio.",
+"Made for another character. A PS5 may drop it from a saved outfit.": "Fatto per un altro personaggio. Una PS5 potrebbe rimuoverlo da un completo salvato.",
+"Your Xbox save never shows this one.": "Il tuo salvataggio Xbox non mostra mai questo.",
+"This one can’t be written to your save.": "Questo non può essere scritto nel tuo salvataggio.",
+"Turn on Experimental options to write this one.": "Attiva le opzioni sperimentali per scrivere questo.",
+"Other Clothing Items": "Altri capi di abbigliamento",
+"Add any item": "Aggiungi un articolo qualsiasi",
+"Type or paste an item code (8 hex)": "Digita o incolla un codice articolo (8 esadecimali)",
+"Both characters": "Entrambi i personaggi",
+"Outerwear": "Capispalla",
+"Previewed on the model.": "Anteprima sul modello.",
+"Category": "Categoria",
+"Every clothing item in the game, other characters’ pieces included. Try one on, or paste any item code below. Some have no 3D model yet, and writing one needs Experimental options turned on.": "Ogni capo di abbigliamento del gioco, inclusi quelli degli altri personaggi. Provane uno, o incolla qui sotto un codice articolo qualsiasi. Alcuni non hanno ancora un modello 3D, e per scriverne uno servono le opzioni sperimentali attive."
 }
