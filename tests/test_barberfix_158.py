@@ -202,7 +202,10 @@ class CharacterLooksNeverLeavesTwo(unittest.TestCase):
             self.assertEqual(len([k for k in MS.kits(b, sl) if B._kind('lucia', int(k, 16)) == 'colour']), 2)
         written = 0
         for (who, pid), p in CL.PRESETS.items():
-            if who != 'lucia' or not p['hair']:
+            # 1.65.0 (forcelooks-165): the raw-worn experimental looks (Alien, Mangrove) write only the worn record and
+            # render cache, never the look records, so they do not perform the barber doubled-colour collapse this test
+            # exercises; they are a documented exception (their own safety is in test_forcelooks_165.py).
+            if who != 'lucia' or not p['hair'] or (who, pid) in CL.RAWWORN_IDS:
                 continue
             out, _ = CL.apply(b, {'experimental': True, 'lucia': {'preset': pid, 'parts': ['hair']}})
             written += 1

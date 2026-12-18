@@ -106,7 +106,11 @@ class Data(unittest.TestCase):
         of any look is."""
         own, out = set(), set()
         for p in L.PRESETS.values():
-            if (p.get('model') or '').startswith('player_') or p.get('id') == 'own':
+            # 1.65.0 (forcelooks-165): the raw-worn experimental looks (Alien, Mangrove) come from a community NPC-cache
+            # dump, not from the ped data the npcpieces catalogue is generated from, so their outfit pieces are not in it
+            # (the EXPERIMENTAL comment notes an outfit here perturbs that catalogue); they are a documented exception.
+            if ((p.get('model') or '').startswith('player_') or p.get('id') == 'own'
+                    or (p['who'], p['id']) in L.RAWWORN_IDS):
                 continue
             for grp in ('face', 'hair', 'body'):
                 own.update(k for k, _ in p.get(grp) or [])

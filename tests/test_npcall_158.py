@@ -63,9 +63,15 @@ def role(who, k):
 
 
 def sample():
-    """A few looks of each kind and body: the first and last of each (the order of charlooksnpc), and Nicole, Kodak."""
+    """A few looks of each kind and body: the first and last of each (the order of charlooksnpc), and Nicole, Kodak.
+    1.65.0 (forcelooks-165): the raw-worn experimental looks (Alien, Mangrove) are left out of the generated round-trip
+    sample. They carry no head of their own and resolve to no look by now() (the worn record and render cache carry
+    them, not the look records), so they are a deliberate exception to the whole-generated-look round-trip below;
+    their own safety is proved in test_forcelooks_165.py."""
     by = collections.defaultdict(list)
     for p in GEN:
+        if (p['who'], p['id']) in L.RAWWORN_IDS:
+            continue
         by[(p['who'], p['kind'])].append(p)
     out = [x for v in by.values() for x in (v[0], v[len(v) // 2], v[-1])]
     return out + [p for p in GEN if p['id'] in ('nicole', 'tal_kb', 'raul', 'hitman')]
@@ -97,7 +103,11 @@ class Data(unittest.TestCase):
         hand = {(p['who'], p['id']) for p in C.PRESETS}
         self.assertFalse(hand & set(ids))
         self.assertFalse({p['id'] for p in GEN} & {p['id'] for p in C.PRESETS})
-        models = [p['model'] for p in GEN if p['id'] not in NPC.HAIR and p['id'] not in NPC.FACE]
+        # 1.65.0 (forcelooks-165): the raw-worn experimental looks (Alien, Mangrove) have no model of their own (they
+        # come from a community NPC-cache dump with no model, and the raw-worn apply path needs none), so they are
+        # exempt from the one-look-per-model rule, which is about generated looks resolved to a ped model.
+        models = [p['model'] for p in GEN if p['id'] not in NPC.HAIR and p['id'] not in NPC.FACE
+                  and (p['who'], p['id']) not in L.RAWWORN_IDS]
         self.assertEqual(len(models), len(set(models)))   # 1.62.0: a model's other hairstyles (gangpeds), dancer faces (npcwants)
         self.assertFalse(set(models) & set(HAND))
         for p in GEN:
