@@ -10575,13 +10575,19 @@
 "Save Garage couldn’t update the added characters. Try again.": "Save Garage no pudo actualizar los personajes añadidos. Inténtalo de nuevo.",
 "Loads the game’s default": "Carga el predeterminado del juego",
 "May load the game’s default": "Puede cargar el predeterminado del juego",
-"NPC clothes": "Ropa de PNJ",
 "Your wardrobe": "Tu armario",
 "What to browse": "Qué explorar",
-"These are clothes the game’s other characters wear. Try them on. Some have no 3D model yet, and some need Experimental options turned on to write.": "Esta es ropa que llevan otros personajes del juego. Pruébatela. Algunas aún no tienen modelo 3D, y otras necesitan las opciones experimentales activadas para poder guardarse.",
 "The game has no wearable state for this on your character.": "El juego no tiene un estado usable para esto en tu personaje.",
 "Made for another character. A PS5 may drop it from a saved outfit.": "Hecho para otro personaje. Una PS5 puede quitarlo de un conjunto guardado.",
 "Your Xbox save never shows this one.": "Tu partida de Xbox nunca muestra esta.",
 "This one can’t be written to your save.": "Esta no se puede escribir en tu partida.",
-"Turn on Experimental options to write this one.": "Activa las opciones experimentales para escribir esta."
+"Turn on Experimental options to write this one.": "Activa las opciones experimentales para escribir esta.",
+"Other Clothing Items": "Otras prendas",
+"Add any item": "Añadir cualquier objeto",
+"Type or paste an item code (8 hex)": "Escribe o pega un código de objeto (8 hex)",
+"Both characters": "Ambos personajes",
+"Outerwear": "Ropa de abrigo",
+"Previewed on the model.": "Vista previa en el modelo.",
+"Category": "Categoría",
+"Every clothing item in the game, other characters’ pieces included. Try one on, or paste any item code below. Some have no 3D model yet, and writing one needs Experimental options turned on.": "Todas las prendas del juego, incluidas las de otros personajes. Pruébate una o pega abajo cualquier código de objeto. Algunas aún no tienen modelo 3D, y escribir una requiere activar las opciones experimentales."
 }

@@ -10575,13 +10575,19 @@
 "Save Garage couldn’t update the added characters. Try again.": "Save Garage không thể cập nhật các nhân vật đã thêm. Hãy thử lại.",
 "Loads the game’s default": "Sẽ tải mặc định của trò chơi",
 "May load the game’s default": "Có thể tải mặc định của trò chơi",
-"NPC clothes": "Trang phục NPC",
 "Your wardrobe": "Tủ đồ của bạn",
 "What to browse": "Xem mục nào",
-"These are clothes the game’s other characters wear. Try them on. Some have no 3D model yet, and some need Experimental options turned on to write.": "Đây là trang phục mà các nhân vật khác trong trò chơi mặc. Hãy thử. Một số chưa có mô hình 3D, và một số cần bật tùy chọn Thử nghiệm để ghi được.",
 "The game has no wearable state for this on your character.": "Trò chơi không có trạng thái mặc được cho món này trên nhân vật của bạn.",
 "Made for another character. A PS5 may drop it from a saved outfit.": "Được làm cho nhân vật khác. PS5 có thể loại bỏ nó khỏi bộ trang phục đã lưu.",
 "Your Xbox save never shows this one.": "Bản lưu Xbox của bạn không bao giờ hiển thị món này.",
 "This one can’t be written to your save.": "Món này không thể ghi vào bản lưu của bạn.",
-"Turn on Experimental options to write this one.": "Bật tùy chọn Thử nghiệm để ghi món này."
+"Turn on Experimental options to write this one.": "Bật tùy chọn Thử nghiệm để ghi món này.",
+"Other Clothing Items": "Trang phục khác",
+"Add any item": "Thêm vật phẩm bất kỳ",
+"Type or paste an item code (8 hex)": "Nhập hoặc dán mã vật phẩm (8 hex)",
+"Both characters": "Cả hai nhân vật",
+"Outerwear": "Áo khoác",
+"Previewed on the model.": "Đã xem trước trên mô hình.",
+"Category": "Danh mục",
+"Every clothing item in the game, other characters’ pieces included. Try one on, or paste any item code below. Some have no 3D model yet, and writing one needs Experimental options turned on.": "Mọi trang phục trong trò chơi, gồm cả của các nhân vật khác. Hãy thử một món, hoặc dán mã vật phẩm bất kỳ bên dưới. Một số chưa có mô hình 3D, và để ghi được cần bật tùy chọn Thử nghiệm."
 }

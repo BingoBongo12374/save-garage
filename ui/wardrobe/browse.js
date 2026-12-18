@@ -221,9 +221,10 @@ export function create(ctx = {}) {
   let composing = false, filtersOpen = false, revealId = null, autoFrom = null, typed = false, framing = false, hoverId = null;
   let redrawing = false;
   let meta = null;                             // {who, cat: {id: label}, sub: {id: label}} from data.categories()
-  // 1.65.0 (npcclothesui): the source toggle at the top of Browse. 'wardrobe' is this panel; 'npc' hands the panel
-  // over to the NPC clothes view (browse-npc.js, this lane's private file), fed by GET /api/npc-clothes, not a facet.
-  let srcMode = 'wardrobe', npc = null, npcPending = null;
+  // 1.65.0 (npcclothesui): the source toggle at the top of Browse. 'wardrobe' is this panel; 'other' hands the panel
+  // over to Other Clothing Items (browse-other.js, this lane's private file): the full 3D manifest catalogue (every
+  // garment, NPC-only pieces included), with the slot filters and the add-any-hash control.
+  let srcMode = 'wardrobe', other = null, otherPending = null;
 
   const who = () => store?.get().who || host.who?.() || 'lucia';
   const B = () => ({...localB, ...(store?.get().browse || {})});
@@ -841,29 +842,29 @@ export function create(ctx = {}) {
 
   // ---- events -------------------------------------------------------------------------------------------------------
   const tileOf = e => e.target.closest?.('[data-wdx-i]');
-  // 1.65.0 (npcclothesui): switch the panel between the wardrobe grid and the NPC clothes view. The NPC view is this
+  // 1.65.0 (npcclothesui): switch the panel between the wardrobe grid and Other Clothing Items. The Other view is this
   // lane's private file, imported once the first time it is asked for (dynamic import with the page version, as the
   // contract asks of a private file) and mounted into the panel's own host element.
   function setSource(mode) {
-    mode = mode === 'npc' ? 'npc' : 'wardrobe';
+    mode = mode === 'other' ? 'other' : 'wardrobe';
     if (!box) { srcMode = mode; return; }
     srcMode = mode;
-    const toNpc = mode === 'npc';
+    const toOther = mode === 'other';
     for (const b of box.querySelectorAll('[data-wdx-src]')) {
       const on = b.dataset.wdxSrc === mode;
       b.setAttribute('aria-pressed', String(on));
       b.classList.toggle('wdx-is-on', on);
     }
-    const wd = box.querySelector('[data-wdx-br-wd]'), nhost = box.querySelector('[data-wdx-br-npc-host]');
-    if (wd) { wd.hidden = toNpc; wd.inert = toNpc; }
-    if (nhost) nhost.hidden = !toNpc;
-    if (toNpc) {
-      if (!npc && !npcPending && nhost) {
-        npcPending = import('./browse-npc.js' + (typeof import.meta !== 'undefined' ? new URL(import.meta.url).search : ''))
-          .then(m => { if (!el) return; npc = m.create(ctx); npc.mount(nhost); return npc.activate(); })
-          .catch(err => { try { bus?.emit('error', {module: NAME, code: 'npc', detail: String(err?.message || err)}); } catch { /* quiet */ } });
-      } else if (npc) { npc.activate(); }
-    } else if (npc) { npc.deactivate(); }
+    const wd = box.querySelector('[data-wdx-br-wd]'), ohost = box.querySelector('[data-wdx-br-other-host]');
+    if (wd) { wd.hidden = toOther; wd.inert = toOther; }
+    if (ohost) ohost.hidden = !toOther;
+    if (toOther) {
+      if (!other && !otherPending && ohost) {
+        otherPending = import('./browse-other.js' + (typeof import.meta !== 'undefined' ? new URL(import.meta.url).search : ''))
+          .then(m => { if (!el) return; other = m.create(ctx); other.mount(ohost); return other.activate(); })
+          .catch(err => { try { bus?.emit('error', {module: NAME, code: 'other', detail: String(err?.message || err)}); } catch { /* quiet */ } });
+      } else if (other) { other.activate(); }
+    } else if (other) { other.deactivate(); }
   }
 
   function onClick(e) {
@@ -1025,7 +1026,7 @@ export function create(ctx = {}) {
     el.insertAdjacentHTML('beforeend', `<div class="wdx-br" data-wdx-browse>
       <div class="wdx-br-src" role="group" aria-label="What to browse">
         <button type="button" class="wdx-br-srcb wdx-is-on" data-wdx-src="wardrobe" aria-pressed="true">${icon('hanger')}<span>Your wardrobe</span></button>
-        <button type="button" class="wdx-br-srcb" data-wdx-src="npc" aria-pressed="false">${icon('bag')}<span>NPC clothes</span></button>
+        <button type="button" class="wdx-br-srcb" data-wdx-src="other" aria-pressed="false">${icon('bag')}<span>Other Clothing Items</span></button>
       </div>
       <div class="wdx-br-wd" data-wdx-br-wd>
       <div class="wdx-br-search">${icon('search', 'wdx-br-sicon')}
@@ -1059,7 +1060,7 @@ export function create(ctx = {}) {
       <p class="wdx-br-hint">Hover or hold a piece to preview it. A click, a tap or Enter puts it on or takes it off, F keeps it as a favourite, [ and ] change its colour.</p>
       </div></div>
       </div>
-      <div class="wdx-br-npc-host" data-wdx-br-npc-host hidden></div>
+      <div class="wdx-br-other-host" data-wdx-br-other-host hidden></div>
     </div>`);
     box = el.querySelector('[data-wdx-browse]');
     scroller = box.querySelector('[data-wdx-scroll]');
@@ -1133,8 +1134,8 @@ export function create(ctx = {}) {
     raf = 0;
     ro?.disconnect();
     ro = null;
-    try { npc?.dispose?.(); } catch { /* gone */ }
-    npc = npcPending = null;
+    try { other?.dispose?.(); } catch { /* gone */ }
+    other = otherPending = null;
     for (const f of offs.splice(0)) { try { f(); } catch { /* gone */ } }
     rows.clear();
     box?.remove?.();

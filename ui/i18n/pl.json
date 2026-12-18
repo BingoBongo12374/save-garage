@@ -10575,13 +10575,19 @@
 "Save Garage couldn’t update the added characters. Try again.": "Save Garage nie mógł zaktualizować dodanych postaci. Spróbuj ponownie.",
 "Loads the game’s default": "Wczyta domyślne z gry",
 "May load the game’s default": "Może wczytać domyślne z gry",
-"NPC clothes": "Ubrania NPC",
 "Your wardrobe": "Twoja garderoba",
 "What to browse": "Co przeglądać",
-"These are clothes the game’s other characters wear. Try them on. Some have no 3D model yet, and some need Experimental options turned on to write.": "To ubrania noszone przez inne postacie w grze. Przymierz je. Niektóre nie mają jeszcze modelu 3D, a inne wymagają włączenia opcji eksperymentalnych, aby można je było zapisać.",
 "The game has no wearable state for this on your character.": "Gra nie ma dla tego stanu, w którym twoja postać mogłaby to nosić.",
 "Made for another character. A PS5 may drop it from a saved outfit.": "Stworzone dla innej postaci. PS5 może usunąć je z zapisanego stroju.",
 "Your Xbox save never shows this one.": "Twój zapis z Xboxa nigdy tego nie pokazuje.",
 "This one can’t be written to your save.": "Tego nie można zapisać w twoim zapisie.",
-"Turn on Experimental options to write this one.": "Włącz opcje eksperymentalne, aby to zapisać."
+"Turn on Experimental options to write this one.": "Włącz opcje eksperymentalne, aby to zapisać.",
+"Other Clothing Items": "Inne elementy odzieży",
+"Add any item": "Dodaj dowolny przedmiot",
+"Type or paste an item code (8 hex)": "Wpisz lub wklej kod przedmiotu (8 hex)",
+"Both characters": "Obie postacie",
+"Outerwear": "Odzież wierzchnia",
+"Previewed on the model.": "Podgląd na modelu.",
+"Category": "Kategoria",
+"Every clothing item in the game, other characters’ pieces included. Try one on, or paste any item code below. Some have no 3D model yet, and writing one needs Experimental options turned on.": "Każdy element odzieży w grze, w tym stroje innych postaci. Przymierz jeden lub wklej poniżej dowolny kod przedmiotu. Niektóre nie mają jeszcze modelu 3D, a zapisanie wymaga włączonych opcji eksperymentalnych."
 }

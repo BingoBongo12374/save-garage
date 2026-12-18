@@ -10575,13 +10575,19 @@
 "Save Garage couldn’t update the added characters. Try again.": "Save Garage kon de toegevoegde personages niet bijwerken. Probeer het opnieuw.",
 "Loads the game’s default": "Laadt de standaard van het spel",
 "May load the game’s default": "Laadt mogelijk de standaard van het spel",
-"NPC clothes": "NPC-kleding",
 "Your wardrobe": "Jouw garderobe",
 "What to browse": "Wat te bekijken",
-"These are clothes the game’s other characters wear. Try them on. Some have no 3D model yet, and some need Experimental options turned on to write.": "Dit is kleding die andere personages in het spel dragen. Pas ze aan. Sommige hebben nog geen 3D-model, en sommige kunnen alleen worden weggeschreven als de experimentele opties aanstaan.",
 "The game has no wearable state for this on your character.": "Het spel heeft hiervoor geen draagbare staat voor jouw personage.",
 "Made for another character. A PS5 may drop it from a saved outfit.": "Gemaakt voor een ander personage. Een PS5 kan het uit een opgeslagen outfit verwijderen.",
 "Your Xbox save never shows this one.": "Jouw Xbox-savegame toont deze nooit.",
 "This one can’t be written to your save.": "Deze kan niet naar jouw savegame worden geschreven.",
-"Turn on Experimental options to write this one.": "Schakel de experimentele opties in om deze weg te schrijven."
+"Turn on Experimental options to write this one.": "Schakel de experimentele opties in om deze weg te schrijven.",
+"Other Clothing Items": "Overige kledingstukken",
+"Add any item": "Een willekeurig item toevoegen",
+"Type or paste an item code (8 hex)": "Typ of plak een itemcode (8 hex)",
+"Both characters": "Beide personages",
+"Outerwear": "Bovenkleding",
+"Previewed on the model.": "Voorbeeld op het model.",
+"Category": "Categorie",
+"Every clothing item in the game, other characters’ pieces included. Try one on, or paste any item code below. Some have no 3D model yet, and writing one needs Experimental options turned on.": "Elk kledingstuk in het spel, ook dat van andere personages. Pas er een, of plak hieronder een willekeurige itemcode. Sommige hebben nog geen 3D-model, en om er een weg te schrijven moeten de experimentele opties aanstaan."
 }

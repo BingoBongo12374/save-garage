@@ -10575,13 +10575,19 @@
 "Save Garage couldn’t update the added characters. Try again.": "Save Garage n’a pas pu mettre à jour les personnages ajoutés. Réessaie.",
 "Loads the game’s default": "Charge celui par défaut du jeu",
 "May load the game’s default": "Chargera peut-être celui par défaut du jeu",
-"NPC clothes": "Vêtements de PNJ",
 "Your wardrobe": "Ta garde-robe",
 "What to browse": "Que parcourir",
-"These are clothes the game’s other characters wear. Try them on. Some have no 3D model yet, and some need Experimental options turned on to write.": "Voici des vêtements que portent les autres personnages du jeu. Essaie-les. Certains n’ont pas encore de modèle 3D, et d’autres nécessitent d’activer les options expérimentales pour être écrits.",
 "The game has no wearable state for this on your character.": "Le jeu n’a aucun état portable pour cela sur ton personnage.",
 "Made for another character. A PS5 may drop it from a saved outfit.": "Conçu pour un autre personnage. Une PS5 peut le retirer d’une tenue enregistrée.",
 "Your Xbox save never shows this one.": "Ta sauvegarde Xbox ne montre jamais celui-ci.",
 "This one can’t be written to your save.": "Celui-ci ne peut pas être écrit dans ta sauvegarde.",
-"Turn on Experimental options to write this one.": "Active les options expérimentales pour écrire celui-ci."
+"Turn on Experimental options to write this one.": "Active les options expérimentales pour écrire celui-ci.",
+"Other Clothing Items": "Autres vêtements",
+"Add any item": "Ajouter n’importe quel article",
+"Type or paste an item code (8 hex)": "Saisis ou colle un code d’article (8 hex)",
+"Both characters": "Les deux personnages",
+"Outerwear": "Vêtements d’extérieur",
+"Previewed on the model.": "Aperçu sur le modèle.",
+"Category": "Catégorie",
+"Every clothing item in the game, other characters’ pieces included. Try one on, or paste any item code below. Some have no 3D model yet, and writing one needs Experimental options turned on.": "Chaque vêtement du jeu, ceux des autres personnages compris. Essaie-en un, ou colle n’importe quel code d’article ci-dessous. Certains n’ont pas encore de modèle 3D, et en écrire un nécessite d’activer les options expérimentales."
 }
