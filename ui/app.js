@@ -29459,6 +29459,7 @@
         ${st.slots.some(slot => slot.recovered) ? '<div class="callout info">Saves that hold your file from this computer keep their own mission titles on the PS5.</div>' : ''}
         ${st.slots.some(slot => slot.modified && slot.cloudRisk) ? `<div class="callout cloud-risk">${esc(CLOUD_RISK)}</div>` : ''}
         <div class="row st3-go"><button class="btn primary" data-act="upload" ${sendReady(st) ? '' : 'disabled'}>${ic('send', 1)}Send save to PS5</button>
+          ${st.slots.some(x => x.modified) && !st.localEdit ? `<button class="btn" data-act="stash-originals" ${running() ? 'disabled' : ''}>${ic('restore')}Send the originals, keep my edits</button>` : ''}
           <button class="btn danger" data-act="restore" ${running() ? 'disabled' : ''}>${ic('restore')}Undo all edits</button></div>
         ${running() || keyBlock(st) || !S.keyCheck?.done || st.backupReady !== true || !prepReady(st) ? '' : !S.sendSafe ? '<p class="note st3-why">Tick “I understand” in the box above first.</p>'
           : S.deleted || S.overwrite ? '' : '<p class="note st3-why">Tick “I deleted the GTA VI save on my PS5” above first.</p>'}
@@ -32345,8 +32346,23 @@
       })();
       return;
     }
+    if (a === 'stash-originals') {               // keepedits: the edits kept in a copy of this download, then the originals put back to send
+      if (running() || !confirm(T('Send the saves as they were downloaded? Save Garage first keeps a copy of this download with your edits, so you can open it and send them later.'))) return;
+      b.disabled = true;
+      api('/api/stash-edits', {}).then(r => {
+        toast(T('Your edits are kept in a copy of this download. Putting the originals back to send…'), 'ok');
+        S.manualView = 'send';
+        act('/api/restore', {selectionId: S.state.selectionId}, () => { S.drafts = {}; });
+      }, e => { b.disabled = false; problemNear(b, {code: e.code || 'internal', detail: e.detail || ''}); });
+      return;
+    }
     if (a === 'restore') {
-      if (confirm(T('Put the original saves back? Every edit you saved here is undone. You still need to send the save to the PS5 afterwards.'))) act('/api/restore', {selectionId: S.state.selectionId}, () => { S.drafts = {}; });
+      if (!confirm(T('Put the original saves back? Every edit you saved here is undone. You still need to send the save to the PS5 afterwards.'))) return;
+      // keepedits: a copy with the edits is kept first (stash-edits), so undoing never loses them for good
+      const undo = () => act('/api/restore', {selectionId: S.state.selectionId}, () => { S.drafts = {}; });
+      if ((S.state.slots || []).some(x => x.modified) && !S.state.localEdit)
+        api('/api/stash-edits', {}).then(() => { toast(T('A copy with your edits is kept in your downloads.'), 'ok'); undo(); }, undo);
+      else undo();
       return;
     }
     if (a === 'oe-goto' || a === 'oe-allow-goto') {   // from a refused save: that outfit, open in the Outfit editor (1.52.0), its allow switch on (1.54.0)
