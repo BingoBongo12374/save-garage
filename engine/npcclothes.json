@@ -1,6 +1,6 @@
 {
  "version": "1.65.0",
- "note": "NPC clothes (garment) hashes mined from the game's other-people looks: charlooksworn (confirmed), charlooksdata presets, charlooksnpc (generated). De-duplicated by (hash, state). slot and name from npcpiecedata; body from the looks that wear the piece. Display data only; no save is read or written.",
+ "note": "NPC clothes (garment) hashes mined from the game's other-people looks: charlooksworn (confirmed), charlooksdata presets, charlooksnpc (generated), plus named character chains (tryonpieces) no look wears. De-duplicated by (hash, state). slot and name from npcpiecedata; body from the looks that wear the piece. Display data only; no save is read or written.",
  "base_state": "44e21c90",
  "slots": [
   "acc",
@@ -12,7 +12,7 @@
   "under",
   "unknown"
  ],
- "count": 4762,
+ "count": 4765,
  "entries": [
   {
    "hash": "000e4270",
@@ -2477,6 +2477,14 @@
    "body": "male",
    "name": "shortschinos_mr1_001",
    "source": "charlooksnpc:s_m_x_aa_postalworker_00"
+  },
+  {
+   "hash": "10591fb9",
+   "state": "44e21c90",
+   "slot": "acc",
+   "body": "female",
+   "name": "necklacependant_fr1_000",
+   "source": "tryonpieces:10591fb9"
   },
   {
    "hash": "108526db",
@@ -23927,6 +23935,14 @@
    "source": "charlooksnpc:ped_e04888e8"
   },
   {
+   "hash": "9f6df893",
+   "state": "44e21c90",
+   "slot": "acc",
+   "body": "male",
+   "name": "necklacechain_mr1_002",
+   "source": "tryonpieces:9f6df893"
+  },
+  {
    "hash": "9f834c5d",
    "state": "44e21c90",
    "slot": "acc",
@@ -31957,6 +31973,14 @@
    "body": "male",
    "name": "shirtcasual_mr1_028",
    "source": "charlooksnpc:sandy"
+  },
+  {
+   "hash": "d59862c3",
+   "state": "44e21c90",
+   "slot": "acc",
+   "body": "female",
+   "name": "necklacependant_fr1_000",
+   "source": "tryonpieces:d59862c3"
   },
   {
    "hash": "d5c45104",

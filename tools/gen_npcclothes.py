@@ -6,6 +6,7 @@ own look data:
   - charlooksworn.LOOKS[id]['outfit']   clothes confirmed worn on a console (highest authority)
   - charlooksdata.PRESETS[*]['outfit']  hand-made / picked preset outfits
   - charlooksnpc.LOOKS[*][9]            the generated NPC looks: the last field is the outfit kit string
+  - a short hand list of named character chains (tryonpieces.py) that no mined look wears (chains-165)
 
 Each outfit token is a garment item code (8 hex) optionally worn at a non-base StateName (8 hex); base is 44e21c90.
 In charlooksnpc a non-base state is written as 'hash.state'. The catalog is de-duplicated by (hash, state). slot and
@@ -103,6 +104,19 @@ for row in charlooksnpc.LOOKS:
         w = who if who in WHO_BODY else FIT_WHO.get(piece_fit(norm_hash(h)))
         add(h, state, w, 'charlooksnpc:%s' % lid)
 
+# 4) character chains (chains-165): named necklaces made for a player body that the community asked for (Discord
+# thread 1583128788676378624), each defined as a try-on piece in tryonpieces.py. These are worn by no mined look, so
+# the three below would never appear from the sources above; they are listed here so the catalog holds them by name.
+# slot ('acc') and the model name come from npcpiecedata like every other entry, nothing invented. a1f5ca2e (Roxy's
+# Chain, Silver) and feaf853e (Sexyy Red's Chain) are already present from mined looks, so they are not repeated.
+CHARACTER_CHAINS = (
+    ('10591fb9', 'lucia'),   # Roxy's Chain (Gold)
+    ('d59862c3', 'lucia'),   # Bae-Luxe Chain
+    ('9f6df893', 'jason'),   # Boobie Ike's Chain
+)
+for _h, _who in CHARACTER_CHAINS:
+    add(_h, BASE_STATE, _who, 'tryonpieces:%s' % _h)
+
 
 def body_of(e):
     ws = e.whos
@@ -131,8 +145,9 @@ out.sort(key=lambda r: (r['hash'], r['state']))
 catalog = {
     'version': '1.65.0',
     'note': ("NPC clothes (garment) hashes mined from the game's other-people looks: charlooksworn (confirmed), "
-             'charlooksdata presets, charlooksnpc (generated). De-duplicated by (hash, state). slot and name from '
-             'npcpiecedata; body from the looks that wear the piece. Display data only; no save is read or written.'),
+             'charlooksdata presets, charlooksnpc (generated), plus named character chains (tryonpieces) no look '
+             'wears. De-duplicated by (hash, state). slot and name from npcpiecedata; body from the looks that wear '
+             'the piece. Display data only; no save is read or written.'),
     'base_state': BASE_STATE,
     'slots': sorted(VALID_SLOTS),
     'count': len(out),

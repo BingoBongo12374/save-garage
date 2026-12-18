@@ -4,8 +4,9 @@ hashes worn by the game's other people, so a player can browse and try them on. 
 
 The data lives in engine/npcclothes.json, generated offline by tools/gen_npcclothes.py from the engine's own look
 data: charlooksworn (clothes confirmed worn on a console), charlooksdata presets (hand-made / picked outfits) and
-charlooksnpc (the generated NPC looks, whose last field is the outfit kit). Each entry is one garment worn at one
-StateName (variation); the same hash can appear at several states, so the catalog is de-duplicated by (hash, state).
+charlooksnpc (the generated NPC looks, whose last field is the outfit kit), plus a short hand list of named character
+chains (tryonpieces.py) that no mined look wears. Each entry is one garment worn at one StateName (variation); the
+same hash can appear at several states, so the catalog is de-duplicated by (hash, state).
 
 Entry fields:
   hash   - the garment item code, 8 hex digits, lower case.
@@ -15,8 +16,9 @@ Entry fields:
            full (full-body), other, or unknown when the piece is not in npcpiecedata.
   body   - 'female' (Lucia / fr1), 'male' (Jason / mr1) or 'both', from the looks that wear the piece.
   name   - the garment model name from npcpiecedata (e.g. tanktopcropped_fr1_004), or null when unresolved.
-  source - a look/file the piece was taken from (charlooksworn / charlooksdata / charlooksnpc + the look id);
-           the most authoritative source wins (confirmed worn > preset > generated).
+  source - a look/file the piece was taken from (charlooksworn / charlooksdata / charlooksnpc + the look id, or
+           tryonpieces + the hash for a named character chain no look wears); the most authoritative source wins
+           (confirmed worn > preset > generated > character chain).
 """
 import json
 import os
