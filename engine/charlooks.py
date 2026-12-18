@@ -516,6 +516,7 @@ import charlookscache as CC
 import charlooksdata as C
 import charlooksnpc as NPC
 import charlooksworn as CW
+import forcelooksdata as FLD
 import featurelib as fl
 import garmentdata
 import guns
@@ -1135,11 +1136,35 @@ EXPERIMENTAL = (
      'hair': [['22db74fa', BASE], ['103632d5', BASE], ['f34625b2', BASE], ['72c83830', BASE]],
      'body': [], 'outfit': []},
 )
+# 1.65.0 (forcelooks-165): the owner's explicit decision to SHIP the Alien and Mangrove NPC looks even though they are
+# not perfect, with a clear in-app warning. They come from community NPC-cache dumps shaped like a working save's look
+# (face/hair/body/worn/outfit and the render-cache entries, forcelooksdata.LOOKS), but they carry NO head kit and NO
+# model, so the generated-look apply path cannot write them (it reskins the head record and the read-back then finds no
+# head: FeatureError('no_look')). They are 'rawworn' (and so 'cw' + 'community'): apply() writes the dump's worn record,
+# render cache and outfit pointers directly and leaves the look (head) records as they are (plan() returns [] for a
+# rawworn look); the write reuses the confirmed community-save apply path (worn_for/cache_for), it does not duplicate a
+# writer. Each look's render cache is scoped to its own application (cache_for's community branch merges look['cache']
+# over ALL_CACHE for that write only), so mangrove's brows kit cae6f4d1, which is in 8 Jason looks' FACE group and
+# already in ALL_CACHE with different bytes, is never re-registered globally and those looks' bytes are untouched.
+# Alien's shop-item hair kit 83675bce (items.ITEMS) is dropped in forcelooksdata. EXPERIMENTAL and never console-tested:
+# with no head of their own the body or some parts may not render and may fall back to a default look or a wrong skin
+# tone; LOOK_NOTES carries the honest warning the UI shows. Safety is proven in tests/test_forcelooks_165.py.
+EXPERIMENTAL = EXPERIMENTAL + tuple(
+    {'id': pid, 'model': None, 'who': d['who'], 'fit': 'fr1' if d['who'] == 'lucia' else 'mr1', 'name': d['name'],
+     'about': '', 'src': 'gen', 'gen': True, 'kind': d['kind'], 'outfits': 1,
+     'face': [list(x) for x in d['face']], 'hair': [list(x) for x in d['hair']], 'body': [list(x) for x in d['body']],
+     'outfit': [list(x) for x in d['outfit']], 'worn': [list(x) for x in d['worn']], 'zone': list(d['zone']),
+     'after': list(d['after']), 'looked': list(d['looked']), 'cache': {k: v.encode() for k, v in d['cache'].items()},
+     'cw': True, 'community': True, 'rawworn': True, 'faceOnly': False}
+    for pid, d in FLD.LOOKS.items())
 # The hand-added experimental looks, by (who, id): they carry 'gen' so the page marks them never console-tested, but
 # they are NOT in the generated charlooksnpc catalogue and are deliberate exceptions to its whole-look invariants
 # (they may share a head with another 'people' look, told apart by now()'s share tiebreak, and need no outfit or
-# resolvable ped-data model). test_npcall_158 excludes them from those generated-catalogue checks.
+# resolvable ped-data model; a rawworn look has no head at all). test_npcall_158 excludes them from those checks.
 EXPERIMENTAL_IDS = frozenset((p['who'], p['id']) for p in EXPERIMENTAL)
+# 1.65.0 (forcelooks-165): the raw-worn experimental looks (no head, no model), told apart from the rest of EXPERIMENTAL
+# for the few generated-catalogue invariants that assume a generated whole look with a head and a resolvable model.
+RAWWORN_IDS = frozenset((p['who'], p['id']) for p in EXPERIMENTAL if p.get('rawworn'))
 LOOK_NOTES[('lucia', 'redneck17b')] = {
     'tattoos': frozenset(),
     'note': 'This is a hand-built, best-effort look for a requested redneck character, made from a dump of this exact '
@@ -1148,6 +1173,14 @@ LOOK_NOTES[('lucia', 'redneck17b')] = {
             'herself and not as Lucia’s body. Her white hair may load in a different or default colour. If you would '
             'rather keep your own skin, tick Keep the player’s own skin. To take it off again, put Lucia’s own look '
             'back.'}
+# 1.65.0 (forcelooks-165): the owner asked for a prominent, honest warning on the two shipped-anyway raw-worn looks.
+_FORCE_NOTE = ('This is a best effort look built from community data, without the game’s own character files for this '
+               'character. It has no head of its own, so Lucia keeps her own head and the look writes only the parts '
+               'that were captured. It is experimental and has not been tested on a console, so on a real console the '
+               'body or some parts may not render correctly and may fall back to a default look or a wrong skin tone. '
+               'It changes the save bytes. Keep a backup. To take it off again, put Lucia’s own look back.')
+for _fid in ('alien_npc15', 'mangrove_npc15'):
+    LOOK_NOTES[('lucia', _fid)] = {'tattoos': frozenset(), 'note': _FORCE_NOTE}
 
 
 def _presets():
@@ -1194,7 +1227,12 @@ def _presets():
     for p in EXPERIMENTAL:                              # 1.64.0 (redneck17b-164): hand-built best-effort looks, not from
         p = {**p, 'face': [list(x) for x in p['face']], 'hair': [list(x) for x in p['hair']],   # a generator
              'body': [list(x) for x in p['body']], 'outfit': [list(x) for x in p['outfit']]}
-        p['worn'], p['faceOnly'] = worn_of(p), face_only(p)
+        if p.get('rawworn'):                           # 1.65.0 (forcelooks-165): the dump's own worn record and render
+            p = {**p, 'worn': [list(x) for x in p.get('worn') or []], 'zone': list(p.get('zone') or []),   # cache carry
+                 'after': list(p.get('after') or []), 'looked': list(p.get('looked') or []),               # it (no head)
+                 'cache': {k: (v if isinstance(v, bytes) else v.encode()) for k, v in (p.get('cache') or {}).items()}}
+        else:
+            p['worn'], p['faceOnly'] = worn_of(p), face_only(p)
         out.setdefault((p['who'], p['id']), p)
     for who in WHO:
         out[(who, 'own')] = {'id': 'own', 'who': who, 'name': P.NAME[who], 'model': ('player_story000_00' if who == 'lucia'
@@ -2754,6 +2792,8 @@ def plan(t, who, choice):
     pick = choice[4] if len(choice) > 4 else None  # BODY SLIDERS
     if kind == 'preset' and recipe_of(arg[0]):     # 1.60.0 (nikolook): the recipe's lists, whole
         return recipe_plan(t, who, arg[0], pick)
+    if kind == 'preset' and arg[0].get('rawworn'):  # 1.65.0 (forcelooks-165): no head kit of its own; the worn record
+        return []                                   # and render cache carry it (extras), the look records are left as is
     if not recs:
         raise fl.FeatureError('no_look')
     if kind == 'custom':                           # 1.62.0 (anyhash-162): custom hashes (charlookshash.py)

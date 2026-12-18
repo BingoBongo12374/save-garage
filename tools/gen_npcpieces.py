@@ -74,7 +74,10 @@ def _looks():
     by, own, names, body = collections.defaultdict(set), set(), {}, {}
     for p in L.PRESETS.values():
         m = p.get('model') or ''
-        if m.startswith('player_') or p.get('id') == 'own':
+        # 1.65.0 (forcelooks-165): the raw-worn experimental looks (Alien, Mangrove) come from a community NPC-cache
+        # dump, not from the ped data this catalogue is built from, and carry no model; their dump outfit pieces are
+        # deliberately left out of the catalogue (the EXPERIMENTAL note: an outfit here would perturb npcpieces).
+        if m.startswith('player_') or p.get('id') == 'own' or (p['who'], p['id']) in getattr(L, 'RAWWORN_IDS', ()):
             continue
         names.setdefault(m, p['name'])
         body.setdefault(p['name'], set()).add(p['who'])
