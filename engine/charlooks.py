@@ -1036,6 +1036,30 @@ EXPERIMENTAL = (
               ['ed030e9a', BASE]],
      'hair': [['d0ca3df5', BASE], ['2610cc2d', BASE], ['b729b424', BASE]],
      'body': [], 'outfit': []},
+    # 1.65.0 (npcimport-165): two looks the community produced with the "add an NPC from a hash line" method (an older
+    # community/AI upload of charlooksnpc.py). engine/charlooksnpc.py is generated and verified against its generator,
+    # so it is not hand-edited; these are carried here like redneck17b. Only these two have a model no generated look
+    # already offers, so only these can be hand-added without clashing with the catalogue's one-look-per-model rule;
+    # the upload's other new looks are extra outfits of models the generator already offers (the Nine1Nine dancers and
+    # bartenders, the hand-made Mandy) and need its ped data to add properly, so they are left out. A kit is kept only
+    # where charlooksdata.ROLES knows its role (the upload grouped some garment kits, e.g. bella's afbd04f3 and
+    # 3a1dc245, as face; those are dropped, never guessed). bella_npc15 came as a raw hash line
+    # (npc.15=0x08DF843E0D78A193|look:11,=KIT:CAT,...); its face kits are a whole head set, its hair a style with a
+    # colour. Like redneck17b and every model of many people, these are face and hair only: no body kit, no skin kit
+    # (complexion, overlay) so the player keeps their own body and skin (skin_unsure stays off), and no outfit (an
+    # outfit here would also perturb the npcpieces catalogue). EXPERIMENTAL, never tested on a console; the page says so.
+    {'id': 'bella_npc15', 'model': '0x08DF843E0D78A193', 'who': 'lucia', 'fit': 'fr1', 'name': 'Bella (JOH Hostess)',
+     'about': '', 'src': 'gen', 'gen': True, 'kind': 'people', 'outfits': 11,
+     'face': [['3cd8ba84', BASE], ['9a20772d', BASE], ['adb206b7', BASE], ['0729c39e', BASE], ['2c95832e', BASE],
+              ['32e6191c', BASE]],
+     'hair': [['9b192bf8', BASE], ['d7a20425', BASE], ['076fa456', BASE], ['103632d5', BASE]],
+     'body': [], 'outfit': []},
+    {'id': 'pg_tattoo_artist', 'model': 's_f_x_pg_tattooparlour_casual_mixed_low_00', 'who': 'lucia', 'fit': 'fr1',
+     'name': 'PG Tattoo Artist', 'about': '', 'src': 'gen', 'gen': True, 'kind': 'people', 'outfits': 1,
+     'face': [['56fa904d', BASE], ['9a20772d', BASE], ['adb206b7', BASE], ['6a37d124', BASE], ['ac0ee7d7', BASE],
+              ['11d5c4f0', BASE]],
+     'hair': [['22db74fa', BASE], ['103632d5', BASE], ['f34625b2', BASE], ['72c83830', BASE]],
+     'body': [], 'outfit': []},
 )
 # The hand-added experimental looks, by (who, id): they carry 'gen' so the page marks them never console-tested, but
 # they are NOT in the generated charlooksnpc catalogue and are deliberate exceptions to its whole-look invariants
