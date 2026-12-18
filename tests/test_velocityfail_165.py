@@ -65,7 +65,35 @@ class DefaultOn(unittest.TestCase):
         self.assertIsInstance(cf, poolrouting.CryptChain)
         svc = [m.service for m in cf.members]
         self.assertEqual([getattr(s, 'SERVICE', None) for s in svc], [VSVC])
-        self.assertIsInstance(svc[0], velocity.VelocityCrypt)
+        # the member is the chain adapter, which wraps a real VelocityCrypt and maps its errors to a pass-on exception
+        self.assertIsInstance(svc[0], app._VelocityChainMember)
+        self.assertIsInstance(svc[0]._inner, velocity.VelocityCrypt)
+
+    def test_velocity_failure_passes_on_to_the_pool(self):
+        # the failover regression guard: when Velocity fails (unreachable, rate limited, a worker that failed or
+        # stalled), the chain must try the next member (the pool), not abort. The adapter maps VelocityError to
+        # garlic.Unavailable, which CryptChain.PASS_ON catches.
+        import garlic
+        boom = velocity.VelocityCrypt('https://api.vty.dev')
+
+        def fail(*a, **k):
+            raise velocity.VelocityRateLimited('Velocity is rate limiting requests (HTTP 429)')
+
+        boom.decrypt = fail
+        boom.encrypt = fail
+        boom.resign = fail
+        velo = app._VelocityChainMember(boom)
+        pool = Recorder('a community console in the Save Garage pool')
+        # open the pool's crypt-consent gate so the chain can reach it; the point of the test is the pass-on, not consent
+        with patch.object(app, 'POOL_CRYPT', pool), patch.object(app, 'VELOCITY_CRYPT', velo), \
+                patch.object(app, 'pool_crypt_allowed', lambda: True):
+            cf = app._crypt_fallback(None, None)
+            # Velocity raises, so the pool must do the work and be the one that answers
+            cf.decrypt('img', 'out', on_status=None)
+        self.assertEqual(pool.calls, ['decrypt'])
+        # and a bare VelocityError from the adapter is a garlic pass-on type
+        with self.assertRaises(garlic.Unavailable):
+            velo.decrypt('img', 'out')
 
     def test_velocity_before_pool_and_backup(self):
         # with a pool and a backup in play, the order is own console -> Velocity -> pool -> backup

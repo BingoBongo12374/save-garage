@@ -512,13 +512,44 @@ def velocity_failover_on():
     return velocity.failover_on()
 
 
+class _VelocityChainMember:
+    """Adapts a VelocityCrypt for a poolrouting.CryptChain. A Velocity failure (unreachable, rate limited, a worker that
+    failed or stalled, a bad reply) means the save never left Velocity, so it is raised as garlic.Unavailable, which the
+    chain's PASS_ON catches to try the next member (the Save Garage pool, then the maintainer backup) instead of letting
+    the whole chain fail. This mirrors how the pool and backup members (engine/relayworker.py) raise garlic.Unavailable
+    on failure so the chain hands on. Every other attribute (SERVICE, STOPPABLE, BUSY_TRIES, available, status) is
+    delegated to the wrapped VelocityCrypt so the chain treats it exactly as before, only its errors now pass on."""
+
+    def __init__(self, inner):
+        self._inner = inner
+
+    def __getattr__(self, name):
+        return getattr(self._inner, name)
+
+    def _call(self, op, args, kw):
+        try:
+            return getattr(self._inner, op)(*args, **kw)
+        except velocity.VelocityError as e:
+            raise garlic.Unavailable(503) from e
+
+    def decrypt(self, *a, **k):
+        return self._call('decrypt', a, k)
+
+    def encrypt(self, *a, **k):
+        return self._call('encrypt', a, k)
+
+    def resign(self, *a, **k):
+        return self._call('resign', a, k)
+
+
 def _velocity_crypt():
     """The VelocityCrypt that stands behind GarlicSaves as the default crypt failover, or None when it is switched off
-    (SAVEGARAGE_VELOCITY=off) or cannot be built. No account, no token: a self-contained client of api.vty.dev."""
+    (SAVEGARAGE_VELOCITY=off) or cannot be built. No account, no token: a self-contained client of api.vty.dev. Wrapped
+    so a Velocity failure passes on to the pool/backup instead of failing the chain (see _VelocityChainMember)."""
     if not velocity_failover_on():
         return None
     try:
-        return velocity.from_env(version=VERSION)
+        return _VelocityChainMember(velocity.from_env(version=VERSION))
     except Exception:
         return None
 
