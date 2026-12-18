@@ -42,7 +42,10 @@ class SignIn(unittest.TestCase):
 
     def test_saving_several_saves_needs_the_sign_in(self):
         self.assertIn('/api/patch-many', app.NEEDS_SIGNIN)
-        with patch.dict(app.STATE, self.OPEN), patch.object(app.G, 'key', None), patch.object(app, 'start_job') as start:
+        # OWN pinned to None so the guard is tested as a default build sees it: with an own console worker configured
+        # (own_alone()) the save work does not need the GarlicSaves sign-in, which is correct and a separate case.
+        with patch.dict(app.STATE, self.OPEN), patch.object(app.G, 'key', None), patch.object(app, 'OWN', None), \
+                patch.object(app, 'start_job') as start:
             self.assertEqual(request('POST', '/api/patch-many', {'items': [{'slot': SLOT, 'money': []}]}),
                              (409, {'error': 'not_signed_in', 'detail': ''}))
             self.assertEqual(request('POST', '/api/patch', {'slot': SLOT, 'money': []})[1]['error'], 'not_signed_in')
