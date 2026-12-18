@@ -10589,5 +10589,12 @@
 "Outerwear": "Верхняя одежда",
 "Previewed on the model.": "Предпросмотр на модели.",
 "Category": "Категория",
-"Every clothing item in the game, other characters’ pieces included. Try one on, or paste any item code below. Some have no 3D model yet, and writing one needs Experimental options turned on.": "Вся одежда в игре, включая вещи других персонажей. Примерьте что-нибудь или вставьте ниже любой код предмета. У некоторых пока нет 3D-модели, а для записи нужно включить экспериментальные параметры."
+"Every clothing item in the game, other characters’ pieces included. Try one on, or paste any item code below. Some have no 3D model yet, and writing one needs Experimental options turned on.": "Вся одежда в игре, включая вещи других персонажей. Примерьте что-нибудь или вставьте ниже любой код предмета. У некоторых пока нет 3D-модели, а для записи нужно включить экспериментальные параметры.",
+"Chest": "Грудь",
+"Belly": "Живот",
+"Hips": "Бёдра",
+"Arms": "Руки",
+"Side": "Сбоку",
+"Saved shape": "Сохранённая форма",
+"Dots": "Точки"
 }

@@ -10589,5 +10589,12 @@
 "Outerwear": "Odzież wierzchnia",
 "Previewed on the model.": "Podgląd na modelu.",
 "Category": "Kategoria",
-"Every clothing item in the game, other characters’ pieces included. Try one on, or paste any item code below. Some have no 3D model yet, and writing one needs Experimental options turned on.": "Każdy element odzieży w grze, w tym stroje innych postaci. Przymierz jeden lub wklej poniżej dowolny kod przedmiotu. Niektóre nie mają jeszcze modelu 3D, a zapisanie wymaga włączonych opcji eksperymentalnych."
+"Every clothing item in the game, other characters’ pieces included. Try one on, or paste any item code below. Some have no 3D model yet, and writing one needs Experimental options turned on.": "Każdy element odzieży w grze, w tym stroje innych postaci. Przymierz jeden lub wklej poniżej dowolny kod przedmiotu. Niektóre nie mają jeszcze modelu 3D, a zapisanie wymaga włączonych opcji eksperymentalnych.",
+"Chest": "Klatka piersiowa",
+"Belly": "Brzuch",
+"Hips": "Biodra",
+"Arms": "Ramiona",
+"Side": "Bok",
+"Saved shape": "Zapisany kształt",
+"Dots": "Kropki"
 }

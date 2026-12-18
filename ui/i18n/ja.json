@@ -10589,5 +10589,12 @@
 "Outerwear": "アウター",
 "Previewed on the model.": "モデルでプレビュー中。",
 "Category": "カテゴリー",
-"Every clothing item in the game, other characters’ pieces included. Try one on, or paste any item code below. Some have no 3D model yet, and writing one needs Experimental options turned on.": "ゲーム内のすべての衣類です。他のキャラクターのものも含まれます。ひとつ試着するか、下に任意のアイテムコードを貼り付けてください。まだ3Dモデルがないものもあり、書き込むには実験的オプションを有効にする必要があります。"
+"Every clothing item in the game, other characters’ pieces included. Try one on, or paste any item code below. Some have no 3D model yet, and writing one needs Experimental options turned on.": "ゲーム内のすべての衣類です。他のキャラクターのものも含まれます。ひとつ試着するか、下に任意のアイテムコードを貼り付けてください。まだ3Dモデルがないものもあり、書き込むには実験的オプションを有効にする必要があります。",
+"Chest": "胸",
+"Belly": "お腹",
+"Hips": "腰",
+"Arms": "腕",
+"Side": "側面",
+"Saved shape": "保存済みの形",
+"Dots": "ドット"
 }
