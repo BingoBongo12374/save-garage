@@ -10589,5 +10589,12 @@
 "Outerwear": "Vêtements d’extérieur",
 "Previewed on the model.": "Aperçu sur le modèle.",
 "Category": "Catégorie",
-"Every clothing item in the game, other characters’ pieces included. Try one on, or paste any item code below. Some have no 3D model yet, and writing one needs Experimental options turned on.": "Chaque vêtement du jeu, ceux des autres personnages compris. Essaie-en un, ou colle n’importe quel code d’article ci-dessous. Certains n’ont pas encore de modèle 3D, et en écrire un nécessite d’activer les options expérimentales."
+"Every clothing item in the game, other characters’ pieces included. Try one on, or paste any item code below. Some have no 3D model yet, and writing one needs Experimental options turned on.": "Chaque vêtement du jeu, ceux des autres personnages compris. Essaie-en un, ou colle n’importe quel code d’article ci-dessous. Certains n’ont pas encore de modèle 3D, et en écrire un nécessite d’activer les options expérimentales.",
+"Chest": "Poitrine",
+"Belly": "Ventre",
+"Hips": "Hanches",
+"Arms": "Bras",
+"Side": "Côté",
+"Saved shape": "Forme enregistrée",
+"Dots": "Points"
 }

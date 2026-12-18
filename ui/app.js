@@ -6781,19 +6781,11 @@
   let m3dHqHigh = () => false;
   const m3dQuality = () => (Q3 ? (!Q3.picked() && m3dHqHigh() ? 'hd' : Q3.current()) : 'web');
   const m3dTier = t => (t ? (m3dQuality() === 'hd' && t.hd) || t.web : null);
-  // the new Wardrobe's HD+ super-detail tier (ui/wardrobe: avatar-stream tiersFor, index.js drawQuality). The on-page
-  // body preview reaches it only when the assets carry the tier (manifest.hdplus), the 3D quality is High, and the
-  // player turned HD+ on in the new Wardrobe (its own pref, sg-wdx-prefs 'hdplus'): the same gate the Wardrobe uses,
-  // so the two views pick the same tier. The shared quality menu has no HD+ option; picking it in the Wardrobe sets
-  // this pref and sets the shared quality to High (index.js setQuality -> host.setQuality -> m3dPick)
+  // Start with the Wardrobe's HD+ setting. A local override applies only to the open preview.
   const m3dHdPlus = () => {
     if (m3dQuality() !== 'hd' || !S.models3d?.manifest?.hdplus) return false;
     try { return JSON.parse(localStorage.getItem('sg-wdx-prefs') || '{}').hdplus === true; } catch { return false; }
   };
-  // the best file of a tiered body / look for the body preview: HD+ when it is on and this one carries it (the
-  // Wardrobe's tiersFor best: hdp, else hd, else web), else the shared hd / web pick. Falls back the same way the
-  // Wardrobe does when a piece has no HD+ file
-  const m3dBestTier = t => (t ? (m3dHdPlus() && t.hdp) || m3dTier(t) : null);
   const M3D_QS = [['simple', 'Simple'], ['web', 'Normal'], ['hd', 'High']];
   // the 3D quality menu, the same beside every 3D view and in Help. Never disabled: a quality can be picked while a
   // view loads, which stops that load and starts the new one (#172: the Mod shop's menu was disabled while High loaded)
@@ -6896,7 +6888,8 @@
     }
     if (W3.viewer) { W3.ctl?.abort(); W3.ctl = null; W3.viewer.dispose(); W3.viewer = null; W3.who = ''; W3.base = ''; W3.redo = !!W3.run; }
     if (GN.viewer) { GN.ctl?.abort(); GN.viewer.dispose(); GN.viewer = null; GN.key = ''; GN.failed = ''; }   // the gun in 3D (gn3dMount loads it again)
-    if (B3.viewer) { B3.ctl?.abort(); B3.ctl = null; B3.viewer.dispose(); b3dIdleStop(); B3.viewer = null; B3.who = ''; B3.base = ''; B3.key = ''; B3.quality = ''; B3.framed = false; if (B3.failed === 'lost') B3.failed = ''; }   // the Body sliders' body (b3dSync loads it again on the new quality)
+    if (B3.choice) delete B3.choice.plus;
+    if (B3.viewer) { B3.ctl?.abort(); B3.ctl = null; B3.viewer.dispose(); b3dIdleStop(); B3.viewer = null; B3.who = ''; B3.key = ''; B3.quality = ''; if (B3.failed === 'lost') B3.failed = ''; }   // the Body sliders' body (b3dSync loads it again on the new quality)
     if (W3.failed === 'lost') W3.failed = '';
     if (viewFor(S.state || {}) === 'edit') { S.mainKey = ''; renderMain(); }
     if (fk) { try { main.querySelector(fk)?.focus({preventScroll: true}); } catch { /* not a selector */ } }
@@ -9297,23 +9290,11 @@
     })();
   }
 
-  // ---- the APPROXIMATE 3D body preview for the Body sliders section (GitHub #465). Since 1.64.0 it shapes the SAME real
-  // character body the Wardrobe's 3D view uses: viewer3d.js (m3dModule) loads the character's model through the models3d
-  // plumbing, the same choice w3dApply makes (b3dLook) - the whole baked look the character is wearing now when the
-  // assets carry it (w3dLook, HD only), else Lucia's or Jason's plain base body (w3dChar(who).base and layers), at the
-  // same tier the Wardrobe shows (m3dBestTier: the HD+ super-detail model on High when HD+ is on and the assets carry
-  // it, else hd, else web). So a character with a look / NPC swap applied gets that look's own body at the Wardrobe's
-  // own detail, matching the Wardrobe preview. Then the Body
-  // slider amounts are turned into a body shape (ui/body3d.js bodyPose: per-bone scales over the base skeleton's rest
-  // pose) and laid on with viewer.setPose, on the look model or the base alike. It stays
-  // an approximate guide (the bone scale is not the game's blend; the banner says so), but on the real mesh, not a
-  // primitive mannequin. Lazy, like the other on-page 3D views: the viewer and the model load only when the preview is
-  // opened, and it is let go when the section leaves the page (b3dMount/b3dClose, from the render's after-pass). Inside
-  // the Body sliders section only. When the models aren't reachable (offline, grant refused, no base) it says so, as the
-  // Wardrobe view does, and draws nothing.
+  // Body sliders (#465). The preview is optional and display-only. Its model,
+  // clothes and saved-shape comparison never enter the character or outfit edits.
   let B3_MOD = null, B3_POSE = null;
-  const b3dModule = () => (B3_MOD ||= import('./body3d.js' + m3dVer()).then(m => { B3_POSE = m.bodyPose; return m; }).catch(e => { B3_MOD = null; throw Object.assign(e, {code: 'module'}); }));
-  const B3 = {host: null, viewer: null, who: '', base: '', want: null, key: '', quality: '', run: null, ctl: null, framed: false, failed: '', loading: false, spin: false,
+  const b3dModule = () => (B3_MOD ||= import('./body-preview.js' + m3dVer()).catch(e => { B3_MOD = null; throw Object.assign(e, {code: 'module'}); }));
+  const B3 = {host: null, viewer: null, who: '', want: null, key: '', quality: '', ctl: null, failed: '', loading: false, spin: false,
     idle: {rig: null, clock: 0, prev: 0, drawn: 0, amp: 0, active: false, bound: null}};
   // the preview plays the SAME idle animation the new Wardrobe shows (ui/wardrobe/viewer-idle.js, createIdle), over the
   // same viewer3d.js Viewer the Wardrobe drives: the character stands in the game's relaxed idle pose (viewer-stances.js)
@@ -9321,15 +9302,16 @@
   // bones; the idle only turns them, so the two compose). Lazy and best effort: if the idle/stances modules can't load,
   // the preview falls back to the still posed body. Off (still, in the standing pose) with prefers-reduced-motion or on a
   // software graphics driver, as the Wardrobe's idle is.
-  let B3_IDLE = null, B3_I = null, B3_ST = null, B3_THREE = null;
+  let B3_IDLE = null, B3_I = null, B3_ST = null, B3_HEELS = null, B3_THREE = null;
   const b3dIdleModule = () => (B3_IDLE ||= Promise.all([
     import('./wardrobe/viewer-idle.js' + m3dVer()), import('./wardrobe/viewer-stances.js' + m3dVer()), import('three')])
-    .then(([I, St, THREE]) => { B3_I = I; B3_ST = St.STANCES; B3_THREE = THREE; return true; })
+    .then(([I, St, THREE]) => { B3_I = I; B3_ST = St.STANCES; B3_HEELS = St.HEELS; B3_THREE = THREE; return true; })
     .catch(() => { B3_IDLE = null; return false; }));
   const b3dIdleOk = () => !!B3_I && !!B3.viewer?.base && !B3.viewer.software && !matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function b3dStance(who) {                                     // the game's relaxed standing pose, as the Wardrobe shows it
+  function b3dStance(who, heels) {                                     // the game's relaxed standing pose, as the Wardrobe shows it
     if (!B3.viewer?.base) return;
-    B3.viewer.setStance(B3_ST?.[who]?.idle || null, false);
+    if (heels && B3_ST?.[who]?.heels) B3.viewer.setStance(B3_ST[who].heels, false);
+    else B3.viewer.setStance(B3_ST?.[who]?.idle || null, false);
   }
   function b3dIdleBind() {                                      // the idle rig over the body as it stands now (after setStance)
     const v = B3.viewer, I = B3_I;
@@ -9377,6 +9359,8 @@
     const s = slotOf(S.slot), R = s && S.items[s.file]?.charLooks, SL = R?.sliders || [], out = {};
     for (const el of $$(`input[data-cl-slider][data-who="${CSS.escape(who)}"]`, main)) {
       const x = SL.find(y => y.id === el.dataset.clSlider), o = x?.opts[+el.value];
+      // Some axes start above zero. Their first notch is not the untouched shape.
+      if (el.dataset.b3dUnset !== undefined) continue;
       if (x && o && typeof o[0] === 'number') out[x.name] = o[0];
     }
     return out;
@@ -9384,12 +9368,98 @@
   // the model the Wardrobe 3D view loads for this character's current state (w3dApply's own choice): the game outfit
   // the character is wearing now (outfits.py 'worn'), when the assets carry its whole baked look (w3dLook, HD only). So
   // a character wearing a look / NPC swap the assets know gets that look's own body sculpted, matching the Wardrobe
-  // preview. Otherwise '' and the plain base body, exactly as the Wardrobe falls back on Light quality, offline, or a
-  // look the assets have no baked model of.
+  // preview. Otherwise b3dChoices offers separate clothing pieces on the selected model.
   function b3dLook(who) {
     const f = slotOf(S.slot)?.file, oc = f ? ofChar(f, who) : null;
     const id = oc && !oc.problem ? (oc.outfits || []).find(o => o.worn)?.gameOutfit || '' : '';
     return w3dLook(who, id) ? id : '';
+  }
+  // Comparison choices live only in the open preview. A new slot, character or
+  // staged look follows the save again. Never write these choices into a draft.
+  const B3_REGIONS = ['All', 'Chest', 'Belly', 'Hips', 'Legs', 'Arms', 'Back', 'Neck'];
+  function b3dRegion(name) {
+    const [group, part] = name.split(': ');
+    if (['Breasts', 'Chest'].includes(group) || part === 'chest') return 'Chest';
+    if (['Hip', 'Butt'].includes(group) || ['hip', 'butt'].includes(part)) return 'Hips';
+    if (group === 'Thigh' || ['calf', 'thigh'].includes(part)) return 'Legs';
+    if (group === 'Belly' || ['belly', 'obliques'].includes(part)) return 'Belly';
+    return part === 'neck' ? 'Neck' : part === 'back' ? 'Back' : 'Arms';
+  }
+  function b3dChoices(who, ph) {
+    const s = slotOf(S.slot), file = s.file, R = S.items[file].charLooks, d = draftOf(file);
+    const pick = clEdit(d.charLooks)[who], now = clNowOf(s, R, who) || R.characters[who];
+    const active = pick?.restore ? 'own' : pick?.preset || (d.mmChar?.model?.id ? '#' + d.mmChar.model.id : now.now || 'own');
+    const source = JSON.stringify([file, who, active]);
+    if (B3.choice?.source !== source) B3.choice = {source, model: '', fit: '', region: 'All', before: false, dots: false};
+    const choice = B3.choice, model = choice.model || active;
+    const presets = (R.presets?.[who] || []).filter(p => p.id !== 'own');
+    const label = id => id === 'own' ? whoName(who) : presets.find(p => p.id === id)?.name || id;
+    const fits = who === 'lucia' ? [
+      ['fit', 'Slim Fit Tank + Training Leggings + Sneakers', ['62d2e13b', '7d8094c9', '0383bb78']],
+      ['dress', 'Scoop Neck Side Slit Dress (Black)', ['0e758813']],
+      ['sports', 'Sports Bodysuit', ['f6b9ab99']]
+    ] : [
+      ['fit', 'Fitted Tank + Sports Shorts', ['dea658c2', '711ebc42']],
+      ['casual', 'Muscle Tank + Classic Joggers', ['088192ed', '239be3cc']],
+      ['sport', 'Eris Sports Tank + Sports Shorts', ['b5eedcd7', '711ebc42']]
+    ];
+    const c = oeChar(file, who);
+    if (c && !c.problem) {
+      const current = d.npcDress?.[who]?.kits?.map(k => k[0]) || c.current?.kits?.map(k => k.id);
+      if (current?.length) fits.push(['current', T('Wearing now'), current]);
+      c.slots.forEach((slot, i) => {
+        const {t, name} = oeSlotLabel(c, slot, file, who);
+        if (t?.kits?.length) fits.push(['slot-' + slot.slot, T('Outfit') + ' ' + (i + 1) + (name && name !== 'Outfit' ? ' · ' + name : ''), t.kits.map(k => k[0])]);
+      });
+    }
+    const worn = model === 'own' && b3dLook(who);
+    if (worn) fits.unshift(['baked', T('Wearing now') + ' · HD', []]);
+    const fit = fits.find(x => x[0] === choice.fit) || fits[0];
+    if (choice.fit && choice.fit !== fit[0]) choice.fit = fit[0];
+    const menu = (key, list, value) => {
+      const el = ph.querySelector('[data-b3d-' + key + ']');
+      el.replaceChildren(...list.map(([id, text]) => new Option(text, id)));
+      el.value = value;
+      el.onchange = () => { choice[key] = el.value; b3dChoices(who, ph); b3dSync(who); };
+    };
+    menu('model', [['', T('NPC swap') + ' · ' + label(active)], ['own', whoName(who)], ...presets.map(p => [p.id, p.name])], choice.model);
+    menu('fit', fits, fit[0]);
+    B3.selection = {model, label: label(model), ids: fit[2], look: fit[0] === 'baked' ? worn : ''};
+    B3.saved = {};
+    for (const x of R.sliders) {
+      const opt = x.opts.find(o => o[1] === now.shape?.[x.id]);
+      if (opt) B3.saved[x.name] = opt[0];
+    }
+    b3dFilter(ph, R);
+    if (!OE.data[file]) oeLoad(file);
+  }
+  function b3dFilter(ph, R) {
+    const grid = ph.closest('.bs-grid'), {region, before, dots} = B3.choice;
+    const parts = new Map(R.sliders.map(x => [x.id, b3dRegion(x.name)]));
+    let heading;
+    for (const row of grid.querySelector('.cl-sl-list').children) {
+      if (row.classList.contains('cl-sl-g')) { heading = row; heading.hidden = true; continue; }
+      row.hidden = region !== 'All' && parts.get(row.querySelector('input').dataset.clSlider) !== region;
+      if (!row.hidden && heading) heading.hidden = false;
+    }
+    for (const b of grid.querySelectorAll('[data-b3d-region]')) b.setAttribute('aria-pressed', String(b.dataset.b3dRegion === region));
+    for (const [key, on] of Object.entries({before, dots})) ph.querySelector('[data-act="bs-' + key + '"]').setAttribute('aria-pressed', String(on));
+    ph.querySelector('.b3d-dots').hidden = !dots || !B3.key;
+    B3.viewer?.render();
+  }
+  function b3dMarkers() {
+    if (!B3.choice?.dots || !B3.viewer?.base || !B3_THREE) return;
+    const v = B3.viewer, p = new B3_THREE.Vector3();
+    for (const b of B3.host.closest('[data-b3d-host]')?.querySelectorAll('[data-bone]') || []) {
+      const bone = v.base.bones.get('SKEL_' + b.dataset.bone);
+      if (!bone) { b.hidden = true; continue; }
+      bone.getWorldPosition(p);
+      if (b.dataset.b3dRegion === 'Chest') p.y += .105;
+      p.project(v.camera);
+      b.hidden = Math.max(Math.abs(p.x), Math.abs(p.y), Math.abs(p.z)) > 1;
+      b.style.left = (1 + p.x) * 50 + '%';
+      b.style.top = (1 - p.y) * 50 + '%';
+    }
   }
   function b3dMount() {
     const ph = main.querySelector('[data-b3d-host]');
@@ -9416,28 +9486,33 @@
     const slot = ph.querySelector('.b3d-slot');
     if (B3.host.parentNode !== slot) slot.append(B3.host);
     B3.host.setAttribute('aria-label', `${T('Approximate preview')}: ${whoName(who)}`);
+    b3dChoices(who, ph);
     b3dSync(who);
   }
   function b3dClose() {
+    B3.choice = B3.selection = B3.saved = B3_POSE = null;
     B3.ctl?.abort();
     B3.viewer?.dispose();
     b3dIdleStop();
     B3.host?.remove();
-    Object.assign(B3, {host: null, viewer: null, who: '', base: '', want: null, key: '', quality: '', run: null, ctl: null, framed: false, failed: '', loading: false, spin: false});
+    Object.assign(B3, {host: null, viewer: null, who: '', want: null, key: '', quality: '', ctl: null, failed: '', loading: false, spin: false});
   }
   // the view's WebGL context lost (out of graphics memory): Simple from now on, and the body again on it (once); on
   // Simple already it says so and waits for the open button or a quality pick (m3dLost, as the other 3D views do)
   function b3dLost(q) {
     const L = m3dLost(q || B3.viewer?.quality);
+    if (B3.choice) B3.choice.plus = false;
     B3.ctl?.abort(); B3.ctl = null;
     B3.viewer?.dispose();
     b3dIdleStop();
-    Object.assign(B3, {viewer: null, who: '', base: '', key: '', quality: '', framed: false, loading: false, failed: L.again ? '' : 'lost'});
+    Object.assign(B3, {viewer: null, who: '', key: '', quality: '', loading: false, failed: L.again ? '' : 'lost'});
     if (L.again) { S.mainKey = ''; renderMain(); } else b3dMarks();
   }
   function b3dMarks() {
     const host = B3.host?.closest('[data-b3d-host]'), msg = main.querySelector('.b3d-msg');
-    host?.querySelectorAll('[data-act="bs-3d-do"], [data-act="bs-3d-spin"]').forEach(btn => { btn.disabled = !B3.viewer?.renderer; });
+    host?.querySelectorAll('[data-act="bs-3d-do"], [data-act="bs-3d-spin"], [data-act="bs-dots"], [data-act="bs-before"]').forEach(btn => { btn.disabled = !B3.key || !B3.viewer?.renderer; });
+    const dots = host?.querySelector('.b3d-dots');
+    if (dots) dots.hidden = !B3.key || !B3.choice?.dots;
     const spinBtn = host?.querySelector('[data-act="bs-3d-spin"]');
     if (spinBtn) spinBtn.setAttribute('aria-pressed', String(!!B3.spin));
     if (!msg) return;
@@ -9451,7 +9526,7 @@
     if (!B3.host) return;
     if (B3.failed === 'lost') { b3dMarks(); return; }        // out of memory on Simple: waits for the open button or a pick
     if (!S.models3d) m3dLoad();
-    const q = m3dQuality(), C = w3dChar(who);
+    const q = B3.choice.plus ? 'hd' : m3dQuality(), C = w3dChar(who);
     if (!C) {                                                // the real body isn't here: models still coming, offline, or none
       const M = S.models3d;
       B3.loading = !!(M?.loading || !M);
@@ -9459,65 +9534,103 @@
       b3dMarks();
       return;
     }
-    const look = b3dLook(who), key = `${who}|${q}|${look}`;
-    B3.want = {who, q, look, key};
-    // already on this character, quality and look: re-shape from the sliders now, live, with no reload
-    if (B3.viewer?.renderer && B3.key === key && B3_POSE) { B3.viewer.setPose(B3_POSE(b3dRegions(who))); b3dMarks(); return; }
-    if (B3.run) return;                                      // a load is under way; it takes B3.want when it is free
-    B3.run = (async () => {
-      for (let n = 0; n < 6 && B3.host && B3.want && B3.want.key !== B3.key; n++) {
-        const want = B3.want, ctl = B3.ctl = new AbortController();
-        const done = await m3dGuard('body', want.q);
-        B3.loading = true; B3.failed = ''; b3dMarks();
-        try {
-          const [mod, CC] = [await m3dModule(), (await b3dModule(), w3dChar(want.who))];
-          await b3dIdleModule();                                 // the Wardrobe's idle + standing poses (best effort; a still body if it can't load)
-          if (!B3.host || ctl.signal.aborted) { done(); break; }
-          if (!CC) { done(); B3.failed = 'none'; break; }
-          if (!B3.viewer?.renderer || B3.quality !== want.q) {
-            B3.viewer?.dispose();
-            b3dIdleStop();
-            B3.viewer = new mod.Viewer(B3.host.querySelector('.b3d-canvas'), {quality: want.q, view: [0.42, 0.1, 1], onDemand: true, onTick: b3dTick});
-            B3.quality = want.q; B3.who = ''; B3.base = ''; B3.framed = false; B3.viewer.setSpin(B3.spin);
+    const {model, ids, look, label} = B3.selection;
+    const plus = q === 'hd' && !!S.models3d?.manifest?.hdplus && (B3.choice.plus ?? m3dHdPlus());
+    const detail = B3.host.closest('[data-b3d-host]').querySelector('[data-act="bs-detail"]');
+    detail.hidden = !S.models3d?.manifest?.hdplus;
+    detail.setAttribute('aria-pressed', String(plus));
+    const key = JSON.stringify([who, q, look, model, ids, plus]);
+    B3.host.setAttribute('aria-label', T('Approximate preview') + ' · ' + label);
+    if (B3.key === key && B3.viewer?.renderer) { b3dLive(who); b3dMarks(); return; }
+    if (B3.loading && B3.ctl && B3.want === key) return;
+    B3.ctl?.abort();
+    const ctl = B3.ctl = new AbortController(), {signal} = ctl;
+    B3.want = key; B3.key = ''; B3.loading = true; B3.failed = '';
+    B3.host.style.visibility = 'hidden';
+    b3dIdleStop();
+    b3dMarks();
+    (async () => {
+      const done = await m3dGuard('body', q);
+      try {
+        const [mod, preview] = await Promise.all([m3dModule(), b3dModule(), b3dIdleModule()]);
+        signal.throwIfAborted();
+        if (!B3.viewer?.renderer || B3.quality !== q) {
+          B3.viewer?.dispose();
+          class BodyViewer extends mod.Viewer {
+            mmRatio() {
+              // Supersample small HD panels on standard-density displays.
+              return this.quality === 'hd' && !this.software ? Math.max(1.5, super.mmRatio()) : super.mmRatio();
+            }
           }
-          // the character's worn look when the assets carry it (w3dLook, HD), else the plain base: the same choice
-          // w3dApply makes, so the figure is the body the Wardrobe preview shows; the sliders shape it just the same.
-          // m3dBestTier reaches the HD+ super-detail model when the Wardrobe would (High, assets carry it, HD+ on), and
-          // falls back to the hd / web file the same way the Wardrobe falls back when there is no HD+ file
-          const L = w3dLook(want.who, want.look), base = L ? `look:${want.look}` : want.who;
-          if (B3.base !== base) { await B3.viewer.loadBase(m3dBestTier(L ? L.src : CC.base), {meshLayers: L ? {} : CC.layers, signal: ctl.signal}); B3.who = want.who; B3.base = base; B3.framed = false; b3dIdleStop(); }
-          if (!B3.viewer.renderer) { done(); break; }
-          // the slider body shape, then the game's relaxed standing pose over it, then bind the idle rig to that pose so
-          // the breathing turns the bones on top (the same layering the Wardrobe uses: setPose shape, setStance stance, idle)
-          B3.viewer.setPose(B3_POSE(b3dRegions(want.who)), false);
-          b3dStance(want.who);
-          b3dIdleBind();
-          if (!B3.framed) { B3.viewer.frame(); B3.framed = true; } else B3.viewer.render();
-          B3.key = want.key; B3.failed = '';
-          m3dDrawn(done);
-        } catch (e) {
-          done();
-          if (!B3.host || ctl.signal.aborted || e?.name === 'AbortError' || B3.viewer?.lost) break;
-          B3.failed = e?.code && M3D_ERR[e.code] ? e.code : 'offline'; B3.key = want.key;   // tried: again on the next change
+          B3.viewer = new BodyViewer(B3.host.querySelector('.b3d-canvas'), {quality: q, backdrop: null, view: [0.22, 0.04, 1],
+            hair: () => false, onChange: b3dMarkers, onDemand: true, onTick: b3dTick});
+          B3.quality = q;
+          B3.viewer.setSpin(B3.spin);
         }
-        B3.loading = false; b3dMarks();
+        const v = B3.viewer;
+        const pieces = ids.map(id => w3dItem(who, id)).filter(g => g && !g.body && !g.hair &&
+          ['top', 'bottom', 'full', 'outer', 'feet', 'gloves', 'neck', 'bracelet', 'watch', 'accessory'].includes(g.slot));
+        const fitted = await preview.dress(v, C, {who, model, pieces, assets: S.models3d.assets, baked: w3dLook(who, look),
+          tier: t => (plus && (t?.hdp || t?.hd)) || m3dTier(t), signal, disposeTree: mod.disposeTree});
+        signal.throwIfAborted();
+        B3.who = who; B3.key = key;
+        B3_POSE = preview.bindControls(v, C, signal, () => b3dLive(who), mod.disposeTree);
+        const heels = [...(B3_HEELS?.mid || []), ...(B3_HEELS?.high || [])];
+        b3dStance(who, fitted || pieces.some(g => g.slot === 'feet' && heels.includes(g.drawable)));
+        b3dLive(who);
+        preview.frameBody(v);
+        v.preset(B3.choice.camera || 'front');
+        B3.host.style.visibility = '';
+        m3dDrawn(done);
+      } catch (e) {
+        done();
+        if (!signal.aborted && !B3.viewer?.lost) B3.failed = M3D_ERR[e?.code] ? e.code : 'offline';
+      } finally {
+        if (B3.ctl === ctl) { B3.loading = false; b3dMarks(); }
       }
-      B3.run = null; B3.loading = false; b3dMarks();
     })();
   }
-  // the body follows a slider while it is dragged (the input handler): a reshape on the real mesh, no reload
-  function b3dLive(who) { if (B3_POSE && B3.viewer?.renderer && B3.who === who && ['lucia', 'jason'].includes(who)) B3.viewer.setPose(B3_POSE(b3dRegions(who))); }
+  function b3dInput(el) {
+    delete el.dataset.b3dUnset;
+    if (B3.choice?.before) {
+      B3.choice.before = false;
+      main.querySelector('[data-act="bs-before"]')?.setAttribute('aria-pressed', 'false');
+    }
+    b3dLive(el.dataset.who);
+  }
+  function b3dLive(who) {
+    if (!B3.key || !B3.viewer?.base || B3.who !== who) return;
+    B3.viewer.setPose(B3_POSE(B3.choice.before ? B3.saved : b3dRegions(who)));
+    b3dIdleBind();
+  }
   // the preview's buttons: open or close it, the view controls (turn, zoom, reset) and the turntable
   function onBody3d(a, b) {
     const who = ['lucia', 'jason'].includes(b.dataset.who) ? b.dataset.who : S.wd.who === 'jason' ? 'jason' : 'lucia';
     if (a === 'bs-3d') { S.wd.body3d = !S.wd.body3d; if (!S.wd.body3d) b3dClose(); wdRender(true); $('[data-act="bs-3d"]')?.focus({preventScroll: true}); return; }
+    if (!B3.choice) return;
+    if (a === 'bs-detail') {
+      B3.choice.plus = b.getAttribute('aria-pressed') !== 'true';
+      b3dSync(who);
+      return;
+    }
+    if (a === 'bs-region' || a === 'bs-before' || a === 'bs-dots') {
+      if (a === 'bs-region') B3.choice.region = b.dataset.b3dRegion;
+      else if (a === 'bs-before') B3.choice.before = !B3.choice.before;
+      else B3.choice.dots = !B3.choice.dots;
+      b3dFilter(main.querySelector('[data-b3d-host]'), S.items[slotOf(S.slot).file].charLooks);
+      if (a === 'bs-before') b3dLive(who);
+      return;
+    }
     const v = B3.viewer;
     if (!v?.renderer) return;
     if (a === 'bs-3d-spin') { B3.spin = !B3.spin; v.setSpin(B3.spin); b.setAttribute('aria-pressed', String(B3.spin)); return; }
     if (a === 'bs-3d-do') {
       const d = b.dataset.do;
       if (d === 'left') v.rotate(-0.3); else if (d === 'right') v.rotate(0.3);
-      else if (d === 'in') v.zoom(0.85); else if (d === 'out') v.zoom(1 / 0.85); else if (d === 'reset') v.reset();
+      else if (d === 'in') v.zoom(0.85); else if (d === 'out') v.zoom(1 / 0.85); else if (['front', 'leftSide', 'back', 'torso', 'legs', 'feet', 'face', 'reset'].includes(d)) {
+        B3.choice.camera = d === 'leftSide' ? 'left' : d;
+        v.preset(B3.choice.camera);
+      }
     }
   }
 
@@ -11178,7 +11291,7 @@
       const nm = /^control [0-9a-f]{8}$/.test(part || '') ? `${esc(T('Control'))} ${esc(part.slice(8))}` : esc(tp || tg);   // a control the game doesn't name: its code
       const en = clSlHelp(x), help = en ? esc(T(en)) : '', hid = `cl-sl-d-${who}-${x.id}`;   // what it changes (slidehelp)
       return `${head}<div class="cl-sl${staged ? ' is-on' : ''}"><label for="cl-sl-${who}-${x.id}" data-no-i18n${help ? ` title="${help}"` : ''}>${nm}</label>
-        <input type="range" id="cl-sl-${who}-${x.id}" min="0" max="${x.opts.length - 1}" step="1" value="${i >= 0 ? i : zero}" data-cl-slider="${x.id}" data-who="${who}"${help ? ` aria-describedby="${hid}" title="${help}" data-no-i18n` : ''} ${on ? '' : 'disabled'}>
+        <input type="range" id="cl-sl-${who}-${x.id}" min="0" max="${x.opts.length - 1}" step="1" value="${i >= 0 ? i : zero}" data-cl-slider="${x.id}" data-who="${who}"${full && i < 0 ? ' data-b3d-unset' : ''}${help ? ` aria-describedby="${hid}" title="${help}" data-no-i18n` : ''} ${on ? '' : 'disabled'}>
         <output class="cl-sl-v" data-no-i18n>${esc(val)}</output><span class="cl-sl-n">${esc(note)}</span>
         <button type="button" class="btn small quiet cl-sl-x" data-act="cl-sl-x" data-who="${who}" data-layer="${x.id}" ${on && (staged || i >= 0) ? '' : 'disabled'} aria-label="${esc(T(staged ? 'Undo this slider' : 'Take this out of the save'))}" title="${esc(T(staged ? 'Undo this slider' : 'Take this out of the save'))}">${ic('x')}</button>${help ? `
         <p class="cl-sl-d" id="${hid}" data-no-i18n>${help}</p>` : ''}</div>`;
@@ -11198,7 +11311,7 @@
       <div class="row cl-back">${open ? '' : `<button type="button" class="btn small" data-act="cl-sl-open" data-who="${who}" ${on ? '' : 'disabled'}>${ic('sliders')}<span>${esc('Show the sliders')}</span></button>`}${state}${reset}${wipe}</div>
       ${open && !full ? `<div class="row cl-sl-share"><label for="cl-sl-code-${who}">${esc('Body code')}</label><input type="text" class="cl-sl-code" id="cl-sl-code-${who}" data-no-i18n spellcheck="false" autocomplete="off" placeholder="SGBODY1-…" maxlength="${CL_CODE_MAX}" ${on ? '' : 'disabled'}>
         <button type="button" class="btn small" data-act="cl-sl-paste" data-who="${who}" ${on ? '' : 'disabled'}>${esc('Use this code')}</button><button type="button" class="btn small quiet" data-act="cl-sl-copy" data-who="${who}">${ic('copy')}<span>${esc('Copy my body code')}</span></button></div>` : ''}
-      ${open ? `<p class="note cl-sl-scale">${esc(CL_SL_SCALE)}</p><div class="cl-sl-list">${rows}</div><p class="note">${esc('Extreme values look extreme in the game, and clothes stretch with the body. To go back, take the sliders out of the save or put the own look back.')}</p>` : ''}</section>`;
+      ${open ? `<p class="note cl-sl-scale">${esc(CL_SL_SCALE)}</p>${full && S.wd.body3d ? `<div class="b3d-filters">${B3_REGIONS.map(r => `<button type="button" class="btn small quiet" data-act="bs-region" data-b3d-region="${r}">${esc(T(r))}</button>`).join('')}</div>` : ''}<div class="cl-sl-list">${rows}</div><p class="note">${esc('Extreme values look extreme in the game, and clothes stretch with the body. To go back, take the sliders out of the save or put the own look back.')}</p>` : ''}</section>`;
   }
   function onCharLooksSlider(el, done) {
     const s = slotOf(S.slot), who = el.dataset.who, R = s && S.items[s.file]?.charLooks, x = (R?.sliders || []).find(y => y.id === el.dataset.clSlider), o = x?.opts[+el.value];
@@ -12166,9 +12279,24 @@
   const b3dPlace = who => !S.wd.body3d ? '' : `<div class="b3d" id="b3d-box" data-b3d-host data-who="${who}">
       <div class="callout caution b3d-banner" role="note"><span class="risk caution">${sign('caution')}${esc('Experimental')}</span>
         <p><strong>Approximate preview</strong><span aria-hidden="true">. </span><span>${esc('A rough 3D guide built from the slider values. It is not the exact body the game shows, which can only be made in the game.')}</span></p></div>
-      <div class="b3d-slot"></div>
+      <div class="b3d-picks">
+        <label>${esc(T('3D model'))}<select data-b3d-model data-no-i18n></select></label>
+        <label>${esc(T('Outfit'))}<select data-b3d-fit data-no-i18n></select></label>
+      </div>
+      <div class="b3d-stage">
+        <div class="b3d-slot"></div>
+        <div class="b3d-dots" hidden>${[['Chest','Spine3'],['Belly','Spine1'],['Hips','Pelvis'],['Arms','L_Forearm'],['Arms','R_Forearm'],['Legs','L_Calf'],['Legs','R_Calf'],['Neck','Neck0']].map(([r,bone]) =>
+          `<button type="button" data-act="bs-region" data-b3d-region="${r}" data-bone="${bone}" aria-label="${esc(T(r))}" title="${esc(T(r))}"></button>`).join('')}</div>
+      </div>
+      <div class="b3d-overlay">
+        <button type="button" class="btn small" data-act="bs-detail" hidden aria-pressed="false">HD+</button>
+        <button type="button" class="btn small" data-act="bs-before" aria-pressed="false">${esc(T('Saved shape'))}</button>
+        <button type="button" class="btn small" data-act="bs-dots" aria-pressed="false">${esc(T('Dots'))}</button>
+      </div>
       <p class="b3d-msg" role="status" aria-live="polite"></p>
       <div class="m3d-tools b3d-tools" role="group" aria-label="View controls">
+        ${[['front','Front'],['leftSide','Side'],['back','Back'],['face','Face'],['torso','Upper body'],['legs','Legs'],['feet','Feet']].map(([d,label]) =>
+          `<button type="button" class="btn small quiet" data-act="bs-3d-do" data-do="${d}">${esc(T(label))}</button>`).join('')}
         <button type="button" class="btn small quiet" data-act="bs-3d-do" data-do="left"><span aria-hidden="true">⟲</span> Turn left</button>
         <button type="button" class="btn small quiet" data-act="bs-3d-do" data-do="right">Turn right <span aria-hidden="true">⟳</span></button>
         <button type="button" class="btn small quiet" data-act="bs-3d-do" data-do="in">${ic('plus')}Zoom in</button>
@@ -12176,7 +12304,7 @@
         <button type="button" class="btn small quiet" data-act="bs-3d-do" data-do="reset">${ic('refresh')}Reset view</button>
         <button type="button" class="btn small quiet" data-act="bs-3d-spin" aria-pressed="${!!B3.spin}">${ic('refresh')}Turntable</button>
       </div>
-      <p class="note b3d-note">${esc('Lucia and Jason are shown on the game’s own body. Each slider scales the matching part of the body, as an approximate guide.')}</p>
+      <p class="note b3d-note">${esc('These model and outfit choices only affect the preview. Clothing fit and body shape may differ in game.')}</p>
       <div class="m3d-opts">${m3dQualitySel()}</div>${m3dWhyNote()}</div>`;
   function panelBodySliders(s) {
     const R = S.items[s.file]?.charLooks, who = S.wd.who === 'jason' ? 'jason' : 'lucia';
@@ -20666,7 +20794,7 @@
   }
   // the studio's search box, and Escape out of a part list
   document.addEventListener('input', e => {             // 1.57.0 PLATES: the plate pictures' search
-    if (e.target?.dataset?.clSlider !== undefined && e.target.type === 'range') { onCharLooksSlider(e.target, false); b3dLive(e.target.dataset.who); return; }   // Character looks: a body slider's amount, while dragging (the 3D preview follows it live)
+    if (e.target?.dataset?.clSlider !== undefined && e.target.type === 'range') { onCharLooksSlider(e.target, false); b3dInput(e.target); return; }   // Character looks: a body slider's amount, while dragging (the 3D preview follows it live)
     const el = e.target;
     if (!el.matches?.('[data-ge-plq]')) return;
     S.ga.ge.plq = el.value;

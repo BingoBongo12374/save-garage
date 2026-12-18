@@ -10589,5 +10589,12 @@
 "Outerwear": "Bovenkleding",
 "Previewed on the model.": "Voorbeeld op het model.",
 "Category": "Categorie",
-"Every clothing item in the game, other characters’ pieces included. Try one on, or paste any item code below. Some have no 3D model yet, and writing one needs Experimental options turned on.": "Elk kledingstuk in het spel, ook dat van andere personages. Pas er een, of plak hieronder een willekeurige itemcode. Sommige hebben nog geen 3D-model, en om er een weg te schrijven moeten de experimentele opties aanstaan."
+"Every clothing item in the game, other characters’ pieces included. Try one on, or paste any item code below. Some have no 3D model yet, and writing one needs Experimental options turned on.": "Elk kledingstuk in het spel, ook dat van andere personages. Pas er een, of plak hieronder een willekeurige itemcode. Sommige hebben nog geen 3D-model, en om er een weg te schrijven moeten de experimentele opties aanstaan.",
+"Chest": "Borst",
+"Belly": "Buik",
+"Hips": "Heupen",
+"Arms": "Armen",
+"Side": "Zijkant",
+"Saved shape": "Opgeslagen vorm",
+"Dots": "Stippen"
 }

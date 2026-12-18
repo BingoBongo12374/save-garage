@@ -10592,5 +10592,12 @@
 "Outerwear": "外套",
 "Previewed on the model.": "已在模型上预览。",
 "Category": "类别",
-"Every clothing item in the game, other characters’ pieces included. Try one on, or paste any item code below. Some have no 3D model yet, and writing one needs Experimental options turned on.": "游戏中的每一件衣物，包括其他角色的。试穿一件，或在下方粘贴任意物品代码。有些还没有 3D 模型，写入时需要开启实验性选项。"
+"Every clothing item in the game, other characters’ pieces included. Try one on, or paste any item code below. Some have no 3D model yet, and writing one needs Experimental options turned on.": "游戏中的每一件衣物，包括其他角色的。试穿一件，或在下方粘贴任意物品代码。有些还没有 3D 模型，写入时需要开启实验性选项。",
+"Chest": "胸部",
+"Belly": "腹部",
+"Hips": "臀部",
+"Arms": "手臂",
+"Side": "侧面",
+"Saved shape": "已保存的体型",
+"Dots": "圆点"
 }

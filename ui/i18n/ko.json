@@ -10589,5 +10589,12 @@
 "Outerwear": "아우터",
 "Previewed on the model.": "모델에서 미리보기 중입니다.",
 "Category": "카테고리",
-"Every clothing item in the game, other characters’ pieces included. Try one on, or paste any item code below. Some have no 3D model yet, and writing one needs Experimental options turned on.": "게임의 모든 의류로, 다른 캐릭터의 것도 포함됩니다. 하나 입어 보거나 아래에 임의의 항목 코드를 붙여넣으세요. 아직 3D 모델이 없는 것도 있으며, 저장하려면 실험적 옵션을 켜야 합니다."
+"Every clothing item in the game, other characters’ pieces included. Try one on, or paste any item code below. Some have no 3D model yet, and writing one needs Experimental options turned on.": "게임의 모든 의류로, 다른 캐릭터의 것도 포함됩니다. 하나 입어 보거나 아래에 임의의 항목 코드를 붙여넣으세요. 아직 3D 모델이 없는 것도 있으며, 저장하려면 실험적 옵션을 켜야 합니다.",
+"Chest": "가슴",
+"Belly": "배",
+"Hips": "엉덩이",
+"Arms": "팔",
+"Side": "측면",
+"Saved shape": "저장된 형태",
+"Dots": "점"
 }

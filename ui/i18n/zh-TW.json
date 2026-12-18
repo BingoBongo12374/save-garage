@@ -10589,5 +10589,12 @@
 "Outerwear": "外套",
 "Previewed on the model.": "已在模型上預覽。",
 "Category": "類別",
-"Every clothing item in the game, other characters’ pieces included. Try one on, or paste any item code below. Some have no 3D model yet, and writing one needs Experimental options turned on.": "遊戲中的每一件衣物，包括其他角色的。試穿一件，或在下方貼上任意物品代碼。有些還沒有 3D 模型，寫入時需要開啟實驗性選項。"
+"Every clothing item in the game, other characters’ pieces included. Try one on, or paste any item code below. Some have no 3D model yet, and writing one needs Experimental options turned on.": "遊戲中的每一件衣物，包括其他角色的。試穿一件，或在下方貼上任意物品代碼。有些還沒有 3D 模型，寫入時需要開啟實驗性選項。",
+"Chest": "胸部",
+"Belly": "腹部",
+"Hips": "臀部",
+"Arms": "手臂",
+"Side": "側面",
+"Saved shape": "已儲存的體型",
+"Dots": "圓點"
 }
