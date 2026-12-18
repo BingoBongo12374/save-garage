@@ -10528,5 +10528,12 @@
 "Choose your own background, card and accent colours.": "背景、カード、アクセントの色を自分で選べます。",
 "Colour themes change the Dark theme, so they show while Dark is in use.": "カラーテーマはダークテーマを変更するため、ダークを使用している間に表示されます。",
 "High contrast is on under Colours, so its own colours are in use.": "カラーでハイコントラストがオンになっているため、その色が使われています。",
-"Some colours were adjusted so text stays readable.": "文字が読みやすいように一部の色を調整しました。"
+"Some colours were adjusted so text stays readable.": "文字が読みやすいように一部の色を調整しました。",
+"The whole look will show in the game.": "ルック全体がゲーム内で表示されます。",
+"The face loads the game’s default.": "顔はゲームの初期設定が読み込まれます。",
+"Part of the face loads the game’s default.": "顔の一部はゲームの初期設定が読み込まれます。",
+"The hair loads the game’s default.": "髪はゲームの初期設定が読み込まれます。",
+"The hair colour may load the game’s default.": "髪の色はゲームの初期設定が読み込まれる場合があります。",
+"The body loads the game’s default.": "体はゲームの初期設定が読み込まれます。",
+"Part of the body loads the game’s default.": "体の一部はゲームの初期設定が読み込まれます。"
 }

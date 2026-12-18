@@ -11873,6 +11873,25 @@
     return `<section class="ns-step" aria-labelledby="ns-who-h"><h3 class="wd3-step-h" id="ns-who-h">Who are you changing?</h3>
       <div class="ns-who" role="group" aria-labelledby="ns-who-h">${card('lucia')}${card('jason')}</div></section>`;
   }
+  // 1.65.0 (cachecover): the cache-coverage preview. The engine's 'coverage' of a look (charlooks.cache_coverage):
+  // {full, parts: {face, hair, body: 'full' | 'partial' | 'none'}}. A spawned ped draws each part from the render
+  // cache; a part with no built cache entry loads the game's own default for that part (wrong hair colour, Lucia's or
+  // Jason's own body), which players used to find only by transferring the save to a PS5 and loading it. The card now
+  // says, before any transfer, which parts will show and which load the default. Honest and unobtrusive: one small
+  // row. The own look never reaches here (filtered out of the list).
+  const CL_COV_MISS = {
+    face: {none: 'The face loads the game’s default.', partial: 'Part of the face loads the game’s default.'},
+    hair: {none: 'The hair loads the game’s default.', partial: 'The hair colour may load the game’s default.'},
+    body: {none: 'The body loads the game’s default.', partial: 'Part of the body loads the game’s default.'}};
+  const CL_COV_FULL = 'The whole look will show in the game.';
+  function nsCov(p) {
+    const c = p.coverage;
+    if (!c || !c.parts) return '';
+    if (c.full) return `<span class="ns-card-cov is-ok">${sign('tested')}<span>${esc(CL_COV_FULL)}</span></span>`;
+    const miss = ['face', 'hair', 'body'].filter(g => c.parts[g] !== 'full')
+      .map(g => `<span class="ns-card-cov is-miss">${sign('caution')}<span>${esc(CL_COV_MISS[g][c.parts[g]] || CL_COV_MISS[g].none)}</span></span>`);
+    return miss.join('');
+  }
   // one look as a card: its initial, name, where it comes from, its status and Select (or Picked and Remove pick)
   function nsCard(p, who, pick, nowId, on) {
     const picked = pick?.preset === p.id, st = clStatus(p);
@@ -11883,7 +11902,7 @@
       : `<button type="button" class="btn small${st === 'untested' ? '' : ' primary'}" data-act="ns-use" data-who="${who}" data-id="${esc(p.id)}" aria-label="${esc(T('Select'))}: ${esc(p.name)}" ${on ? '' : 'disabled'}>${esc('Select')}</button>`;
     return `<li class="ns-card is-${st}${picked ? ' is-picked' : ''}" data-nsid="${esc(p.id)}">${npcfFace(p, paAv(p.id, p.name))}
         <span class="ns-card-txt"><b class="ns-card-n" data-no-i18n>${esc(p.name)}</b>${nowId === p.id ? ` <span class="ns-card-now">${esc('Look now')}</span>` : ''}
-          <span class="ns-card-from">${nsFrom(p, who)}</span><span class="ns-card-tag">${CL_TAG[st](p)}</span>${pc}${clSkinU(p) ? `<span class="ns-card-skin">${esc(CL_SKIN)}</span>` : ''}${clNote(p) ? `<span class="ns-card-note">${esc(clNote(p))}</span>` : ''}</span>
+          <span class="ns-card-from">${nsFrom(p, who)}</span><span class="ns-card-tag">${CL_TAG[st](p)}</span>${pc}${clSkinU(p) ? `<span class="ns-card-skin">${esc(CL_SKIN)}</span>` : ''}${clNote(p) ? `<span class="ns-card-note">${esc(clNote(p))}</span>` : ''}${nsCov(p)}</span>
         <span class="ns-card-act">${act}</span></li>`;
   }
   // the search, the filters (with their counts) and the cards, a page at a time; a picked look always shows, at the top

@@ -10528,5 +10528,12 @@
 "Choose your own background, card and accent colours.": "自己選擇背景、卡片和強調色。",
 "Colour themes change the Dark theme, so they show while Dark is in use.": "配色主題改變的是深色主題，因此只在使用深色時顯示。",
 "High contrast is on under Colours, so its own colours are in use.": "顏色中已開啟高對比，因此使用其本身的顏色。",
-"Some colours were adjusted so text stays readable.": "已調整部分顏色，讓文字保持清晰易讀。"
+"Some colours were adjusted so text stays readable.": "已調整部分顏色，讓文字保持清晰易讀。",
+"The whole look will show in the game.": "整個造型將在遊戲中顯示。",
+"The face loads the game’s default.": "臉部將載入遊戲的預設設定。",
+"Part of the face loads the game’s default.": "部分臉部將載入遊戲的預設設定。",
+"The hair loads the game’s default.": "頭髮將載入遊戲的預設設定。",
+"The hair colour may load the game’s default.": "髮色可能會載入遊戲的預設設定。",
+"The body loads the game’s default.": "身體將載入遊戲的預設設定。",
+"Part of the body loads the game’s default.": "部分身體將載入遊戲的預設設定。"
 }

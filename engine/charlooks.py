@@ -954,6 +954,55 @@ def worn_of(p):
     return [x for x in worn_candidates(p) if x[0] in ALL_CACHE]
 
 
+# 1.65.0 (cachecover): the cache-coverage preview (CACHE-COVERAGE PREVIEW, module docstring). A spawned ped draws a
+# kit from the render cache: a drawn kit (a zone drawable of this character, zone_roles, plus its hair colour) renders
+# on spawn only when it has a built render-cache entry (it is in ALL_CACHE); one without falls back to the character's
+# default (wrong hair colour, Lucia's body). The player's own kits are the default and always draw, so they do not
+# count; the base-game shared pieces that draw without a cache entry of their own (brows and make-up decals on Lucia,
+# complexion tints) are not zone drawables, so they do not count either, which is why the proven community looks
+# (Mandy, Vicki) read as fully covered the way a console shows them.
+def _drawn_kits(p, group):
+    """The kits of one of this look's GROUPS that need a render-cache entry to draw: another character's zone
+    drawables (zone_roles) and its hair colour, the player's own aside."""
+    who = p['who']
+    roles = frozenset(zone_roles(who)) | {'haircolour'}
+    return [k for k, _ in p.get(group) or [] if k not in C.OWN[who] and ROLES.get(k) in roles]
+
+
+def _bucket(kits):
+    missing = [k for k in kits if k not in ALL_CACHE]
+    return {'cached': len(kits) - len(missing), 'total': len(kits), 'missing': missing}
+
+
+def _part(b):
+    return 'full' if not b['total'] or not b['missing'] else 'none' if not b['cached'] else 'partial'
+
+
+def cache_coverage(p):
+    """A compact, read-only report of which parts of a look will render on a spawned ped before any transfer (1.65.0,
+    cachecover): per GROUP (face, hair, body) and a 'skin' bucket (SKIN_ROLES: the character's own skin and body), each
+    {'cached': n, 'total': m, 'missing': [kit]} over the drawn kits that need a render-cache entry (_drawn_kits); a
+    top-level {'full': every drawn kit across face/hair/body is cached, 'parts': {group: 'full' | 'partial' | 'none'}}.
+    A part 'none'/'partial' loads the character's default for that part in game. A look with none of its own drawn kits
+    in a group (a 'people' look's body, say) reads 'full' for it: the player keeps their own there."""
+    who = p['who']
+    skinroles = SKIN_ROLES & (frozenset(zone_roles(who)) | {'haircolour'})
+    groups = {g: _bucket(_drawn_kits(p, g)) for g in GROUPS}
+    skin = _bucket([k for g in GROUPS for k, _ in p.get(g) or []
+                    if k not in C.OWN[who] and ROLES.get(k) in skinroles])
+    parts = {g: _part(b) for g, b in groups.items()}
+    return {'full': all(not b['missing'] for b in groups.values()), 'parts': parts,
+            **groups, 'skin': skin}
+
+
+def coverage_brief(p):
+    """The summary of cache_coverage(p) the per-look payload carries (1.65.0, cachecover): {'full', 'parts'} only, the
+    part the NPC-swap card shows. The per-group counts and the missing kits stay in cache_coverage() (the engine and
+    the tests read them there) so the presets payload, over a thousand generated looks, stays lean."""
+    c = cache_coverage(p)
+    return {'full': c['full'], 'parts': c['parts']}
+
+
 # 1.60.0 (npcskin): a look's skin (module docstring, THE SKIN OF A LOOK NOBODY HAS CONFIRMED)
 SKIN_ROLES = frozenset({'hands', 'feet', 'complexion', 'overlay', 'skinset'})
 SKIN_NOTE = 'Skin may not match this character in game (not confirmed on a PS5).'
@@ -2687,7 +2736,8 @@ def _short(p):
             'outfit': {'kits': ' '.join(k if s == BASE else '%s.%s' % (k, s) for k, s in kits), 'label': 'cbe62f7c',
                        'flag': 0, 'allowUnwritten': True} if kits else None,
             'left': sum(1 for k in p['outfit'] if k[1] not in OUTFIT_STATES),
-            'npcOnly': len(npc_only(p['who'], kits)), **pieces_entry(p), **look_note(p)}
+            'npcOnly': len(npc_only(p['who'], kits)), 'coverage': coverage_brief(p),
+            **pieces_entry(p), **look_note(p)}
 
 
 def look_note(p):
@@ -2782,7 +2832,7 @@ def read(b, lazy=False):
                                     'confirmed': bool(p.get('confirmed')), 'tested': proven(p), 'note': p.get('note'),
                                     'parts': [g for g in PARTS if p.get(g)],
                                     'gen': bool(p.get('gen')), 'kind': p.get('kind') or 'cast',
-                                    'faceOnly': bool(p.get('faceOnly')),
+                                    'faceOnly': bool(p.get('faceOnly')), 'coverage': coverage_brief(p),
                                     **({'skinUnsure': True} if skin_unsure(p) else {}),
                                     **({'ownSkin': True} if own_skin_strips(p) else {}),    # 1.63.0 (lucskintoggle)
                                     **({'redraw': True} if (who, pid) in REDRAW_ZONE1 else {}),   # vickiredraw2-164

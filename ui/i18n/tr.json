@@ -10528,5 +10528,12 @@
 "Choose your own background, card and accent colours.": "Arka plan, kart ve vurgu renklerini kendiniz seçin.",
 "Colour themes change the Dark theme, so they show while Dark is in use.": "Renk temaları Koyu temayı değiştirir, bu yüzden Koyu kullanılırken görünür.",
 "High contrast is on under Colours, so its own colours are in use.": "Renkler bölümünde Yüksek kontrast açık, bu yüzden onun kendi renkleri kullanılıyor.",
-"Some colours were adjusted so text stays readable.": "Metin okunabilir kalsın diye bazı renkler ayarlandı."
+"Some colours were adjusted so text stays readable.": "Metin okunabilir kalsın diye bazı renkler ayarlandı.",
+"The whole look will show in the game.": "Görünümün tamamı oyunda görünecek.",
+"The face loads the game’s default.": "Yüz, oyunun varsayılanını yükler.",
+"Part of the face loads the game’s default.": "Yüzün bir kısmı oyunun varsayılanını yükler.",
+"The hair loads the game’s default.": "Saç, oyunun varsayılanını yükler.",
+"The hair colour may load the game’s default.": "Saç rengi oyunun varsayılanını yükleyebilir.",
+"The body loads the game’s default.": "Vücut, oyunun varsayılanını yükler.",
+"Part of the body loads the game’s default.": "Vücudun bir kısmı oyunun varsayılanını yükler."
 }

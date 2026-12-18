@@ -10528,5 +10528,12 @@
 "Choose your own background, card and accent colours.": "اختر ألوانك الخاصة للخلفية والبطاقات ولون التمييز.",
 "Colour themes change the Dark theme, so they show while Dark is in use.": "سمات الألوان تغيّر المظهر الداكن، لذا تظهر عند استخدام المظهر الداكن.",
 "High contrast is on under Colours, so its own colours are in use.": "التباين العالي مفعّل في الألوان، لذا تُستخدم ألوانه الخاصة.",
-"Some colours were adjusted so text stays readable.": "عُدّلت بعض الألوان ليبقى النص مقروءًا."
+"Some colours were adjusted so text stays readable.": "عُدّلت بعض الألوان ليبقى النص مقروءًا.",
+"The whole look will show in the game.": "سيظهر المظهر الكامل في اللعبة.",
+"The face loads the game’s default.": "يُحمّل الوجه الإعداد الافتراضي للعبة.",
+"Part of the face loads the game’s default.": "يُحمّل جزء من الوجه الإعداد الافتراضي للعبة.",
+"The hair loads the game’s default.": "يُحمّل الشعر الإعداد الافتراضي للعبة.",
+"The hair colour may load the game’s default.": "قد يُحمّل لون الشعر الإعداد الافتراضي للعبة.",
+"The body loads the game’s default.": "يُحمّل الجسم الإعداد الافتراضي للعبة.",
+"Part of the body loads the game’s default.": "يُحمّل جزء من الجسم الإعداد الافتراضي للعبة."
 }

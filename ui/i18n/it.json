@@ -10528,5 +10528,12 @@
 "Choose your own background, card and accent colours.": "Scegli i tuoi colori per sfondo, schede e accento.",
 "Colour themes change the Dark theme, so they show while Dark is in use.": "I temi colori modificano il tema Scuro, quindi si vedono quando Scuro è in uso.",
 "High contrast is on under Colours, so its own colours are in use.": "Contrasto elevato è attivo in Colori, quindi vengono usati i suoi colori.",
-"Some colours were adjusted so text stays readable.": "Alcuni colori sono stati regolati perché il testo resti leggibile."
+"Some colours were adjusted so text stays readable.": "Alcuni colori sono stati regolati perché il testo resti leggibile.",
+"The whole look will show in the game.": "L’aspetto completo verrà mostrato nel gioco.",
+"The face loads the game’s default.": "Il viso carica quello predefinito del gioco.",
+"Part of the face loads the game’s default.": "Una parte del viso carica quella predefinita del gioco.",
+"The hair loads the game’s default.": "I capelli caricano quelli predefiniti del gioco.",
+"The hair colour may load the game’s default.": "Il colore dei capelli potrebbe caricare quello predefinito del gioco.",
+"The body loads the game’s default.": "Il corpo carica quello predefinito del gioco.",
+"Part of the body loads the game’s default.": "Una parte del corpo carica quella predefinita del gioco."
 }

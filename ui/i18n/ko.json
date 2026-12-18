@@ -10528,5 +10528,12 @@
 "Choose your own background, card and accent colours.": "배경, 카드, 강조 색상을 직접 고르세요.",
 "Colour themes change the Dark theme, so they show while Dark is in use.": "색상 테마는 다크 테마를 바꾸므로 다크를 사용하는 동안 보입니다.",
 "High contrast is on under Colours, so its own colours are in use.": "색상에서 고대비가 켜져 있어 고대비 색상이 사용됩니다.",
-"Some colours were adjusted so text stays readable.": "텍스트를 읽기 쉽도록 일부 색상을 조정했습니다."
+"Some colours were adjusted so text stays readable.": "텍스트를 읽기 쉽도록 일부 색상을 조정했습니다.",
+"The whole look will show in the game.": "전체 외형이 게임에 표시됩니다.",
+"The face loads the game’s default.": "얼굴은 게임 기본값으로 로드됩니다.",
+"Part of the face loads the game’s default.": "얼굴 일부가 게임 기본값으로 로드됩니다.",
+"The hair loads the game’s default.": "머리카락은 게임 기본값으로 로드됩니다.",
+"The hair colour may load the game’s default.": "머리 색상은 게임 기본값으로 로드될 수 있습니다.",
+"The body loads the game’s default.": "몸은 게임 기본값으로 로드됩니다.",
+"Part of the body loads the game’s default.": "몸의 일부가 게임 기본값으로 로드됩니다."
 }
