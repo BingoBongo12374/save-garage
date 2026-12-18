@@ -71,9 +71,12 @@ def split_colour(words):
 
 def descriptive():
     """Save Garage's own English names to translate: the non-game words of garmentnames.LABELS (a 'colour' entry's words
-    outside the brackets) and the type words."""
+    outside the brackets) and the type words. The NPC-only display names kept in English (garmentnames.NPC_ENGLISH_ONLY:
+    the hairstyles and character chains other characters wear) are left out, as the try-on pieces are."""
+    keep_english = getattr(garmentnames, 'NPC_ENGLISH_ONLY', frozenset())
     return sorted({split_colour(v[0])[0] if v[4] == 'colour' else v[0]
-                   for v in garmentnames.LABELS.values() if v[4] != 'game'} | set(IC.TYPES.values()))
+                   for h, v in garmentnames.LABELS.items() if v[4] != 'game' and h not in keep_english}
+                  | set(IC.TYPES.values()))
 
 
 def own_labels(rel, en):
