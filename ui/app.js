@@ -10506,7 +10506,20 @@
         for (const w of ['lucia', 'jason']) if (Array.isArray(g?.[w])) R.presets[w] = [...(R.presets[w] || []).filter(p => !p.gen), ...g[w]];
       } catch { CL_MORE = null; }
     }
+    clMergeCustom(R);
     return r;
+  }
+  // 1.65.0 (kerosene-165): "Add a character (Kerosene)" (engine charlooksadd.py). Characters the player pastes this
+  // editing session, mirrored from the server's session store (POST /api/charlooks/custom returns the whole list).
+  // Kept in this browser for the session only; never saved. clMergeCustom puts them at the FRONT of each character's
+  // looks (above the catalogue), replacing any stale copy, so the existing list, search and apply paths pick them up.
+  const CL_ADDED = {lucia: [], jason: []};
+  function clMergeCustom(R) {
+    if (!R || !R.presets) return;
+    for (const w of ['lucia', 'jason']) {
+      const base = (R.presets[w] || []).filter(p => !p.custom);
+      R.presets[w] = [...(CL_ADDED[w] || []).map(p => ({...p, custom: true})), ...base];
+    }
   }
   // 'outfit' (1.57.0, mandysave/wardrobeux): a look confirmed by working saves (Mandy, Vicki; charlooks.py CW) can also
   // put her clothes into the outfit she wears; the engine takes that part for those looks only (clPartsFor)
@@ -11269,6 +11282,10 @@
       return;
     }
     if (a === 'cl-sl-open') { (S.wd.clSl ||= {})[who] = true; wdRender(true); $(`.cl-sl-list input[data-who="${CSS.escape(who)}"]`)?.focus({preventScroll: true}); return; }
+    // 1.65.0 (kerosene-165): remove one, or all, of this session's added characters (Add a character). Works whether or
+    // not Experimental options are on, so a mistaken paste can always be taken off the list.
+    if (a === 'cl-addc-x') { await addcRemove(who, b.dataset.id, false); return; }
+    if (a === 'cl-addc-clear') { await addcRemove(who, null, true); return; }
     const R = S.items[s.file]?.charLooks, c = R?.characters?.[who], d = draftOf(s.file);
     if (!c || c.problem) return;
     const shapeNow = clEdit(d.charLooks)[who]?.shape;        // BODY SLIDERS stay staged when a look is picked or its pick removed
@@ -11493,6 +11510,43 @@
         <div class="callout danger ah-warn" role="note"><p><strong>${esc(AH_WARN_H)}</strong></p><p>${esc(AH_WARN)}</p><p>${esc(AH_BACKUP[who])}</p></div>
         ${on ? '' : `<p class="note">${esc('Turn on Experimental options at the top of this page to add a custom hash.')}</p>`}
         ${form}${ahResult(who, A, on)}${picked}${inSave}${after}</section>`;
+  }
+  // ---- Add a character (Kerosene) (1.65.0, kerosene-165; engine charlooksadd.py). The player pastes a ped-appearance
+  // JSON dump (a SixNG / mod-menu character export) and it joins the Character looks list above, for this editing
+  // session only (never saved to the catalogue or to disk). The paste goes to POST /api/charlooks/custom, which parses
+  // it with OUR role data (dropping any kit whose role we don't know, counting clothes and make-up it won't write) and
+  // stores it in the session; the look then applies like any other. EXPERIMENTAL, not tested on a PS5 yet.
+  const ADDC_NOTE = 'Paste the line Kerosene saves under Model Changer, Saved NPCs (npc.1=cs_vicki|look:2,=...). A SixNG or Vice Outfit JSON dump works too. Save Garage reads only the face, hair and body kits it knows.';
+  const ADDC_CLOTHES = 'Clothing and outfit pieces from the paste are not applied, only the face, hair and body: a look’s clothes are written only for looks confirmed on a console. Make-up and kits Save Garage doesn’t know are also left out and listed.';
+  const ADDC_SESSION = 'Added characters stay only while you have this save open, in this browser. They are not saved to Save Garage, only written into your save if you pick one and save your edits.';
+  const ADDC_DROP = {unknown: 'not a kit Save Garage knows', outfit: 'clothing (not applied: a look’s clothes are for confirmed looks only)', skin: 'make-up or a skin overlay (your own is kept)'};
+  function addcDropHtml(dropped) {
+    if (!Array.isArray(dropped) || !dropped.length) return '';
+    const by = {};
+    for (const d of dropped) (by[d.reason] ||= []).push(d.kit);
+    const rows = Object.entries(by).map(([r, ks]) => `<li><span>${esc(T(ADDC_DROP[r] || r))}:</span> <code data-no-i18n>${ks.map(k => '0x' + esc(k.toUpperCase())).join(', ')}</code></li>`).join('');
+    return `<div class="note addc-drop"><p>${esc(T(`${dropped.length} ${dropped.length === 1 ? 'kit was' : 'kits were'} left out:`))}</p><ul class="addc-drop-list">${rows}</ul></div>`;
+  }
+  const ADDC_PH = 'npc.1=cs_vicki|look:2,=25F7F467:E42FA6F7,=D0145B07:D7C6BADD,...\nor a { ... } JSON character dump';
+  function nsAddCharHtml(s, who, on) {
+    const A = S.wd.addc ||= {}, r = A.r && A.rWho === who ? A.r : null;
+    const added = CL_ADDED[who] || [];
+    const list = added.length ? `<h4 class="ah-sub">${esc('Added this session')}</h4><ul class="addc-list">${added.map(p => `<li class="addc-row"><span class="addc-row-name" data-no-i18n>${esc(p.name || p.id)}</span>${p.model ? `<code class="addc-row-model" data-no-i18n>${esc(p.model)}</code>` : ''}<button type="button" class="btn small quiet" data-act="cl-addc-x" data-who="${who}" data-id="${esc(p.id)}" ${on ? '' : 'disabled'} aria-label="${esc(T('Remove'))}: ${esc(p.name || p.id)}">${esc('Remove')}</button></li>`).join('')}</ul>
+        <div class="row"><button type="button" class="btn small quiet" data-act="cl-addc-clear" data-who="${who}" ${on ? '' : 'disabled'}>${esc('Remove all added characters')}</button></div>` : '';
+    const ok = r && r.ok && Array.isArray(r.added) ? r.added : null;
+    const result = r ? (r.refused
+      ? `<p class="note warn addc-res" role="status">${esc(r.refused === 'no_kits' ? 'None of the kits in that paste are ones Save Garage can place in a look. Nothing was added.' : r.refused === 'too_many' ? T(`You can add up to ${r.detail || 16} characters at once. Remove one first.`) : 'That isn’t a character Save Garage can read. Paste a Kerosene Saved NPCs line, or a character JSON dump.')}</p>`
+      : ok ? `<div class="callout addc-res" role="status">${sign('tested')}<div><p>${esc(T(`${ok.length} ${ok.length === 1 ? 'character' : 'characters'} added to the list above.`))} ${esc(T('Each is written when you pick it and save.'))}</p>${ok.map(x => `<p class="note"><b data-no-i18n>${esc(x.look?.name || '')}</b>${x.model ? ` <span data-no-i18n>(${esc(x.model)})</span>` : ''}</p>${addcDropHtml(x.dropped)}`).join('')}</div></div>` : '') : '';
+    return `<section class="group ns-addc" id="ns-addc" aria-labelledby="ns-addc-h"><div class="ns-adv-head"><h3 id="ns-addc-h">${esc('Add a character (Kerosene)')}</h3>${riskTag('experimental')}</div>
+        <div class="callout warn" role="note"><strong>${esc('Experimental, not tested on a PS5 yet.')}</strong> <span>${esc(ADDC_NOTE)}</span></div>
+        <p class="note">${esc(ADDC_CLOTHES)}</p>
+        <p class="note">${esc(ADDC_SESSION)}</p>
+        ${on ? '' : `<p class="note">${esc('Turn on Experimental options at the top of this page to add a character.')}</p>`}
+        <form class="addc-form" data-addc-form data-who="${who}">
+          <label class="addc-f"><span>${esc('Paste the line Kerosene saves')}</span><textarea class="ip addc-text" data-addc-text data-who="${who}" rows="5" spellcheck="false" autocomplete="off" placeholder="${esc(ADDC_PH)}" ${on ? '' : 'disabled'}>${esc(A.text || '')}</textarea></label>
+          <label class="addc-f"><span>${esc('Name (optional)')}</span><input type="text" class="ip" data-addc-name data-who="${who}" value="${esc(A.name || '')}" maxlength="80" spellcheck="false" autocomplete="off" placeholder="${esc(T('A name for the list'))}" ${on ? '' : 'disabled'}></label>
+          <button type="submit" class="btn small primary" ${on && !A.busy ? '' : 'disabled'}>${ic('plus')}<span>${esc('Add this character')}</span></button></form>
+        ${result}${list}</section>`;
   }
   // Check this hash: GET /api/charlooks/hash (nothing read or written); Add this hash: into the pick (onCharLooks)
   async function ahCheck(who) {
@@ -11811,6 +11865,43 @@
     </div>`;
   }
 
+  // 1.65.0 (kerosene-165): Add a character (Kerosene). POST /api/charlooks/custom parses a pasted Kerosene line or
+  // JSON dump into a session-only look (no save read or write); the panel (nsAddCharHtml) and its listeners live with
+  // NPC swap, but the request itself is made here, next to the other Character looks requests, so the NPC swap section
+  // asks no /api route of its own (test_npcswap_159).
+  async function addcAdd(who) {
+    const A = S.wd.addc ||= {}, box = $(`[data-addc-text][data-who="${CSS.escape(who)}"]`);
+    if (box) A.text = box.value;
+    if (!String(A.text || '').trim()) { toast(T('Paste a Kerosene line or a character dump first.')); box?.focus(); return; }
+    A.busy = true; wdRender(true);
+    try {
+      const r = await api('/api/charlooks/custom', {who, dump: String(A.text || ''), name: String(A.name || '')});
+      A.busy = false; A.r = r; A.rWho = who;
+      if (r && r.ok) {
+        CL_ADDED.lucia = (r.looks?.lucia || []); CL_ADDED.jason = (r.looks?.jason || []);
+        A.text = '';
+        for (const f in S.items) if (S.items[f]?.charLooks) clMergeCustom(S.items[f].charLooks);
+        const n = (r.added || []).length;
+        toast(T(`${n} ${n === 1 ? 'character' : 'characters'} added to the list above. Written when you pick and save.`), 'ok');
+      } else if (r && r.refused) {
+        toast(r.refused === 'no_kits' ? T('None of those kits can be placed in a look.') : r.refused === 'too_many' ? T('That is as many added characters as you can keep at once.') : T('That isn’t a character Save Garage can read.'), 'error');
+      }
+    } catch { A.busy = false; toast(T('Save Garage couldn’t add that character. Try again.'), 'error'); }
+    wdRender(true);
+    $(`[data-addc-text][data-who="${CSS.escape(who)}"]`)?.focus({preventScroll: true});
+  }
+  async function addcRemove(who, id, all) {
+    try {
+      const r = await api('/api/charlooks/custom', all ? {who, clear: true} : {who, remove: id});
+      if (r && r.ok) {
+        CL_ADDED.lucia = (r.looks?.lucia || []); CL_ADDED.jason = (r.looks?.jason || []);
+        (S.wd.addc ||= {}).r = null;
+        for (const f in S.items) if (S.items[f]?.charLooks) clMergeCustom(S.items[f].charLooks);
+      }
+    } catch { toast(T('Save Garage couldn’t update the added characters. Try again.'), 'error'); }
+    wdRender(true);
+  }
+
   // ---- NPC swap (1.59.0, npcswap; owner: "a section called npc swap and have all the npc swap stuff in there so its easy
   // to navigate etc and select who you want to swap too"). One Edit section (SECTIONS 'npcswap', the hub's Play as card
   // its task card) for every look swap: who is changing (Lucia or Jason, with the look each has now), a search, the
@@ -11827,10 +11918,13 @@
   // Wardrobe's sheet, Find a feature, Help, the Experimental options list) lead here (nsOpen).
   const NS_PAGE = 48;
   const NS_FILTERS = [['all', 'All'], ['proven', 'Proven on console'], ['players', 'Confirmed by players'], ['story', 'Story characters'], ['people', 'Other people']];
-  const nsMatch = (p, f) => f === 'all' || (f === 'proven' ? clProven(p) : f === 'players' ? clPlayers(p) : clGroup(p) === f);
-  // the groups in the list: proven looks first, then the ones players confirmed, then story characters, other people
-  const nsGroup = p => (clProven(p) ? 'proven' : clPlayers(p) ? 'players' : clGroup(p));
-  const NS_RANK = {proven: 0, players: 1, story: 2, people: 3};
+  // 1.65.0 (kerosene-165): a character the player added this session ("Add a character (Kerosene)", p.custom) is shown
+  // first, in its own group, above the catalogue; it matches the All filter and a search like any other look
+  const nsMatch = (p, f) => p.custom ? f === 'all' : f === 'all' || (f === 'proven' ? clProven(p) : f === 'players' ? clPlayers(p) : clGroup(p) === f);
+  // the groups in the list: the session's added characters first, then proven looks, the ones players confirmed, story
+  // characters, other people
+  const nsGroup = p => (p.custom ? 'added' : clProven(p) ? 'proven' : clPlayers(p) ? 'players' : clGroup(p));
+  const NS_RANK = {added: -1, proven: 0, players: 1, story: 2, people: 3};
   const nsSort = list => [...list].sort((a, b) => NS_RANK[nsGroup(a)] - NS_RANK[nsGroup(b)]
     || String(a.name).localeCompare(String(b.name), 'en', {sensitivity: 'base'}));
   // what a filter and a search show (a search on the name and the game's model name, accents ignored)
@@ -11903,7 +11997,7 @@
     const chip = ([k, label]) => `<button type="button" class="ga-pill${f === k ? ' is-on' : ''}" data-act="ns-f" data-f="${k}" data-who="${who}" aria-pressed="${f === k}"><span>${esc(label)}</span><span class="n" data-no-i18n>${nf.format(list.filter(p => nsMatch(p, k)).length)}</span></button>`;
     const tools = `<div class="ns-tools"><div class="finder wd-tools"><span class="search">${ic('search')}<input type="search" placeholder="${esc(T('Search characters, like “Nicole” or “police”'))}" aria-label="${esc(T('Search characters'))}" value="${esc(q)}" data-ns-q data-who="${who}" autocomplete="off" spellcheck="false"></span></div>
         <div class="wd-mode-bar ns-filters" role="group" aria-label="${esc(T('Which characters'))}">${NS_FILTERS.map(chip).join('')}</div></div>`;
-    const heads = {proven: 'Proven on console', players: 'Confirmed by players', story: 'Story characters', people: 'Other people'};
+    const heads = {added: 'Added this session', proven: 'Proven on console', players: 'Confirmed by players', story: 'Story characters', people: 'Other people'};
     let html = '', open = '';
     for (const p of page) {
       const g = p === extra ? 'picked' : nsGroup(p);
@@ -11952,8 +12046,20 @@
     e.preventDefault();
     if (wdExp()) ahCheck(e.target.dataset.who === 'jason' ? 'jason' : 'lucia');
   });
+  // 1.65.0 (kerosene-165): Add a character (Kerosene)'s textarea, name and Add button (nsAddCharHtml)
+  document.addEventListener('input', e => {
+    const el = e.target;
+    if (el.matches?.('[data-addc-text]')) (S.wd.addc ||= {}).text = el.value;
+    else if (el.matches?.('[data-addc-name]')) (S.wd.addc ||= {}).name = el.value;
+  });
+  document.addEventListener('submit', e => {
+    if (!e.target.matches?.('[data-addc-form]')) return;
+    e.preventDefault();
+    if (wdExp()) addcAdd(e.target.dataset.who === 'jason' ? 'jason' : 'lucia');
+  });
   function panelNpcSwap(s) {
     const R = S.items[s.file]?.charLooks, W = S.wd, who = W.who === 'jason' ? 'jason' : 'lucia';
+    clMergeCustom(R);                          // 1.65.0 (kerosene-165): this session's added characters, at the front
     npcfLoad();                                // the looks' face pictures (npcfaces), when the assets have them
     const on = wdExp(), c = R?.characters?.[who];
     const head = `<div class="section-head ns-head"><h2>NPC swap</h2>${riskTag('experimental')}
@@ -11975,7 +12081,7 @@
     const pickHtml = `<section class="group ns-pick" aria-labelledby="ns-pick-h"><div class="ns-pick-head"><h3 id="ns-pick-h">${esc(who === 'jason' ? 'Who should Jason look like?' : 'Who should Lucia look like?')}</h3></div>
         ${back}${pierce}${clPartsHtml(who, list, pick, on || !!pick, c)}
         ${list.length ? nsList(s, who, list, pick, cw?.now, on) : `<p class="note">${esc('No character looks for this body yet.')}</p>`}
-        <div class="note cl-after">${clSteps(clAuto(s))}<p>${esc(CL_STEP_WRONG)}</p></div></section>${nsHashHtml(s, who, c, pick, on)}`;
+        <div class="note cl-after">${clSteps(clAuto(s))}<p>${esc(CL_STEP_WRONG)}</p></div></section>${nsHashHtml(s, who, c, pick, on)}${nsAddCharHtml(s, who, on)}`;
     // 1.59.1: the body sliders (Character looks' own block and actions) in the play-as hub too; 1.62.0: in Body sliders,
     // their own section, with a link here where they were (bsLink)
     return top + whoHtml + pickHtml + bsLink(who, c, on || !!pick) + nsAdvanced(s, who);
