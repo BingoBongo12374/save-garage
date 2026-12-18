@@ -290,7 +290,7 @@ class Page(unittest.TestCase):
         self.assertIn('NPC_WRONG_OE', b)
         self.assertIn('NPC_OTHER_BODY', b)
         self.assertIn('T(NPC_NOTE)', b)
-        self.assertIn("${t.allowUnwritten ? '' : ' ' + T(npcAllowLine())}", b)
+        self.assertIn("${allowed ? '' : ' ' + T(npcAllowLine())}", b)   # forceunlock-165: `allowed` folds in the force path
 
     def test_old_words_gone(self):
         """npcword replaced npccodes' note, its 'isn't a wardrobe item' line and its Help line: none is left."""

@@ -19,11 +19,15 @@ JS = (ROOT / 'ui' / 'app.js').read_text('utf-8')
 
 class Placeholder(unittest.TestCase):
     def test_no_real_code(self):
-        m = re.search(r'data-oe="hash"[^>]*placeholder="0x([0-9A-Fa-f]{8})"', JS)
-        self.assertIsNotNone(m)
-        code = m.group(1).lower()
-        self.assertNotIn(code, {e['id'] for e in itemcatalog.ITEMS})
-        self.assertIsNone(gamenames.text(int(code, 16)))
+        # the Add any item input (forceunlock-165 / outfit-freedom) uses a plain-words placeholder, no sample code.
+        # If any 0x sample code is ever shown in that placeholder, it must not be a real catalogue item.
+        inp = re.search(r'<input[^>]*data-oe="hash"[^>]*>', JS)
+        self.assertIsNotNone(inp)
+        m = re.search(r'placeholder="0x([0-9A-Fa-f]{8})"', inp.group(0))
+        if m:
+            code = m.group(1).lower()
+            self.assertNotIn(code, {e['id'] for e in itemcatalog.ITEMS})
+            self.assertIsNone(gamenames.text(int(code, 16)))
 
 
 class WardrobeCheckBanner(unittest.TestCase):
