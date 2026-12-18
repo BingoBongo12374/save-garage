@@ -1,4 +1,11 @@
 {
+"The whole look will show in the game.": "De volledige look wordt in het spel weergegeven.",
+"The face loads the game’s default.": "Het gezicht laadt de standaard van het spel.",
+"Part of the face loads the game’s default.": "Een deel van het gezicht laadt de standaard van het spel.",
+"The hair loads the game’s default.": "Het haar laadt de standaard van het spel.",
+"The hair colour may load the game’s default.": "De haarkleur laadt mogelijk de standaard van het spel.",
+"The body loads the game’s default.": "Het lichaam laadt de standaard van het spel.",
+"Part of the body loads the game’s default.": "Een deel van het lichaam laadt de standaard van het spel.",
 "${0} of ${1}": "${0} van ${1}",
 "&offset=": "&offset=",
 "&path=": "&path=",

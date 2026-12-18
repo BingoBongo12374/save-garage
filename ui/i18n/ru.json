@@ -1,4 +1,11 @@
 {
+"The whole look will show in the game.": "Весь образ будет показан в игре.",
+"The face loads the game’s default.": "Лицо загрузит стандартное из игры.",
+"Part of the face loads the game’s default.": "Часть лица загрузит стандартное из игры.",
+"The hair loads the game’s default.": "Волосы загрузят стандартные из игры.",
+"The hair colour may load the game’s default.": "Цвет волос может загрузить стандартный из игры.",
+"The body loads the game’s default.": "Тело загрузит стандартное из игры.",
+"Part of the body loads the game’s default.": "Часть тела загрузит стандартное из игры.",
 "${0} of ${1}": "${0} из ${1}",
 "&offset=": "&offset=",
 "&path=": "&path=",

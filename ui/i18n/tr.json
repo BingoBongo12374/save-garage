@@ -1,4 +1,11 @@
 {
+"The whole look will show in the game.": "Görünümün tamamı oyunda görünecek.",
+"The face loads the game’s default.": "Yüz, oyunun varsayılanını yükler.",
+"Part of the face loads the game’s default.": "Yüzün bir kısmı oyunun varsayılanını yükler.",
+"The hair loads the game’s default.": "Saç, oyunun varsayılanını yükler.",
+"The hair colour may load the game’s default.": "Saç rengi oyunun varsayılanını yükleyebilir.",
+"The body loads the game’s default.": "Vücut, oyunun varsayılanını yükler.",
+"Part of the body loads the game’s default.": "Vücudun bir kısmı oyunun varsayılanını yükler.",
 "${0} of ${1}": "${0} / ${1}",
 "&offset=": "&offset=",
 "&path=": "&path=",

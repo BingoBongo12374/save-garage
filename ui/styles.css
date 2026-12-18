@@ -2728,6 +2728,11 @@ button.w3e-wpic { cursor: pointer; }
 .ns-card-pc { font-size: var(--sg-text-label); color: var(--sg-text-2); }
 /* 1.60.0 (npcskin): a look whose skin may not match its character, and Keep the own skin under What to change */
 .ns-card-skin, .ns-card-note { font-size: var(--sg-text-label); color: var(--sg-text-2); }
+/* 1.65.0 (cachecover): the cache-coverage preview, a small row saying which parts render in the game */
+.ns-card-cov { display: flex; align-items: center; gap: .3rem; font-size: var(--sg-text-label); color: var(--sg-text-2); }
+.ns-card-cov svg { flex: none; inline-size: .9rem; block-size: .9rem; }
+.ns-card-cov.is-ok { color: var(--sg-sign-green-text); }
+.ns-card-cov.is-miss { color: var(--sg-text-2); }
 .cl-parts .cl-ownskin-note { flex-basis: 100%; margin: 0; }
 .ns-card-act { grid-area: act; display: flex; flex-wrap: wrap; align-items: center; gap: var(--sg-space-2); }
 .ns-card-act .pa-tile-s { margin-inline-start: 0; }

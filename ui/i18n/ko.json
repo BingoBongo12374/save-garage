@@ -1,4 +1,11 @@
 {
+"The whole look will show in the game.": "전체 외형이 게임에 표시됩니다.",
+"The face loads the game’s default.": "얼굴은 게임 기본값으로 로드됩니다.",
+"Part of the face loads the game’s default.": "얼굴 일부가 게임 기본값으로 로드됩니다.",
+"The hair loads the game’s default.": "머리카락은 게임 기본값으로 로드됩니다.",
+"The hair colour may load the game’s default.": "머리 색상은 게임 기본값으로 로드될 수 있습니다.",
+"The body loads the game’s default.": "몸은 게임 기본값으로 로드됩니다.",
+"Part of the body loads the game’s default.": "몸의 일부가 게임 기본값으로 로드됩니다.",
 "${0} of ${1}": "${1} 중 ${0}",
 "&offset=": "&offset=",
 "&path=": "&path=",

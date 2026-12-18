@@ -1,4 +1,11 @@
 {
+"The whole look will show in the game.": "整个造型将在游戏中显示。",
+"The face loads the game’s default.": "面部将加载游戏的默认设置。",
+"Part of the face loads the game’s default.": "部分面部将加载游戏的默认设置。",
+"The hair loads the game’s default.": "头发将加载游戏的默认设置。",
+"The hair colour may load the game’s default.": "发色可能会加载游戏的默认设置。",
+"The body loads the game’s default.": "身体将加载游戏的默认设置。",
+"Part of the body loads the game’s default.": "部分身体将加载游戏的默认设置。",
 "The PS5 connected, but the IPv6 data connection has not reached TCP port 1005.": "PS5 已连接，但 IPv6 数据连接尚未到达电脑的 TCP 1005 端口。",
 "Use the same home network on both devices. Check for guest Wi-Fi or client isolation.": "电脑和主机接入同一家庭局域网，并检查访客 Wi-Fi 和无线客户端隔离。",
 "Windows could not list the network adapters. Extract the complete Windows package into a new folder and start the editor there.": "Windows 未能读取网卡列表。请把完整 Windows 安装包解压到新文件夹，从那里启动编辑器。",

@@ -1,4 +1,11 @@
 {
+"The whole look will show in the game.": "整個造型將在遊戲中顯示。",
+"The face loads the game’s default.": "臉部將載入遊戲的預設設定。",
+"Part of the face loads the game’s default.": "部分臉部將載入遊戲的預設設定。",
+"The hair loads the game’s default.": "頭髮將載入遊戲的預設設定。",
+"The hair colour may load the game’s default.": "髮色可能會載入遊戲的預設設定。",
+"The body loads the game’s default.": "身體將載入遊戲的預設設定。",
+"Part of the body loads the game’s default.": "部分身體將載入遊戲的預設設定。",
 "${0} of ${1}": "${0}/${1}",
 "&offset=": "&offset=",
 "&path=": "&path=",

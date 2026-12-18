@@ -1,4 +1,11 @@
 {
+"The whole look will show in the game.": "L’aspetto completo verrà mostrato nel gioco.",
+"The face loads the game’s default.": "Il viso carica quello predefinito del gioco.",
+"Part of the face loads the game’s default.": "Una parte del viso carica quella predefinita del gioco.",
+"The hair loads the game’s default.": "I capelli caricano quelli predefiniti del gioco.",
+"The hair colour may load the game’s default.": "Il colore dei capelli potrebbe caricare quello predefinito del gioco.",
+"The body loads the game’s default.": "Il corpo carica quello predefinito del gioco.",
+"Part of the body loads the game’s default.": "Una parte del corpo carica quella predefinita del gioco.",
 "${0} of ${1}": "${0} su ${1}",
 "&offset=": "&offset=",
 "&path=": "&path=",

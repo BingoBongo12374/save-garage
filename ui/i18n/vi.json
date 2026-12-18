@@ -1,4 +1,11 @@
 {
+"The whole look will show in the game.": "Toàn bộ diện mạo sẽ hiển thị trong trò chơi.",
+"The face loads the game’s default.": "Khuôn mặt sẽ tải mặc định của trò chơi.",
+"Part of the face loads the game’s default.": "Một phần khuôn mặt sẽ tải mặc định của trò chơi.",
+"The hair loads the game’s default.": "Tóc sẽ tải mặc định của trò chơi.",
+"The hair colour may load the game’s default.": "Màu tóc có thể tải mặc định của trò chơi.",
+"The body loads the game’s default.": "Cơ thể sẽ tải mặc định của trò chơi.",
+"Part of the body loads the game’s default.": "Một phần cơ thể sẽ tải mặc định của trò chơi.",
 "Colour theme": "Colour theme",
 "Custom colours": "Custom colours",
 "Original": "Original",

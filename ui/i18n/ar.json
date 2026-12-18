@@ -1,4 +1,11 @@
 {
+"The whole look will show in the game.": "سيظهر المظهر الكامل في اللعبة.",
+"The face loads the game’s default.": "يُحمّل الوجه الإعداد الافتراضي للعبة.",
+"Part of the face loads the game’s default.": "يُحمّل جزء من الوجه الإعداد الافتراضي للعبة.",
+"The hair loads the game’s default.": "يُحمّل الشعر الإعداد الافتراضي للعبة.",
+"The hair colour may load the game’s default.": "قد يُحمّل لون الشعر الإعداد الافتراضي للعبة.",
+"The body loads the game’s default.": "يُحمّل الجسم الإعداد الافتراضي للعبة.",
+"Part of the body loads the game’s default.": "يُحمّل جزء من الجسم الإعداد الافتراضي للعبة.",
 "${0} of ${1}": "${0} من ${1}",
 "&offset=": "&offset=",
 "&path=": "&path=",
