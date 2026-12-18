@@ -93,6 +93,17 @@ def is_virtual_adapter(name):
     return low.startswith(_VIRTUAL_ADAPTER_PREFIXES) or any(word in low for word in _VIRTUAL_ADAPTER_WORDS)
 
 
+def _advertisable(ip):
+    """Whether an IPv4 address can be given to the PS5 to connect back to: a real LAN address, not loopback (127.x),
+    link-local/APIPA (169.254.x), the unspecified 0.0.0.0, a multicast or a reserved one. A private LAN address
+    (192.168.x, 10.x, 172.16-31.x) is advertisable: that is the normal case, the address the PS5 is told to dial."""
+    try:
+        addr = ipaddress.IPv4Address(ip)
+    except (ipaddress.AddressValueError, ValueError):
+        return False
+    return not (addr.is_loopback or addr.is_link_local or addr.is_unspecified or addr.is_multicast or addr.is_reserved)
+
+
 def local_candidates():
     """[(adapter name, IPv4 address, netmask)] this computer has, loopback left out; [] when the interfaces can't be
     read. The same getifaddrs()/psutil source the send-back uses (vendor/poc/dt_source.py)."""
@@ -108,7 +119,7 @@ def local_candidates():
     found = []
     for name, rows in groups.items():
         for a in rows:
-            if a.family == socket.AF_INET and a.address and not a.address.startswith("127."):
+            if a.family == socket.AF_INET and a.address and _advertisable(a.address):
                 found.append((name, a.address, a.netmask))
     return found
 
@@ -126,6 +137,15 @@ def choose_bind_ip(candidates, ps5_ip, routed_ip):
         console = ipaddress.IPv4Address(ps5_ip)
     except (ipaddress.AddressValueError, ValueError):
         console = None
+    # Never advertise a loopback/link-local address to a PS5 that is itself on a real LAN (GitHub #333/#466: a real
+    # console is never at 127.x or 169.254.x, so such an address can only be an unreachable virtual/APIPA one). When the
+    # console IS loopback/link-local (a same-machine test or a direct-cable APIPA link) that family is how it is reached,
+    # so the guard stands down and the routing table's answer is kept.
+    real_console = _advertisable(ps5_ip)
+    if routed_ip and real_console and not _advertisable(routed_ip):
+        routed_ip = None
+    if real_console:
+        candidates = [row for row in candidates if _advertisable(row[1])]
     on_subnet = []
     if console is not None:
         for name, ip, mask in candidates:
