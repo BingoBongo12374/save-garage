@@ -88,6 +88,14 @@ class Parse(unittest.TestCase):
                 A.build('lucia', bad, None)
             self.assertEqual(str(e.exception), 'bad_request', bad[:20])
 
+    def test_deeply_nested_json_refused_not_crash(self):
+        """Deeply nested JSON makes json.loads raise RecursionError (not ValueError); parse must still refuse it as
+        bad_request, never let the RecursionError escape (it would become a 500 at the endpoint)."""
+        deep = '{"a":' * 40000 + '1' + '}' * 40000
+        with self.assertRaises(fl.FeatureError) as e:
+            A.build('lucia', deep, None)
+        self.assertEqual(str(e.exception), 'bad_request')
+
     def test_no_placeable_kit_refused(self):
         """A dump whose only items are clothing/unknown (nothing lands in face/hair/body) is refused no_kits."""
         with self.assertRaises(fl.FeatureError) as e:

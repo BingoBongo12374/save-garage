@@ -118,6 +118,8 @@ def _parse_json(text):
         doc = json.loads(text or '{}')
     except ValueError:
         return None
+    except RecursionError:                                 # deeply nested JSON: not a ValueError, treat as not-a-dump
+        return None
     if not isinstance(doc, dict) or not isinstance(doc.get('items'), list):
         return None
     items, seen = [], set()
