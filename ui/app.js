@@ -7920,6 +7920,27 @@
   const w3eThumb = (who, id) => tb3Src(S.models3d?.manifest?.thumbs?.[who]?.has(id) ? new URL(`thumbs/${who}/${id}.webp`, S.models3d.assets.base).href : '');
   const w3ePic = (who, id, cls) => { const u = w3eThumb(who, id), z = u && TB3.zoom.get(u);
     return u ? `<img class="${cls}${z ? ' tb3-zoom' : ''}"${z ? ` style="--tb3-z:${z}"` : ''} src="${esc(u)}" alt="" loading="lazy" decoding="async" crossorigin="anonymous">` : `<span class="${cls} is-ic" aria-hidden="true">${ic(wdGarmentIcon(id))}</span>`; };
+  // ---- "Add any item" (outfitfreedom-165): the Outfit editor's own version of the new Wardrobe's "Other Clothing
+  // Items" add box (ui/wardrobe/browse-other.js). A typed or pasted item code is previewed as the 3D thumbnail (the
+  // same thumbnail the picker renders) when the manifest holds a model for the character being dressed, else a clean
+  // placeholder showing the hash. Add then goes through the same path as any other piece (oe-add-hash -> oeAddHash ->
+  // oeSet), so a code the catalogue doesn't hold still saves when the outfit's "Allow pieces the game hasn't given"
+  // switch is on (outfiteditor.py allowUnwritten / unwritten_garment); the preview never blocks Add.
+  const oeAnyNorm = v => String(v || '').trim().replace(/^0x/i, '').toLowerCase();
+  const oeAnyModel = (who, id) => { const g = w3dItem(who, id); return !!(g && g.src && g.src.web); };
+  function oeAnyPreview(who, v) {
+    const id = oeAnyNorm(v);
+    if (!/^[0-9a-f]{8}$/.test(id)) return '';
+    const has = oeAnyModel(who, id);
+    const pic = has ? w3ePic(who, id, 'w3e-anyinfo-pic') : `<span class="w3e-anyinfo-pic is-ph" aria-hidden="true">${ic('eyeoff')}</span>`;
+    return `${pic}<span class="w3e-anyinfo-txt"><span data-no-i18n>0x${esc(id.toUpperCase())}</span><span class="w3e-fine">${esc(T(has ? 'Previewed on the model.' : 'No 3D model'))}</span></span>`;
+  }
+  // live update of the preview box while the code is typed, without re-rendering the whole editor (keeps focus/caret)
+  function oeAnyInfo() {
+    const box = $('[data-oe-addinfo]'); if (!box) return;
+    const html = oeAnyPreview(S.wd.who, $('[data-oe="hash"]')?.value || '');
+    box.innerHTML = html; box.hidden = !html;
+  }
   // a piece's status in an outfit (outfiteditor.py: UNOWNED and the evidence rules): 'ok'; 'add' (a catalogue item the
   // character lacks: saving adds it to the wardrobe); 'no' (won't show in the game: nothing shows the game giving it
   // to this character ('x'), or it isn't owned and can't be, outside the game outfit it comes with ('own')); 'allowed'
@@ -13466,9 +13487,10 @@
             <p class="w3e-fine" id="oe-flag-help">The flag is a number the game keeps with each outfit. Nobody knows yet what it does, so leave it at 0 unless the game set another number.</p></div>
           ${kits.length ? `<div class="w3e-adv-sec"><h5>How each piece is worn</h5><p class="w3e-fine">Some pieces can be worn more than one way, like a jacket open or closed. Leave these as they are unless you know what you need.</p>
             <ul class="w3e-states">${stateRows}</ul></div>` : ''}
-          <div class="w3e-adv-sec"><h5>Add a piece by its code</h5><p class="w3e-fine">For codes (hashes) from other tools. The check says if the game can show it.</p>
-            <div class="w3e-adv-row"><input type="text" class="in" data-oe="hash" aria-label="${esc(T('Code, like 0x0DB60FAF'))}" placeholder="0x00000000" autocomplete="off" spellcheck="false" data-no-i18n${W3E.code ? ` value="${esc(W3E.code)}"` : ''}>
-              <button type="button" class="btn small" data-act="oe-add-hash">${ic('plus')}<span>Add</span></button></div></div>
+          <div class="w3e-adv-sec w3e-anyitem" data-oe-anyitem><h5>Add any item</h5><p class="w3e-fine">For codes (hashes) from other tools. The check says if the game can show it.</p>
+            <div class="w3e-adv-row"><input type="text" class="in" data-oe="hash" aria-label="${esc(T('Add any item'))}" placeholder="${esc(T('Type or paste an item code (8 hex)'))}" autocomplete="off" spellcheck="false" maxlength="10" data-no-i18n${W3E.code ? ` value="${esc(W3E.code)}"` : ''}>
+              <button type="button" class="btn small" data-act="oe-add-hash">${ic('plus')}<span>Add</span></button></div>
+            <div class="w3e-anyinfo" data-oe-addinfo${oeAnyPreview(who, W3E.code) ? '' : ' hidden'}>${oeAnyPreview(who, W3E.code)}</div></div>
           <div class="w3e-adv-sec"><h5>Copy and reset</h5><div class="w3e-adv-row">
             ${others.length ? `<label class="ga-sel"><span>Duplicate to</span><select data-oe="dup"><option value="">${esc(T('Choose an empty outfit'))}</option>${others.map(sl => `<option value="${sl.slot}">${esc(`Outfit ${c.slots.indexOf(sl) + 1}`)}</option>`).join('')}</select></label>` : ''}
             ${saves.length ? `<label class="ga-sel"><span>Copy to another save</span><select data-oe="copy"><option value="">${esc(T('Choose a save'))}</option>${saves.map(z => `<option value="${esc(z.file)}">${esc(z.subtitle || z.inner || z.file)}</option>`).join('')}</select></label>` : ''}</div>
@@ -13659,7 +13681,7 @@
     const s = slotOf(S.slot); if (!s) return;
     const who = S.wd.who, c = oeChar(s.file, who), k = el.dataset.oe, sel = OE.sel[s.file]?.[who] || 'current';
     if (k === 'slot') { (OE.sel[s.file] ||= {})[who] = el.value; OE.q = ''; wdRender(true); return; }
-    if (k === 'hash') { W3E.code = el.value; return; }         // typed: the code is read by Add (kept through re-renders)
+    if (k === 'hash') { W3E.code = el.value; oeAnyInfo(); return; }   // typed: the code is read by Add (kept through re-renders); the 3D preview follows it
     if (k === 'q') return;
     if (k === 'ack') { oeDraft(s.file, who).acknowledgeUnverified = el.checked; delete OE.check[s.file]; oeAutoCheck(s.file); wdRender(true); $('[data-oe="ack"]')?.focus({preventScroll: true}); return; }
     if (k === 'untested') {                                    // per character (outfiteditor.py UNTESTED)
@@ -13684,6 +13706,9 @@
     }
     wdRender(true);
   }
+  // "Add any item": refresh the 3D preview while the code is typed (the editor re-renders only on change / Add, so a
+  // focused input listener keeps the preview live without disturbing the field's focus or caret)
+  document.addEventListener('input', e => { if (e.target?.dataset?.oe === 'hash') { W3E.code = e.target.value; oeAnyInfo(); } });
   // ---- Share an outfit (ui/outfitshare.js, engine/outfitshare.py, docs/outfit-share.md; 1.52.0, a player's "share
   // outfits via codes or through files"): Copy code (SG2-L-... or SG2-J-... since 1.57.0, SG1- before; short enough for a chat) and Download file
   // (.sgoutfit.json, one outfit or a character's whole set) on each outfit in the Outfit editor and Saved outfits, and

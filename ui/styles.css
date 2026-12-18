@@ -1689,6 +1689,15 @@ button.w3e-wpic { cursor: pointer; }
 .w3e-states .oe-hash { grid-column: 1 / -1; justify-self: start; }
 .w3e-adv-nm, .w3e-codes span { font-size: var(--sg-text-small); color: var(--sg-text-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .w3e-codes li { display: flex; justify-content: space-between; gap: .6rem; align-items: center; }
+/* "Add any item" (outfitfreedom-165): the 3D preview of a typed/pasted code, the thumbnail or a clean placeholder */
+.w3e-anyinfo { display: flex; align-items: center; gap: .6rem; }
+.w3e-anyinfo[hidden] { display: none; }
+.w3e-anyinfo-pic { position: relative; display: block; width: 3rem; height: 3rem; flex: none; border-radius: 10px; overflow: hidden; background: var(--w3e-pic); }
+.w3e-anyinfo-pic img { width: 100%; height: 100%; object-fit: contain; }
+.w3e-anyinfo-pic:is(.is-ph, .is-ic) { display: grid; place-items: center; color: var(--sg-text-3); }
+.w3e-anyinfo-pic:is(.is-ph, .is-ic) .icon { width: 1.3rem; height: 1.3rem; }
+.w3e-anyinfo-txt { display: grid; gap: .1rem; min-width: 0; font-variant-numeric: tabular-nums; }
+.w3e-anyinfo-txt > span:first-child { font-weight: 650; color: var(--sg-text-1); }
 
 .toast-act { margin-inline-start: .3rem; }
 

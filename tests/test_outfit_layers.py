@@ -124,7 +124,7 @@ class Page(unittest.TestCase):
         js = (ROOT / 'ui' / 'app.js').read_text(encoding='utf-8')
         self.assertIn('W3E.adv = true; W3E.code = code; wdRender(true);', js)
         self.assertIn('data-no-i18n${W3E.code ? ` value="${esc(W3E.code)}"` : \'\'}>', js)
-        self.assertIn("if (k === 'hash') { W3E.code = el.value; return; }", js)
+        self.assertIn("if (k === 'hash') { W3E.code = el.value; oeAnyInfo(); return; }", js)
         self.assertIn("?.value.trim(); W3E.code = ''; if (v) await oeAddHash(", js)
 
     def test_new_text_in_every_language(self):
