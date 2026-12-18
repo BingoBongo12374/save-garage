@@ -10836,12 +10836,23 @@
         ${clSteps(false)}
         <p>${esc('While another character’s look is on, the Barber and Story hairstyles can’t change the hair: put the own look back first.')}</p>
         <p>${esc('Before the first look is saved, Save Garage keeps a copy of the character’s own look in this browser, and “Put back” writes it back exactly. Without that copy (another browser or computer), it puts back the look the game gives the character at the start.')}</p>`);
+  // 1.65.0 (parttoggle): pairing the per-part toggles with the cache-coverage line (nsCov). Once a look is picked, a
+  // part the look's coverage marks as not fully built (it would load the game's default on a spawned ped) gets a small
+  // caution marker on its toggle, so it is the obvious one to untick. Nothing is auto-unticked: the parts still default
+  // to all on, and the player chooses. Only face, hair and body have coverage; the clothes part never gets a marker.
+  const CL_PART_COV_NONE = 'Loads the game’s default';
+  const CL_PART_COV_PART = 'May load the game’s default';
   // which parts a pick changes (face, hair, body, and her clothes where a confirmed look is offered), in Character looks
   // and NPC swap: the boxes onCharLooksPart reads (data-cl-part)
   function clPartsHtml(who, list, pick, on, c) {
     const parts = S.wd.clParts?.[who] || pick?.parts || CL_PARTS;
     const offered = list.some(p => clCw(p) || clPieces(p)) ? CL_PARTS : CL_LOOK;   // the clothes: only where a confirmed look (or a community save's, 1.59.1, or one with pieces, 1.60.0) is offered
     const picked = pick?.preset ? list.find(p => p.id === pick.preset) : null;
+    const cov = picked?.coverage?.parts;             // {face, hair, body: 'full' | 'partial' | 'none'}; outfit has none
+    const covMark = g => {
+      const st = cov && g !== 'outfit' ? cov[g] : null;
+      return !st || st === 'full' ? '' : `<span class="cl-part-cov is-miss">${sign('caution')}<span>${esc(st === 'none' ? CL_PART_COV_NONE : CL_PART_COV_PART)}</span></span>`;
+    };
     const plain = pick?.preset && !clCw(picked) && !clPieces(picked);   // a pick that isn't one: no clothes part
     const whole = clWhole(picked);                // 1.60.0 (nikolook): a look written whole, every part with it
     // 1.60.0 (kodakchain): for a look with pieces of its own outfit, the part is those pieces (the engine's label)
@@ -10857,7 +10868,7 @@
     const whyId = `cl-outfit-why-${who}`, whyOff = !!why && !!plain;
     const whyNote = why ? `<p class="note cl-outfit-why" id="${whyId}">${esc(why)}${picked?.outfit || clPieces(picked) ? ` <button type="button" class="link" data-act="ns-dress" data-who="${who}">${esc('Open the Outfit editor')}</button>` : ''}</p>` : '';
     const box = p => `<input type="checkbox" data-cl-part="${p}" data-who="${who}" ${parts.includes(p) || whole ? 'checked' : ''} ${on && !(p === 'outfit' && plain) && !whole ? '' : 'disabled'}${p === 'outfit' && why ? ` aria-describedby="${whyId}"${whyOff ? ` title="${esc(T(why))}"` : ''}` : ''}>`;
-    return `<fieldset class="cl-parts"><legend>${esc('What to change')}</legend>${offered.map(p => `<label class="check">${box(p)}<span>${esc(partName(p))}</span></label>`).join('')}${whyNote}${hairNote}${wholeNote}${clAddPiecesHtml(who, picked, pick, on)}${clOwnSkinHtml(who, list, pick, on)}${clRedrawHtml(who, list, pick, on)}</fieldset>`;
+    return `<fieldset class="cl-parts"><legend>${esc('What to change')}</legend>${offered.map(p => `<label class="check">${box(p)}<span>${esc(partName(p))}</span>${covMark(p)}</label>`).join('')}${whyNote}${hairNote}${wholeNote}${clAddPiecesHtml(who, picked, pick, on)}${clOwnSkinHtml(who, list, pick, on)}${clRedrawHtml(who, list, pick, on)}</fieldset>`;
   }
   // why a picked look's clothes part is off (kodakoutfit): every generated look's outfit holds pieces only NPCs wear
   // (charlooks.npc_only, 'npcOnly' > 0 for all of them), and the part is only offered where a working save shows how

@@ -10572,5 +10572,7 @@
 "That is as many added characters as you can keep at once.": "Đó là số nhân vật đã thêm tối đa bạn có thể giữ cùng lúc.",
 "That isn’t a character Save Garage can read.": "Đó không phải nhân vật mà Save Garage có thể đọc.",
 "Save Garage couldn’t add that character. Try again.": "Save Garage không thể thêm nhân vật đó. Hãy thử lại.",
-"Save Garage couldn’t update the added characters. Try again.": "Save Garage không thể cập nhật các nhân vật đã thêm. Hãy thử lại."
+"Save Garage couldn’t update the added characters. Try again.": "Save Garage không thể cập nhật các nhân vật đã thêm. Hãy thử lại.",
+"Loads the game’s default": "Sẽ tải mặc định của trò chơi",
+"May load the game’s default": "Có thể tải mặc định của trò chơi"
 }

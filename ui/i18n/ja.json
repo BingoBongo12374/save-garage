@@ -10572,5 +10572,7 @@
 "That is as many added characters as you can keep at once.": "一度に保持できる追加キャラクターはこれで上限です。",
 "That isn’t a character Save Garage can read.": "これは Save Garage が読み取れるキャラクターではありません。",
 "Save Garage couldn’t add that character. Try again.": "Save Garage はそのキャラクターを追加できませんでした。もう一度お試しください。",
-"Save Garage couldn’t update the added characters. Try again.": "Save Garage は追加したキャラクターを更新できませんでした。もう一度お試しください。"
+"Save Garage couldn’t update the added characters. Try again.": "Save Garage は追加したキャラクターを更新できませんでした。もう一度お試しください。",
+"Loads the game’s default": "ゲームの初期設定が読み込まれます",
+"May load the game’s default": "ゲームの初期設定が読み込まれる場合があります"
 }

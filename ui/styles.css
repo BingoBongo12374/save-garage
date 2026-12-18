@@ -1119,6 +1119,9 @@ html:has(.wdx-shell[data-wdx-full="true"]) { overflow: hidden; }
 .cl-stage { margin-top: 1.5rem; }
 .cl-parts { border: 0; padding: 0; margin: .75rem 0; display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.25rem; }
 .cl-parts legend { float: left; font-weight: 600; margin-right: .5rem; color: var(--sg-text-1); }
+/* 1.65.0 (parttoggle): the cache-coverage hint on a part's toggle, so the part that loads the game's default is the obvious one to untick */
+.cl-part-cov { display: inline-flex; align-items: center; gap: .3rem; margin-inline-start: .4rem; font-size: var(--sg-text-label); color: var(--sg-text-2); }
+.cl-part-cov svg { flex: none; inline-size: .9rem; block-size: .9rem; }
 .cl-back { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin: .5rem 0 .75rem; }
 /* Character looks: body sliders (from expcodes' fork, PR #332); in NPC swap too (1.59.1) */
 .ns-sliders > .cl-sliders { margin: 0; border: 0; padding: 0; background: none; }

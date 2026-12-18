@@ -10572,5 +10572,7 @@
 "That is as many added characters as you can keep at once.": "Aynı anda tutabileceğin eklenen karakter sayısı bu kadar.",
 "That isn’t a character Save Garage can read.": "Bu, Save Garage’ın okuyabileceği bir karakter değil.",
 "Save Garage couldn’t add that character. Try again.": "Save Garage o karakteri ekleyemedi. Tekrar dene.",
-"Save Garage couldn’t update the added characters. Try again.": "Save Garage eklenen karakterleri güncelleyemedi. Tekrar dene."
+"Save Garage couldn’t update the added characters. Try again.": "Save Garage eklenen karakterleri güncelleyemedi. Tekrar dene.",
+"Loads the game’s default": "Oyunun varsayılanını yükler",
+"May load the game’s default": "Oyunun varsayılanını yükleyebilir"
 }

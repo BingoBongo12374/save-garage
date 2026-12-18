@@ -10572,5 +10572,7 @@
 "That is as many added characters as you can keep at once.": "한 번에 보관할 수 있는 추가 캐릭터는 이만큼이 최대입니다.",
 "That isn’t a character Save Garage can read.": "Save Garage가 읽을 수 있는 캐릭터가 아닙니다.",
 "Save Garage couldn’t add that character. Try again.": "Save Garage가 그 캐릭터를 추가하지 못했습니다. 다시 시도하세요.",
-"Save Garage couldn’t update the added characters. Try again.": "Save Garage가 추가한 캐릭터를 업데이트하지 못했습니다. 다시 시도하세요."
+"Save Garage couldn’t update the added characters. Try again.": "Save Garage가 추가한 캐릭터를 업데이트하지 못했습니다. 다시 시도하세요.",
+"Loads the game’s default": "게임 기본값으로 로드됩니다",
+"May load the game’s default": "게임 기본값으로 로드될 수 있습니다"
 }

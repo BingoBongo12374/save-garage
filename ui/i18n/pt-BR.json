@@ -10572,5 +10572,7 @@
 "That is as many added characters as you can keep at once.": "Esse é o máximo de personagens adicionados que você pode manter de uma vez.",
 "That isn’t a character Save Garage can read.": "Isso não é um personagem que o Save Garage consiga ler.",
 "Save Garage couldn’t add that character. Try again.": "O Save Garage não conseguiu adicionar esse personagem. Tente de novo.",
-"Save Garage couldn’t update the added characters. Try again.": "O Save Garage não conseguiu atualizar os personagens adicionados. Tente de novo."
+"Save Garage couldn’t update the added characters. Try again.": "O Save Garage não conseguiu atualizar os personagens adicionados. Tente de novo.",
+"Loads the game’s default": "Carrega o padrão do jogo",
+"May load the game’s default": "Pode carregar o padrão do jogo"
 }

@@ -10572,5 +10572,7 @@
 "That is as many added characters as you can keep at once.": "Это максимум добавленных персонажей, которых можно держать одновременно.",
 "That isn’t a character Save Garage can read.": "Save Garage не может прочитать этого персонажа.",
 "Save Garage couldn’t add that character. Try again.": "Save Garage не смог добавить этого персонажа. Попробуй ещё раз.",
-"Save Garage couldn’t update the added characters. Try again.": "Save Garage не смог обновить добавленных персонажей. Попробуй ещё раз."
+"Save Garage couldn’t update the added characters. Try again.": "Save Garage не смог обновить добавленных персонажей. Попробуй ещё раз.",
+"Loads the game’s default": "Загрузит стандартное из игры",
+"May load the game’s default": "Может загрузить стандартное из игры"
 }
