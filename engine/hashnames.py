@@ -73,6 +73,8 @@ def _table():
                           ('watch', c2.WATCHES), ('uniquelook', c2.MAGSTYLES)):
         for suffix, h in table.items():
             put(h, 'collectible', name=prefix + suffix)
+    for h, t in c2.MAGAZINE_BOOK_TITLES.items():   # book titles (GitHub #266), by saves either side of a pickup
+        put(h, 'collectible', label='Book: ' + t)
     for car, h in c2.WYMAN.items():
         put(h, 'collectible', name='wyman%svehicle' % car)
     for h in c2.KENTON_TREASURES:                  # keys not cracked; what they are is known
