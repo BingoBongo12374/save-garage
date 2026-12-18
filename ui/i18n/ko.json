@@ -9976,6 +9976,7 @@
 "For a PC port of the game, or a save from somewhere else: a decrypted PS5 save, an Xbox, VIctory or Whiplash save, or an earlier download.": "게임의 PC 이식판이나 다른 곳에서 받은 세이브용: 복호화된 PS5 세이브, Xbox, VIctory, Whiplash 세이브 또는 이전 다운로드.",
 "The drive that holds Save Garage’s data folder is full, so the sign-in couldn’t be kept there.": "Save Garage 데이터 폴더가 있는 드라이브가 가득 차서 로그인 정보를 거기에 저장하지 못했어요.",
 "The drive that holds Save Garage’s data folder is read-only, so the sign-in couldn’t be kept there.": "Save Garage 데이터 폴더가 있는 드라이브가 읽기 전용이라 로그인 정보를 거기에 저장하지 못했어요.",
+"Save Garage couldn’t find its data folder, so the sign-in couldn’t be kept there. This can happen when Save Garage is run from inside a zip.": "Save Garage가 데이터 폴더를 찾지 못해서 로그인 정보를 거기에 저장하지 못했어요. 이는 Save Garage를 zip 파일 안에서 실행할 때 생길 수 있어요.",
 "Save Garage’s data folder, or the settings file in it, belongs to another user of this computer. That happens when Save Garage was started once with sudo or as an administrator.": "Save Garage 데이터 폴더나 그 안의 설정 파일이 이 컴퓨터의 다른 사용자 소유예요. Save Garage를 한 번 sudo나 관리자로 실행하면 이렇게 돼요.",
 "Save Garage’s data folder can’t be written to, so the sign-in couldn’t be kept there.": "Save Garage 데이터 폴더에 쓸 수 없어서 로그인 정보를 거기에 저장하지 못했어요.",
 "The settings file in Save Garage’s data folder can’t be written to, so the sign-in couldn’t be kept there.": "Save Garage 데이터 폴더의 설정 파일에 쓸 수 없어서 로그인 정보를 거기에 저장하지 못했어요.",

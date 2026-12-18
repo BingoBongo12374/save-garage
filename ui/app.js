@@ -736,6 +736,7 @@
   const NOT_SAVED_WHY = {
     disk_full: 'The drive that holds Save Garage’s data folder is full, so the sign-in couldn’t be kept there.',
     read_only: 'The drive that holds Save Garage’s data folder is read-only, so the sign-in couldn’t be kept there.',
+    path_not_found: 'Save Garage couldn’t find its data folder, so the sign-in couldn’t be kept there. This can happen when Save Garage is run from inside a zip.',
     not_owner: 'Save Garage’s data folder, or the settings file in it, belongs to another user of this computer. That happens when Save Garage was started once with sudo or as an administrator.',
     folder_not_writable: 'Save Garage’s data folder can’t be written to, so the sign-in couldn’t be kept there.',
     file_not_writable: 'The settings file in Save Garage’s data folder can’t be written to, so the sign-in couldn’t be kept there.',

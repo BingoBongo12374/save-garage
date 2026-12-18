@@ -865,7 +865,8 @@ def set_aside_config(path, why):
 
 def config_write_cause(e, path=None):
     """Why config.json couldn't be read or written (an OSError), for the sign-in card and Show details: {'cause':
-    'disk_full' | 'read_only' | 'not_owner' | 'folder_not_writable' | 'file_not_writable' | 'denied' | 'other',
+    'disk_full' | 'read_only' | 'path_not_found' | 'not_owner' | 'folder_not_writable' | 'file_not_writable' | 'denied'
+    | 'other',
     'line': the Show details line}. Names the errno, never a path (the user name is in it): "the Save Garage data
     folder". not_owner: the folder or the file belongs to another user (POSIX st_uid, made with sudo)."""
     path = Path(path or DATA / 'config.json')
@@ -877,6 +878,9 @@ def config_write_cause(e, path=None):
         cause, why = 'disk_full', 'the drive that holds the Save Garage data folder is full'
     elif e.errno == errno.EROFS:
         cause, why = 'read_only', 'the drive that holds the Save Garage data folder is read-only'
+    elif e.errno in (errno.ENOENT, errno.ENOTDIR):
+        cause, why = 'path_not_found', ('the Save Garage data folder could not be found (it may have been moved or '
+                                        'deleted, or Save Garage is running from inside a zip)')
     elif e.errno in DENIED_ERRNO or isinstance(e, PermissionError):
         cause, why = 'denied', 'the system refused it (an antivirus or a privacy setting can do that)'
         for p, what in ((folder, 'the Save Garage data folder'), (path, 'its settings file (config.json)')):

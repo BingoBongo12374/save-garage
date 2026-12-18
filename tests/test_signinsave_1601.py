@@ -143,6 +143,12 @@ class WriteFails(Base):
             with patch.object(app, 'write_private', side_effect=err):
                 self.assertCause(self.sign_in(), cause, errno.errorcode[no])
 
+    def test_path_not_found(self):               # the data folder is gone, or Save Garage runs from inside a zip
+        for no in (errno.ENOENT, errno.ENOTDIR):
+            err = OSError(no, os.strerror(no), str(self.cfg))
+            with patch.object(app, 'write_private', side_effect=err):
+                self.assertCause(self.sign_in(), 'path_not_found', errno.errorcode[no], 'could not be found')
+
 
 CHILD = r"""
 import json, os, sys
@@ -200,7 +206,7 @@ class Page(unittest.TestCase):
     def test_card_follows_the_cause(self):
         self.assertIn("s.error === 'not_saved' ? notSavedSteps(s.cause)", JS)
         self.assertIn("NOT_SAVED_WHY[s.cause]", JS)
-        for cause in ('disk_full', 'read_only', 'not_owner', 'folder_not_writable', 'file_not_writable', 'denied'):
+        for cause in ('disk_full', 'read_only', 'path_not_found', 'not_owner', 'folder_not_writable', 'file_not_writable', 'denied'):
             self.assertRegex(self.block(), r'\b%s: ' % cause)
         self.assertIn('Get Info', self.block())
         self.assertIn('g.configNote', JS)
