@@ -762,6 +762,21 @@
     'enc-export': 'edit'};
   // a sign-in link GarlicSaves gave (the server only passes on http and https addresses; checked again here)
   const webLink = v => typeof v === 'string' && /^https?:\/\/[!-~]+$/i.test(v) ? v : null;
+  // qr (GitHub #608): an address meant for another device as a QR code (ui/qr.js), with a line under it; '' without
+  const qrOf = (url, label, note) => {
+    const svg = window.SGQR && url ? window.SGQR.svg(url, T(label)) : '';
+    return svg ? `<div class="qr-box">${svg}<p class="note">${note}</p></div>` : '';
+  };
+  // the editor's own address, in the footer, when the page is open at a home-network address (main.py --host)
+  const PRIVATE_V4 = /^(?:10\.\d{1,3}|172\.(?:1[6-9]|2\d|3[01])|192\.168)\.\d{1,3}\.\d{1,3}$/;
+  function lanQr() {
+    const box = $('#foot-qr');
+    if (!box || !PRIVATE_V4.test(location.hostname)) return;
+    const url = location.origin + '/', body = qrOf(url, 'QR code of this address', 'Scan it with a phone or tablet on the same network.');
+    if (!body) return;
+    box.querySelector('.foot-qr-body').innerHTML = body + `<code dir="ltr" data-no-i18n>${esc(url)}</code>`;
+    box.hidden = false;
+  }
 
   // ================================================================ problem cards (1.53.0)
   // Every error the page shows is one "problem card" (styles.css, the pb- block at the end): a red (something failed) or
@@ -4288,7 +4303,7 @@
           <div class="lbl">Enter this code on GarlicSaves</div>
           <div class="code" data-no-i18n>${esc(s.code)}</div>
           ${link ? `<a class="btn primary" data-signin-open href="${esc(link)}" target="_blank" rel="noopener noreferrer">Open GarlicSaves${ic('external', 1)}</a>
-          <p class="note">To use another device, open this address there: <span class="addr" data-no-i18n>${esc(link)}</span></p>` : ''}
+          <p class="note">To use another device, open this address there: <span class="addr" data-no-i18n>${esc(link)}</span></p>${qrOf(link, 'QR code of the GarlicSaves address', 'Or scan it with your phone’s camera.')}` : ''}
         </div>` : '';
     return `
       <section class="title-card st3-head">${chip}<h1>Sign in to GarlicSaves</h1>
@@ -33430,6 +33445,7 @@
     mast.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse' || !motionOK()) return; const r = mast.getBoundingClientRect(); aim((.5 - (e.clientX - r.left) / r.width) * 16); });
     mast.addEventListener('pointerleave', () => aim(0));
   })();
+  lanQr();
   $('#quit').addEventListener('click', () => {
     if (!confirm(T('Quit Save Garage? Edits you haven\u2019t saved here are lost.'))) return;
     dkFlush(false).then(() => api('/api/quit', {})).then(() => { document.body.innerHTML = '<main id="main"><section class="title-card"><h1>Save Garage has closed</h1><p>You can close this tab.</p></section></main>'; })

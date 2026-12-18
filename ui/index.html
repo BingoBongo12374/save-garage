@@ -47,6 +47,7 @@
   <script defer src="outfitshare.js"></script>
   <script defer src="quality3d.js"></script>
   <script defer src="npcfaces.js"></script>
+  <script defer src="qr.js"></script>
   <script defer src="app.js"></script>
 </head>
 <body>
@@ -190,7 +191,7 @@
     <p class="credit">GTA VI artwork © Rockstar Games. Save Garage is a fan-made tool, not made, approved or endorsed by Rockstar Games or Take-Two Interactive. <button class="link" type="button" data-act="go" data-view="credits">Credits</button></p>
     <div class="foot-row">
       <span><span id="connection-note">Runs on your own computer. Your PS5 talks to it over your home network.</span><br><span class="legal"><span data-no-i18n>Save Garage © 2026 NotHGM.</span> Free software under the GNU GPL v3, with no warranty. <a href="https://github.com/NotHGM/save-garage" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>Source and official releases</a> <button class="link support-link" type="button" data-act="support" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg>Support the project</button> <a class="support-link vip-link" href="https://savegarage.dev/vip" target="_blank" rel="noopener noreferrer" data-act="vip"><svg class="icon" aria-hidden="true"><use href="#i-gem"/></svg>Get VIP</a></span></span>
-      <span class="foot-actions"><button class="link" type="button" data-act="go" data-view="help">Help</button><span id="version"></span><button class="link" id="quit" type="button" hidden>Quit Save Garage</button></span>
+      <span class="foot-actions"><details class="foot-qr" id="foot-qr" hidden><summary>Open on another device</summary><div class="foot-qr-body"></div></details><button class="link" type="button" data-act="go" data-view="help">Help</button><span id="version"></span><button class="link" id="quit" type="button" hidden>Quit Save Garage</button></span>
       <div class="update" id="update" role="group" aria-label="Updates" hidden><span class="upd-status" id="update-status" role="status"></span><span class="upd-actions" id="update-actions"></span></div>
     </div>
   </footer>
