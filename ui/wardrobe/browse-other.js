@@ -183,7 +183,11 @@ export function create(ctx = {}) {
   async function tryOn(id, who) {
     if (!HEX8.test(id || '')) return;
     if (who && who !== 'both') await ensureWho(who);
-    emit('item:try', {id, who: who && who !== 'both' ? who : curWho()});
+    // forceunlock-165: every tile here is an arbitrary garment, other characters' pieces included, so forcing a piece
+    // the game hasn't given no longer needs the Experimental switch. force:true tells the builder to write it as an
+    // 'unwritten_garment' by default; the engine's own gates (bad_state, not_compatible, not_shown on Xbox,
+    // hides_outfit, garment_dropped) still refuse an impossible write, and the red warning carries the risk.
+    emit('item:try', {id, who: who && who !== 'both' ? who : curWho(), force: true});
     setTimeout(markWorn, 0);
   }
   function previewOn(id, who) {
@@ -228,7 +232,7 @@ export function create(ctx = {}) {
     if (!el || typeof document === 'undefined') return;
     if (ctx.css) ctx.css('browse-other.css');
     el.insertAdjacentHTML('beforeend', `<div class="wdx-oc" data-wdx-oc-root hidden>
-      <p class="wdx-oc-intro">Every clothing item in the game, other characters’ pieces included. Try one on, or paste any item code below. Some have no 3D model yet, and writing one needs Experimental options turned on.</p>
+      <p class="wdx-oc-intro">Every clothing item in the game, other characters’ pieces included. Try one on, or paste any item code below. Some have no 3D model yet. You can force a piece the game did not give you, so please read the warning below.</p>
       <div class="wdx-oc-chars" role="group" aria-label="Character">${CHARS.map(([k, l]) => `<button type="button" class="wdx-oc-charb" data-wdx-oc-char="${k}" aria-pressed="false">${esc(l)}</button>`).join('')}</div>
       <div class="wdx-oc-search">${icon('search', 'wdx-oc-sicon')}
         <input type="search" class="wdx-oc-q" data-wdx-oc-q placeholder="Search every piece" aria-label="Search every piece" autocomplete="off" spellcheck="false" enterkeyhint="search">
@@ -241,6 +245,7 @@ export function create(ctx = {}) {
         <p class="wdx-oc-loading" data-wdx-oc-loading>Loading the wardrobe…</p>
       </div>
       <div class="wdx-oc-add">
+        <div class="wdx-oc-force-warn" role="alert"><strong class="wdx-oc-force-head">Warning: forcing a piece the game did not give you</strong><span class="wdx-oc-force-body">This can make the outfit not show in the game, load a default look or a wrong skin, not carry to a console, or in rare cases stop a save loading. It is best effort from community data, it changes the bytes in your save, and it is not tested on a console. Keep a backup first.</span></div>
         <label class="wdx-oc-addlabel" for="wdx-oc-add">Add any item</label>
         <div class="wdx-oc-addrow">
           <input type="text" id="wdx-oc-add" class="wdx-oc-addinput" data-wdx-oc-add placeholder="Type or paste an item code (8 hex)" aria-label="Add any item" autocomplete="off" spellcheck="false" maxlength="10">

@@ -10596,5 +10596,9 @@
 "Arms": "Braços",
 "Side": "Lado",
 "Saved shape": "Forma salva",
-"Dots": "Pontos"
+"Dots": "Pontos",
+"Warning: forcing a piece the game did not give you": "Aviso: você está forçando uma peça que o jogo não deu a você",
+"This can make the outfit not show in the game, load a default look or a wrong skin, not carry to a console, or in rare cases stop a save loading. It is best effort from community data, it changes the bytes in your save, and it is not tested on a console. Keep a backup first.": "Isso pode fazer o traje não aparecer no jogo, carregar uma aparência padrão ou uma skin errada, não ser transferido para um console ou, em casos raros, impedir que um save carregue. É o melhor esforço com base em dados da comunidade, altera os bytes do seu save e não foi testado em console. Faça um backup primeiro.",
+"Added. Save Garage doesn’t know this code: it is saved only because you are forcing a piece the game hasn’t given.": "Adicionado. O Save Garage não conhece este código: ele é salvo apenas porque você está forçando uma peça que o jogo não deu a você.",
+"Every clothing item in the game, other characters’ pieces included. Try one on, or paste any item code below. Some have no 3D model yet. You can force a piece the game did not give you, so please read the warning below.": "Cada peça de roupa do jogo, incluindo as peças de outros personagens. Experimente uma ou cole abaixo qualquer código de item. Algumas ainda não têm modelo 3D. Você pode forçar uma peça que o jogo não deu a você, então leia o aviso abaixo."
 }

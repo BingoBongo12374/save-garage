@@ -10596,5 +10596,9 @@
 "Arms": "手臂",
 "Side": "側面",
 "Saved shape": "已儲存的體型",
-"Dots": "圓點"
+"Dots": "圓點",
+"Warning: forcing a piece the game did not give you": "警告：您正在強制使用遊戲未發放給您的部件",
+"This can make the outfit not show in the game, load a default look or a wrong skin, not carry to a console, or in rare cases stop a save loading. It is best effort from community data, it changes the bytes in your save, and it is not tested on a console. Keep a backup first.": "這可能導致該套裝在遊戲中不顯示、載入預設外觀或錯誤的外皮、無法帶到主機上，或在極少數情況下導致存檔無法載入。它基於社群資料盡力而為，會變更您存檔中的位元組，且未在主機上測試過。請先備份。",
+"Added. Save Garage doesn’t know this code: it is saved only because you are forcing a piece the game hasn’t given.": "已新增。Save Garage 不認識此代碼：它之所以被儲存，只是因為您正在強制使用遊戲未發放給您的部件。",
+"Every clothing item in the game, other characters’ pieces included. Try one on, or paste any item code below. Some have no 3D model yet. You can force a piece the game did not give you, so please read the warning below.": "遊戲中的所有服裝，包括其他角色的部件。試穿一件，或在下面貼上任意物品代碼。有些還沒有 3D 模型。您可以強制使用遊戲未發放給您的部件，所以請閱讀下面的警告。"
 }
