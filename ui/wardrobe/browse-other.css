@@ -55,6 +55,12 @@
 .wdx .wdx-oc-addinfo .wdx-oc-pic { inline-size: 48px; block-size: 48px; flex: none; }
 .wdx .wdx-oc-addtxt { display: flex; flex-direction: column; gap: 1px; min-inline-size: 0; font-variant-numeric: tabular-nums; }
 .wdx .wdx-oc-sub { font-size: .78em; color: var(--sg-text-2); }
+/* forceunlock-165: the big red warning shown where a user forces a piece the game did not give them. The red is the
+   project's existing danger token (--sg-sign-red), not a new colour, matching the Outfit editor's .callout.danger. */
+.wdx .wdx-oc-force-warn { display: block; padding: .7rem .85rem; border-radius: var(--sg-radius-md); border: 1px solid var(--sg-sign-red); background: rgb(243 65 60 / .12); color: var(--sg-text-1); font-size: .85em; line-height: 1.5; }
+.wdx .wdx-oc-force-head { display: block; margin-block-end: .3rem; font-weight: 700; color: var(--sg-sign-red-text); }
+.wdx .wdx-oc-force-body { display: block; color: var(--sg-text-2); }
 @media (forced-colors: active) {
   .wdx .wdx-oc-charb.wdx-is-on, .wdx .wdx-oc-chip.wdx-is-on { outline: 2px solid Highlight; outline-offset: -2px; }
+  .wdx .wdx-oc-force-warn { border: 2px solid; }
 }

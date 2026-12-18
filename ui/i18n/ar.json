@@ -10596,5 +10596,9 @@
 "Arms": "الذراعان",
 "Side": "جانب",
 "Saved shape": "الشكل المحفوظ",
-"Dots": "النقاط"
+"Dots": "النقاط",
+"Warning: forcing a piece the game did not give you": "تحذير: أنت تفرض قطعة لم تمنحك إياها اللعبة",
+"This can make the outfit not show in the game, load a default look or a wrong skin, not carry to a console, or in rare cases stop a save loading. It is best effort from community data, it changes the bytes in your save, and it is not tested on a console. Keep a backup first.": "قد يؤدي هذا إلى عدم ظهور الزي في اللعبة، أو تحميل مظهر افتراضي أو بشرة خاطئة، أو عدم انتقاله إلى جهاز كونسول، أو في حالات نادرة منع تحميل ملف الحفظ. هذا جهد قائم على بيانات المجتمع قدر الإمكان، ويغيّر البايتات في ملف حفظك، ولم يُختبر على جهاز كونسول. احتفظ بنسخة احتياطية أولاً.",
+"Added. Save Garage doesn’t know this code: it is saved only because you are forcing a piece the game hasn’t given.": "تمت الإضافة. لا يعرف Save Garage هذا الرمز: تم حفظه فقط لأنك تفرض قطعة لم تمنحك إياها اللعبة.",
+"Every clothing item in the game, other characters’ pieces included. Try one on, or paste any item code below. Some have no 3D model yet. You can force a piece the game did not give you, so please read the warning below.": "كل قطعة ملابس في اللعبة، بما في ذلك قطع الشخصيات الأخرى. جرّب واحدة، أو الصق أي رمز عنصر في الأسفل. بعضها ليس له نموذج ثلاثي الأبعاد بعد. يمكنك فرض قطعة لم تمنحك إياها اللعبة، لذا يرجى قراءة التحذير في الأسفل."
 }

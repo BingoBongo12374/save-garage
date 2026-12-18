@@ -492,16 +492,21 @@ export function create(ctx = {}) {
     switch (a.type) {
       case 'wear': {
         if (!HEX8.test(a.id || '')) return false;
+        // forceunlock-165: a.force (from the Other Clothing Items "Add any item" / try-on flow) turns on the outfit's
+        // allowUnwritten by default, so a piece the game hasn't given this character is written as 'unwritten_garment'
+        // without first turning on the Experimental switch. The engine's validity gates (bad_state, not_compatible,
+        // not_shown on Xbox, hides_outfit, garment_dropped) still refuse an impossible write; only the UX gate is gone.
+        const force = a.force ? {allowUnwritten: true} : {};
         const st = HEX8.test(a.state || '') ? a.state : null;
         if (has(a.id)) {                                                  // worn already: only a new way of wearing it
-          if (!st || ps.find(p => p.id === a.id).state === st) return false;
-          next = {...o, pieces: one(a.id, () => ({state: st}))}; label = 'Changed how it’s worn';
+          if (!st || ps.find(p => p.id === a.id).state === st) { if (a.force && !o.allowUnwritten) { next = {...o, ...force}; label = 'Changed an option'; break; } return false; }
+          next = {...o, ...force, pieces: one(a.id, () => ({state: st}))}; label = 'Changed how it’s worn';
           break;
         }
         const off = [], kept = [];
         for (const p of ps) { const r = clash(a.id, p.id, w); if (r === 'layer') kept.push(p.id); else if (r) off.push(p.id); }
         if (ps.length - off.length + 1 > (rules?.maxKits || MAX_KITS)) { bus?.emit('toast', {text: 'That’s too many pieces for one outfit.', kind: 'error'}); return false; }
-        next = {...o, pieces: [...ps.filter(p => !off.includes(p.id)), {id: a.id, state: st, hidden: false, pinned: false}]};
+        next = {...o, ...force, pieces: [...ps.filter(p => !off.includes(p.id)), {id: a.id, state: st, hidden: false, pinned: false}]};
         label = 'Put on'; note = said(w, [a.id], off, kept); toast = off.length > 0;
         break;
       }
@@ -979,7 +984,7 @@ export function create(ctx = {}) {
     }
     if (bus) {
       // a tile already worn takes it off (Browse's one click either way, 1.60.0: item:try with off)
-      offs.push(bus.on('item:try', d => apply(d?.off ? {type: 'remove', id: d?.id, who: d?.who} : {type: 'wear', id: d?.id, who: d?.who, state: d?.state})));
+      offs.push(bus.on('item:try', d => apply(d?.off ? {type: 'remove', id: d?.id, who: d?.who} : {type: 'wear', id: d?.id, who: d?.who, state: d?.state, force: d?.force})));
       offs.push(bus.on('look:wear', d => apply({type: 'load', outfit: d?.look?.outfit, who: d?.look?.who})));
       offs.push(bus.on('write:request', d => { stage(d?.who); }));
       offs.push(bus.on('viewer:pick', d => { if (HEX8.test(d?.id || '') && now().pieces.some(p => p.id === d.id)) { store.set({selected: d.id}); bus.emit('item:select', {id: d.id}); } }));
