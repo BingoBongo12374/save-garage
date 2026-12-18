@@ -310,6 +310,7 @@ const app = require('fs').readFileSync(process.argv[1], 'utf8');
 const start = app.indexOf('  const draftOf = file =>'), end = app.indexOf('\n', app.indexOf('  const dirty = s =>'));
 const wdKey = (who, id, gun) => `${who}|${id}|${gun || ''}`, wdCount = i => Object.keys(i || {}).length, rmCount = r => Object.keys(r || {}).length;
 const shCount = () => 0, shEdit = () => ({}), gaCount = () => 0, gaEdit = () => ({}), gaSig = () => '', fiCount = f => (Array.isArray(f) ? f.length : 0);
+const gtCount = f => (Array.isArray(f) ? f.length : 0);   // give tools early (#499): same shape the app uses
 const consCount = c => Object.values(c || {}).reduce((n, v) => n + (Array.isArray(v) ? v.length : 0), 0);
 const rcCount = () => 0, rcEdit = () => ({}), ggCount = () => 0, ggEdit = () => ({}), ggKey = () => '', ggRmKey = () => '';
 const ttCount = () => 0, ttKey = () => '', bbCount = () => 0, bbEdit = () => ({}), nlCount = () => 0, nlEdit = () => ({});
