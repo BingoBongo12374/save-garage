@@ -7930,8 +7930,8 @@
   const w3eThumb = (who, id) => tb3Src(S.models3d?.manifest?.thumbs?.[who]?.has(id) ? new URL(`thumbs/${who}/${id}.webp`, S.models3d.assets.base).href : '');
   const w3ePic = (who, id, cls) => { const u = w3eThumb(who, id), z = u && TB3.zoom.get(u);
     return u ? `<img class="${cls}${z ? ' tb3-zoom' : ''}"${z ? ` style="--tb3-z:${z}"` : ''} src="${esc(u)}" alt="" loading="lazy" decoding="async" crossorigin="anonymous">` : `<span class="${cls} is-ic" aria-hidden="true">${ic(wdGarmentIcon(id))}</span>`; };
-  // ---- "Add any item" (outfitfreedom-165): the Outfit editor's own version of the new Wardrobe's "Other Clothing
-  // Items" add box (ui/wardrobe/browse-other.js). A typed or pasted item code is previewed as the 3D thumbnail (the
+  // ---- "Add any item" (outfitfreedom-165): the Outfit editor's own version of the new Wardrobe's "NPC clothes"
+  // add box (ui/wardrobe/browse-other.js). A typed or pasted item code is previewed as the 3D thumbnail (the
   // same thumbnail the picker renders) when the manifest holds a model for the character being dressed, else a clean
   // placeholder showing the hash. Add then goes through the same path as any other piece (oe-add-hash -> oeAddHash ->
   // oeSet), so a code the catalogue doesn't hold still saves when the outfit's "Allow pieces the game hasn't given"

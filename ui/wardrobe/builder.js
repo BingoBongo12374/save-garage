@@ -492,7 +492,7 @@ export function create(ctx = {}) {
     switch (a.type) {
       case 'wear': {
         if (!HEX8.test(a.id || '')) return false;
-        // forceunlock-165: a.force (from the Other Clothing Items "Add any item" / try-on flow) turns on the outfit's
+        // forceunlock-165: a.force (from the NPC clothes "Add any item" / try-on flow) turns on the outfit's
         // allowUnwritten by default, so a piece the game hasn't given this character is written as 'unwritten_garment'
         // without first turning on the Experimental switch. The engine's validity gates (bad_state, not_compatible,
         // not_shown on Xbox, hides_outfit, garment_dropped) still refuse an impossible write; only the UX gate is gone.

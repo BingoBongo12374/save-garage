@@ -1,5 +1,5 @@
 """Outfit editor freedom (outfitfreedom-165): the legacy Outfit editor's "Add any item" control gets the same creative
-freedom the new Wardrobe's "Other Clothing Items" just did. The engine side is the existing allowUnwritten override
+freedom the new Wardrobe's "NPC clothes" just did. The engine side is the existing allowUnwritten override
 (engine/outfiteditor.py): an arbitrary HEX8 the catalogue does not hold, at a valid worn state, is written as
 'unwritten_garment' when the slot allows it, refused as 'unverified_garment' without the switch, and refused as
 'bad_state' when the state is not one the game writes, override or not. The page side is checked by the add-any-item

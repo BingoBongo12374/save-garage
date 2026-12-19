@@ -2,7 +2,7 @@
 """Force unlock (forceunlock-165): forcing a piece the game has not given the character (an NPC garment or an
 arbitrary item code) no longer needs the Outfit editor's Experimental "allow pieces the game hasn't given" switch
 turned on first. Both force surfaces now pass allowUnwritten by default: the Outfit editor's "Add any item" apply
-(ui/app.js oeAddHash) and the new Wardrobe's "Other Clothing Items" try-on / add-any-item flow (ui/wardrobe
+(ui/app.js oeAddHash) and the new Wardrobe's "NPC clothes" try-on / add-any-item flow (ui/wardrobe
 browse-other.js -> builder.js). A big red warning carries the risk in both places.
 
 CRUCIAL: this only removes the UX gate, not the engine's real validity gates. The engine (engine/outfiteditor.py

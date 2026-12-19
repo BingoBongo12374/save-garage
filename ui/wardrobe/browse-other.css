@@ -1,5 +1,5 @@
 /* Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
-   Other Clothing Items inside Browse (lane D's private file, ui/wardrobe/browse-other.js). Every class starts with
+   NPC clothes inside Browse (lane D's private file, ui/wardrobe/browse-other.js). Every class starts with
    wdx-oc-; sizes, colours and motion come from tokens.css (--sg-*). Logical properties only, so Arabic mirrors by
    itself. The grid is windowed: rows are absolutely placed by browse-other.js (translateY), so nothing here gives a
    row a height of its own. */

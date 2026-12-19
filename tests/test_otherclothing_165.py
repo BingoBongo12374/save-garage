@@ -1,4 +1,4 @@
-"""Other Clothing Items (1.65.0, npcclothesui): the Browse section that lists EVERY garment in the 3D manifest (not
+"""NPC clothes (1.65.0, npcclothesui; renamed from "Other Clothing Items" in 1.66.0 npcclothesname): the Browse section that lists EVERY garment in the 3D manifest (not
 just the per-character wardrobe split), with slot filters, a Lucia / Jason / Both character filter, text search, and
 an "Add any item" arbitrary-hash control. Checks, in Node with no DOM: the catalogue is built from the full manifest
 (a mocked tiny manifest, NPC-only and body pieces included), the slot -> friendly-filter map covers every slot value,
@@ -27,7 +27,9 @@ SLOT_TO_FILTER = {
     'body_upper': 'other', 'body_lower': 'other', 'body_hair': 'other', 'something_new': 'other'}
 
 NEW_STRINGS = [
-    'Other Clothing Items', 'Your wardrobe', 'What to browse', 'Add any item',
+    'NPC clothes',
+    'These are NPC-only and other non-shop garments, so a piece can be experimental and may not show in the game yet. A forced NPC piece only applies when you turn on Try NPC-only clothes in Wear it now.',
+    'Your wardrobe', 'What to browse', 'Add any item',
     'Type or paste an item code (8 hex)', 'Both characters',
     'Outerwear', 'Neck', 'Gloves', 'Masks', 'Watches', 'Bracelets', 'Beards',
     'Every clothing item in the game, other characters’ pieces included. Try one on, or paste any item code below. Some have no 3D model yet, and writing one needs Experimental options turned on.',
@@ -139,7 +141,7 @@ class Wiring(unittest.TestCase):
 
     def test_browse_toggle(self):
         self.assertIn('data-wdx-src="other"', BROWSE_JS)
-        self.assertIn('Other Clothing Items', BROWSE_JS)
+        self.assertIn('NPC clothes', BROWSE_JS)
         self.assertIn('Your wardrobe', BROWSE_JS)
         self.assertIn("import('./browse-other.js'", BROWSE_JS)
 

@@ -1,5 +1,5 @@
 // Save Garage - Copyright (C) 2026 NotHGM - GNU GPL v3 with the additional terms in NOTICE; see LICENSE.
-// Other Clothing Items (1.65.0, npcclothesui): a view inside Browse (lane D's private file, mounted and shown by
+// NPC clothes (1.65.0, npcclothesui; renamed from "Other Clothing Items" in 1.66.0 npcclothesname): a view inside Browse (lane D's private file, mounted and shown by
 // browse.js) that lists EVERY garment in the 3D export's manifest, not just the per-character wardrobe split: the
 // pieces other characters wear are here too. The catalogue is the page's own parsed manifest
 // (host.models3d().manifest.items[who], built from the export's garments_by_item), so nothing new is fetched and the
@@ -233,6 +233,7 @@ export function create(ctx = {}) {
     if (ctx.css) ctx.css('browse-other.css');
     el.insertAdjacentHTML('beforeend', `<div class="wdx-oc" data-wdx-oc-root hidden>
       <p class="wdx-oc-intro">Every clothing item in the game, other characters’ pieces included. Try one on, or paste any item code below. Some have no 3D model yet. You can force a piece the game did not give you, so please read the warning below.</p>
+      <p class="wdx-oc-intro wdx-oc-hint">These are NPC-only and other non-shop garments, so a piece can be experimental and may not show in the game yet. A forced NPC piece only applies when you turn on Try NPC-only clothes in Wear it now.</p>
       <div class="wdx-oc-chars" role="group" aria-label="Character">${CHARS.map(([k, l]) => `<button type="button" class="wdx-oc-charb" data-wdx-oc-char="${k}" aria-pressed="false">${esc(l)}</button>`).join('')}</div>
       <div class="wdx-oc-search">${icon('search', 'wdx-oc-sicon')}
         <input type="search" class="wdx-oc-q" data-wdx-oc-q placeholder="Search every piece" aria-label="Search every piece" autocomplete="off" spellcheck="false" enterkeyhint="search">
@@ -240,7 +241,7 @@ export function create(ctx = {}) {
       </div>
       <div class="wdx-oc-filters" data-wdx-oc-filters role="group" aria-label="Category"></div>
       <div class="wdx-oc-scroll" data-wdx-oc-scroll tabindex="0">
-        <div class="wdx-oc-space" data-wdx-oc-space role="grid" aria-label="Other Clothing Items"></div>
+        <div class="wdx-oc-space" data-wdx-oc-space role="grid" aria-label="NPC clothes"></div>
         <p class="wdx-oc-empty" data-wdx-oc-empty hidden>Nothing matches. Try fewer words, another category or fewer filters.</p>
         <p class="wdx-oc-loading" data-wdx-oc-loading>Loading the wardrobe…</p>
       </div>

@@ -222,7 +222,7 @@ export function create(ctx = {}) {
   let redrawing = false;
   let meta = null;                             // {who, cat: {id: label}, sub: {id: label}} from data.categories()
   // 1.65.0 (npcclothesui): the source toggle at the top of Browse. 'wardrobe' is this panel; 'other' hands the panel
-  // over to Other Clothing Items (browse-other.js, this lane's private file): the full 3D manifest catalogue (every
+  // over to NPC clothes (browse-other.js, this lane's private file): the full 3D manifest catalogue (every
   // garment, NPC-only pieces included), with the slot filters and the add-any-hash control.
   let srcMode = 'wardrobe', other = null, otherPending = null;
 
@@ -842,7 +842,7 @@ export function create(ctx = {}) {
 
   // ---- events -------------------------------------------------------------------------------------------------------
   const tileOf = e => e.target.closest?.('[data-wdx-i]');
-  // 1.65.0 (npcclothesui): switch the panel between the wardrobe grid and Other Clothing Items. The Other view is this
+  // 1.65.0 (npcclothesui): switch the panel between the wardrobe grid and NPC clothes. The Other view is this
   // lane's private file, imported once the first time it is asked for (dynamic import with the page version, as the
   // contract asks of a private file) and mounted into the panel's own host element.
   function setSource(mode) {
@@ -1026,7 +1026,7 @@ export function create(ctx = {}) {
     el.insertAdjacentHTML('beforeend', `<div class="wdx-br" data-wdx-browse>
       <div class="wdx-br-src" role="group" aria-label="What to browse">
         <button type="button" class="wdx-br-srcb wdx-is-on" data-wdx-src="wardrobe" aria-pressed="true">${icon('hanger')}<span>Your wardrobe</span></button>
-        <button type="button" class="wdx-br-srcb" data-wdx-src="other" aria-pressed="false">${icon('bag')}<span>Other Clothing Items</span></button>
+        <button type="button" class="wdx-br-srcb" data-wdx-src="other" aria-pressed="false">${icon('bag')}<span>NPC clothes</span></button>
       </div>
       <div class="wdx-br-wd" data-wdx-br-wd>
       <div class="wdx-br-search">${icon('search', 'wdx-br-sicon')}

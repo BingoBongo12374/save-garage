@@ -1,6 +1,6 @@
 """Hairstyles and the last two character chains in the NPC clothes catalogue (1.65.0, hair165). A batch of locs,
 twists, braids and cornrow styles worn by male characters, plus Kodak Black's chain (958612ae) and Raymond's chain
-(a5431c7e), named so they read by name (not a bare hex) in the Other Clothing Items catalogue and the Outfit editor.
+(a5431c7e), named so they read by name (not a bare hex) in the NPC clothes catalogue and the Outfit editor.
 
 None of these hashes is in the 3D asset manifest (savegarage.dev/assets3d/manifest.json, checked by drawable_hash and
 item_id), so none has a 3D model and none is claimed to render; they are display data only. The readable names live in
