@@ -782,6 +782,15 @@ RECIPE_PIECES = {
                                   'while it runs, so Save Garage can’t build it. Experimental, not tested on a PS5 yet.'},
 }
 PIECE_KITS = frozenset(k for d in list(LOOK_PIECES.values()) + list(RECIPE_PIECES.values()) for k, _ in d['kits'])
+# 1.66.0 (npcrender, EXPERIMENTAL, NOT console tested): NPC-only wardrobe pieces a player can wear now on the outfit they
+# have on, each with its own 0xcabbe057 render-cache entry (npcwear.py). The entries are built offline by
+# tools/gen_charlookscache.py from the game's wardrobe records (GEN_CACHE -> ALL_CACHE), the same rule proven byte for
+# byte against the game-written working saves; a piece whose template chain carries the 3b7601de runtime field can never
+# get an entry and is never listed here. The generator reads this set so the entries are present in charlookscache.py.
+# Whether a worn NPC garment with its cache entry actually draws on a retail console is UNPROVEN here (one console A/B
+# per piece is the remaining gate); npcwear is gated Experimental and can only ever place an entry into an empty render-
+# cache slot (it never moves or overwrites a save's own entries), so it cannot corrupt a save.
+NPC_WEAR_KITS = frozenset({'c3eec7e4', '10591fb9', 'd59862c3'})
 # 1.61.0 (bones; Discord: "I wanna add bones tats", "Get Bones save"): a look whose tattoos are body decals of the
 # character's own outfit, not tattoo kits (tools/gen_charlooksnpc.py BALD has the data: Bones' skin set is one 160
 # models share, so his tattoos aren't drawn into his skin). {(who, id): {'tattoos': the decals, 'note': the look's

@@ -221,7 +221,8 @@ def entry(recs, kit):
 
 def build(recs):
     import charlooks as L
-    kits = sorted(({k for p in L.PRESETS.values() for k, _ in L.worn_candidates(p)} | set(getattr(L, 'PIECE_KITS', ())))
+    kits = sorted(({k for p in L.PRESETS.values() for k, _ in L.worn_candidates(p)} | set(getattr(L, 'PIECE_KITS', ()))
+                   | set(getattr(L, 'NPC_WEAR_KITS', ())))                     # 1.66.0 (npcrender): NPC pieces a player
                   - set(L.CW_CACHE) - set(L.SAVE_CACHE) - set(getattr(L, 'COMMUNITY_CACHE', {})))
     ents, skipped = {}, {}
     for k in kits:
