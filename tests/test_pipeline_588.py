@@ -34,6 +34,12 @@ console.log(JSON.stringify({
   head: pipeHead(job({status: 'running', stage: 'key_queue_wait', elapsed: 75}), 'Waiting in the GarlicSaves queue'),
   next: stageList(job({status: 'running', stage: 'waiting_console'})),
   noEnc: states(stageList(job({status: 'running', stage: 'preparing', encrypts: false}))),
+  svcGarlic: cryptoRail('j:0', 'garlic'),
+  svcVelocity: cryptoRail('j1:0', 'velocity'),
+  svcPool: cryptoRail('j2:0', 'pool'),
+  svcWorker: cryptoRail('j3:0', 'worker'),
+  svcNone: cryptoRail('j4:0', undefined),
+  svcSwitch: [cryptoRail('j5:0', 'garlic'), cryptoRail('j5:0', 'velocity')][1],
 }));
 """
 
@@ -66,6 +72,49 @@ class Steps(unittest.TestCase):
     def test_the_words_of_steps_to_come_stay(self):
         self.assertIn('Next: Save Garage sends your save', self.r['next'])
         self.assertIn('aria-current="step"', self.r['next'])
+
+
+class Services(unittest.TestCase):
+    """the crypt service rail (pipelineanim-166): the active service is named and marked, pool and backup share the Save
+    Garage node, the user's own PS5 is its own chip, and a real hand-off (garlic -> velocity) animates once."""
+    @classmethod
+    def setUpClass(cls):
+        out = subprocess.run(['node', '-e', SCRIPT % PART], capture_output=True, text=True)
+        if out.returncode:
+            raise AssertionError(out.stderr)
+        cls.r = json.loads(out.stdout)
+
+    def test_the_active_service_is_named_and_marked(self):
+        self.assertIn('<li class="pl-svc-n is-active" aria-current="step" data-no-i18n>GarlicSaves</li>', self.r['svcGarlic'])
+        self.assertIn('Handling the save: GarlicSaves', self.r['svcGarlic'])
+        self.assertNotIn('is-moving', self.r['svcGarlic'])          # a first draw does not animate
+
+    def test_velocity_and_save_garage_nodes(self):
+        self.assertIn('<li class="pl-svc-n is-active" aria-current="step" data-no-i18n>Velocity</li>', self.r['svcVelocity'])
+        # pool lands on the Save Garage node, with GarlicSaves and Velocity handed off before it
+        self.assertIn('<li class="pl-svc-n is-active" aria-current="step" data-no-i18n>Save Garage</li>', self.r['svcPool'])
+        self.assertIn('is-done" data-no-i18n>GarlicSaves</li>', self.r['svcPool'])
+        self.assertIn('is-done" data-no-i18n>Velocity</li>', self.r['svcPool'])
+
+    def test_own_ps5_is_its_own_chip(self):
+        self.assertIn('pl-svc-own', self.r['svcWorker'])
+        self.assertIn('Your PS5', self.r['svcWorker'])
+        self.assertNotIn('GarlicSaves', self.r['svcWorker'])        # not the GarlicSaves -> Save Garage ladder
+
+    def test_no_rail_without_a_service(self):
+        self.assertEqual(self.r['svcNone'], '')
+
+    def test_a_hand_off_animates_once(self):
+        # garlic -> velocity: the marker slides, from the GarlicSaves node position (16.67%)
+        self.assertIn('is-moving', self.r['svcSwitch'])
+        self.assertIn('--pl-from:16', self.r['svcSwitch'])
+        self.assertIn('--pl-to:50', self.r['svcSwitch'])
+
+    def test_the_rail_fallbacks_degrade(self):
+        # reduced motion and forced colours are handled in CSS
+        self.assertIn('.pl-svc.is-moving .pl-svc-dot, .pl-svc.is-moving .pl-svc-fill { animation: none; }', CSS)
+        self.assertIn('@media (forced-colors: active) {', CSS)
+        self.assertRegex(CSS, r'\.pl-svc-dot \{ background: Highlight;')
 
 
 class Page(unittest.TestCase):

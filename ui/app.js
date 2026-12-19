@@ -31267,6 +31267,38 @@
   const pipeIcon = st => `<span class="pl-pi pl-pi-${st}" aria-hidden="true"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.6"/>${PIPE_ICON[st]}</svg></span>`;
   const pipeStateOf = job => job.status === 'error' ? 'failed' : job.status === 'done' ? 'passed'
     : job.queue || PIPE_WAITS.includes(job.stage) ? 'pending' : 'running';
+  // the crypt service handling a save now, as a calm segmented rail that animates the hand-off when it switches
+  // (pipelineanim-166). state.job.crypto[key].at is a stable key from the engine (app.py crypt_service_key): 'garlic'
+  // GarlicSaves, 'velocity' the Velocity failover, 'pool'/'backup' a Save Garage console (the pool or the backup
+  // service), 'worker' the user's own PS5. GarlicSaves busy hands off to Velocity, then to Save Garage: the rail's
+  // marker slides from one node to the next so a viewer sees the move, and the active node is named. The service names
+  // are proper nouns, never translated (data-no-i18n); the line below the rail (cryptoLines) says, in words, which
+  // Save Garage console (pool or backup) and the rest. role="img" + aria-label names the active one without the
+  // screen reader reading every node. A redraw (every second, for the elapsed time) does not re-animate: only a real
+  // switch moves the marker, then it settles.
+  const PL_SVC_NAME = ['GarlicSaves', 'Velocity', 'Save Garage'];   // the rail's three nodes, in failover order
+  const PL_SVC_SEG = {garlic: 0, velocity: 1, pool: 2, backup: 2};  // where each service sits on the rail (pool and backup share Save Garage)
+  const PL_SVC_AT = {};             // the rail's last position per job+save, so a switch animates and a plain redraw does not
+  const PL_SVC_MS = 520;            // the hand-off window, a touch over the CSS slide: one switch animates, then it settles
+  const plSvcPos = i => `${((i + 0.5) / PL_SVC_NAME.length * 100).toFixed(2)}%`;   // a node's centre along the rail
+  function cryptoRail(key, at) {
+    if (at === 'worker') {          // the user's own PS5: its own calm chip, not the GarlicSaves -> Save Garage ladder
+      delete PL_SVC_AT[key];
+      return `<p class="pl-svc pl-svc-own" role="img" aria-label="${esc(T('Handling the save: {0}').replace('{0}', T('Your PS5')))}">
+        <span class="pl-svc-dot" aria-hidden="true"></span><span class="pl-svc-own-n">${esc(T('Your PS5'))}</span></p>`;
+    }
+    const to = PL_SVC_SEG[at];
+    if (to == null) return '';
+    const now = Date.now();
+    let rec = PL_SVC_AT[key];
+    if (!rec || rec.to !== to) rec = PL_SVC_AT[key] = {to, from: rec ? rec.to : to, since: now};
+    const moving = rec.from !== rec.to && now - rec.since < PL_SVC_MS;
+    const nodes = PL_SVC_NAME.map((n, i) => `<li class="pl-svc-n${i < to ? ' is-done' : i === to ? ' is-active' : ''}"${i === to ? ' aria-current="step"' : ''} data-no-i18n>${esc(n)}</li>`).join('');
+    const style = `--pl-to:${plSvcPos(to)};--pl-from:${plSvcPos(moving ? rec.from : to)}`;
+    return `<div class="pl-svc${moving ? ' is-moving' : ''}" role="img" style="${style}" aria-label="${esc(T('Handling the save: {0}').replace('{0}', PL_SVC_NAME[to]))}">
+      <span class="pl-svc-track" aria-hidden="true"><span class="pl-svc-fill"></span><span class="pl-svc-dot"></span></span>
+      <ol class="pl-svc-nodes">${nodes}</ol></div>`;
+  }
   // the pipeline's header: its status badge, what it is, how long it has run
   function pipeHead(job, stage) {
     const st = pipeStateOf(job);
@@ -31422,7 +31454,9 @@
         : 'Waiting in GarlicSaves’ queue';
       const where = waiting || c.service === 'backup' || c.service === 'worker' ? '' : c.position != null ? `Number ${c.position} in the queue`
         : c.eta != null ? `About ${ago(c.eta)} to go` : '';
-      return `<div class="detail crypto">${slot ? `${slotTag(slot)} ` : ''}<span>${esc(who)}</span>${where ? ` · <span>${esc(where)}</span>` : ''} · <span class="m">${esc(ago(c.elapsed || 0))}</span>${c.service === 'both' && !waiting ? `<div><strong>${esc(tryingWho)}</strong> <span>The first good result is used.</span></div>` : ''}${waiting && busyAgain ? `<div>${esc(busyAgain)}</div>` : ''}${waiting ? `<div><span>The first good result is used.</span> <span>${esc(waitLimitNote())}</span></div>` : ''}${c.service === 'bothWorker' ? `<div><strong>Trying your PS5 too</strong> <span>The first good result is used.</span></div>` : ''}</div>`;
+      // the service rail (pipelineanim-166): which crypt service has it now, and the hand-off animated when it switches
+      const rail = cryptoRail((job.id ?? '') + ':' + key, c.at);
+      return `<div class="detail crypto">${rail}${slot ? `${slotTag(slot)} ` : ''}<span>${esc(who)}</span>${where ? ` · <span>${esc(where)}</span>` : ''} · <span class="m">${esc(ago(c.elapsed || 0))}</span>${c.service === 'both' && !waiting ? `<div><strong>${esc(tryingWho)}</strong> <span>The first good result is used.</span></div>` : ''}${waiting && busyAgain ? `<div>${esc(busyAgain)}</div>` : ''}${waiting ? `<div><span>The first good result is used.</span> <span>${esc(waitLimitNote())}</span></div>` : ''}${c.service === 'bothWorker' ? `<div><strong>Trying your PS5 too</strong> <span>The first good result is used.</span></div>` : ''}</div>`;
     }).join('');
     // GitHub #253: a save that has waited a while in GarlicSaves' queue: whose wait it is, and that it keeps its place
     const long = list.some(([, c]) => (c.wait || ['queued', 'pending', 'limited'].includes(c.status) && c.service !== 'backup' && c.service !== 'worker')

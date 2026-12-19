@@ -458,6 +458,38 @@ h2.h3 { font-size: calc(var(--sg-display-scale) * var(--sg-text-h3)); }
 }
 @media (prefers-reduced-motion: reduce) { .pl-st-running .pl-pi svg { animation: none; } }
 @media (forced-colors: active) { .stages.pl-pipe li::after { background: CanvasText; } }
+
+/* the crypt service rail (pipelineanim-166): which service has the save now, GarlicSaves -> Velocity -> Save Garage, the
+   marker sliding to the active node when it hands off. Reuses the pipeline's palette (--pp-run the service working now)
+   and the night surfaces, no new style system. The names are proper nouns (data-no-i18n); the line below says the rest. */
+.pl-svc { position: relative; margin: 0 0 .45rem; padding: 0 .1rem; }
+.pl-svc-track { position: absolute; left: 0; right: 0; top: .3rem; height: 2px; border-radius: 2px; background: var(--sg-line-2); }
+.pl-svc-fill { position: absolute; left: 0; top: 0; height: 100%; width: var(--pl-to); border-radius: inherit; background: var(--pp-run); }
+.pl-svc-dot { position: absolute; top: .3rem; left: var(--pl-to); width: .6rem; height: .6rem; margin: -.3rem 0 0 -.3rem; border-radius: 50%;
+  background: var(--pp-run); box-shadow: 0 0 0 3px rgb(66 143 220 / .2); }
+.pl-svc.is-moving .pl-svc-dot { animation: pl-svc-slide var(--sg-dur-ignite) var(--sg-ease-in-out) 1; }
+.pl-svc.is-moving .pl-svc-fill { animation: pl-svc-grow var(--sg-dur-ignite) var(--sg-ease-in-out) 1; }
+@keyframes pl-svc-slide { from { left: var(--pl-from); } }
+@keyframes pl-svc-grow { from { width: var(--pl-from); } }
+.pl-svc-nodes { display: flex; margin: 0; padding: 0; list-style: none; }
+.pl-svc-n { flex: 1 1 0; min-width: 0; padding-top: .9rem; text-align: center; line-height: 1.2; font-size: var(--sg-text-label);
+  color: var(--sg-text-3); transition: color var(--sg-dur-fast); }
+.pl-svc-n.is-done { color: var(--sg-text-2); }
+.pl-svc-n.is-active { color: var(--sg-text-1); font-weight: 650; }
+.pl-svc-own { display: flex; align-items: center; gap: .45rem; }
+.pl-svc-own .pl-svc-dot { position: static; margin: 0; background: var(--pp-ok); box-shadow: 0 0 0 3px rgb(45 161 96 / .2); }
+.pl-svc-own-n { font-size: var(--sg-text-label); font-weight: 650; color: var(--sg-text-1); }
+/* reduced motion: no travel. The marker and fill snap to the active node; the newly active name fades in, a clean swap. */
+@media (prefers-reduced-motion: reduce) {
+  .pl-svc.is-moving .pl-svc-dot, .pl-svc.is-moving .pl-svc-fill { animation: none; }
+  .pl-svc.is-moving .pl-svc-n.is-active { animation: pl-svc-fade var(--sg-dur-fast) ease 1; }
+}
+@keyframes pl-svc-fade { from { opacity: .35; } }
+/* forced colours: the track and fill as text, the marker as the highlight, the active name stays bold (not colour alone). */
+@media (forced-colors: active) {
+  .pl-svc-track, .pl-svc-fill { background: CanvasText; }
+  .pl-svc-dot { background: Highlight; box-shadow: none; forced-color-adjust: none; }
+}
 .job .pl-head .stage::before { display: none; }
 .pl-job { gap: var(--sg-space-4); }
 .power { display: grid; grid-template-columns: auto 1fr; gap: var(--sg-space-4); align-items: center; padding: var(--sg-space-4); border-radius: var(--sg-radius-md);
