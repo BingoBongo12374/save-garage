@@ -791,6 +791,19 @@ PIECE_KITS = frozenset(k for d in list(LOOK_PIECES.values()) + list(RECIPE_PIECE
 # per piece is the remaining gate); npcwear is gated Experimental and can only ever place an entry into an empty render-
 # cache slot (it never moves or overwrites a save's own entries), so it cannot corrupt a save.
 NPC_WEAR_KITS = frozenset({'c3eec7e4', '10591fb9', 'd59862c3'})
+# 1.66.0 (eyecolour, EXPERIMENTAL, NOT console tested in Save Garage): the eye-colour kits the "change eye colour"
+# feature (eyecolour.py) can swap a character's worn eye kit to. Eye colour is baked into the eye kit (its Drawable and
+# Albedo asset, not a tint), so changing colour means swapping the whole eye kit in the character's look records (the
+# head set, kit role 'eyes', state 44e21c90) and giving the new kit its 0xcabbe057 render-cache entry. The entries are
+# built offline by tools/gen_charlookscache.py from the game's wardrobe records, the same rule proven byte for byte
+# against game-written saves; every eye kit builds (none carries the 3b7601de runtime field). Eye kits are body-specific
+# (the chain root is c850c527 for Lucia, e2a58b99 for Jason); eyecolour.py only offers a kit on its own character.
+# PS5-CONFIRMED BY THE COMMUNITY: swapping the worn eye kit and adding its render-cache entry changes the eye colour on a
+# retail PS5 (their test: Lucia's eye kit 854153b3 -> 56fa904d gave blue, green also worked). Save Garage's OWN write
+# path is not console tested yet (one console A/B remains), so eyecolour is gated Experimental. It can only ever place an
+# entry into an empty render-cache slot (holes only; it never moves or overwrites a save's own entries), so it cannot
+# corrupt a save. The generator reads this set so the entries are present in charlookscache.py.
+EYE_COLOUR_KITS = frozenset({'9b098d4e', 'cd0b9b15', '56fa904d', '7e8e71e1', '90355d25'})
 # 1.61.0 (bones; Discord: "I wanna add bones tats", "Get Bones save"): a look whose tattoos are body decals of the
 # character's own outfit, not tattoo kits (tools/gen_charlooksnpc.py BALD has the data: Bones' skin set is one 160
 # models share, so his tattoos aren't drawn into his skin). {(who, id): {'tattoos': the decals, 'note': the look's

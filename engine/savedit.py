@@ -587,6 +587,10 @@ def _apply(b, edits, items0):
         import npcwear                               # worn now on the outfit the character has on, WITH its render-cache
         b, wlog = _step('npcWear', npcwear.apply, b, edits['npcWear'])   # entry so the game has its drawing data; after
         log += wlog                                  # npcDress, so it is the last word on the worn record
+    if edits.get('eyeColour'):                       # 1.66.0 (eyecolour.py, experimental): swap the worn eye kit in the
+        import eyecolour                             # head-set look records to a chosen colour, with its render-cache
+        b, elog = _step('eyeColour', eyecolour.apply, b, edits['eyeColour'])   # entry; holes-only, cannot corrupt a save
+        log += elog
     if edits.get('mmChar'):                          # Character glitches (mmchar.py, expcodes' fork, experimental):
         import mmchar                                # any look kit in the look records, the player model; after the
     if edits.get('mmChar'):                          # Character glitches (mmchar.py, expcodes' fork, experimental):
