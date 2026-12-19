@@ -54,6 +54,10 @@ _ACCOUNT_RE = re.compile(r'\A[0-9a-fA-F]{16}\Z')
 # result guards (a decrypt save-tree unpacked on disk), matching garlic's RESULT_MAX_*
 RESULT_MAX_ENTRIES = 4096
 RESULT_MAX_UNPACKED = 1 << 30
+# the raw HTTP body is read into memory before it is unpacked, so it is capped here too: a hostile or broken server
+# cannot make the app allocate an unbounded response. A real save tree or image is tens of MB; this is generous.
+MAX_RESPONSE = 512 << 20
+MAX_ERROR_BODY = 64 << 10                        # an error body is only read for its short message (_error_text trims to 200)
 
 POLL_EVERY = 1.0                                # seconds between result polls
 POLL_TIMEOUT = 600.0                            # seconds to wait for a job to finish
@@ -123,6 +127,28 @@ def _account(account_id_hex):
     return a.lower()
 
 
+class _NoRedirect(urllib.request.HTTPRedirectHandler):
+    """Refuse every redirect, the way engine/garlic.Garlic does: a 3xx is returned as an HTTPError (so it surfaces as a
+    clean VelocityError) rather than followed. This stops a hostile Velocity server from bouncing the request, with its
+    one-time bearer token, to localhost or a LAN address (SSRF)."""
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+
+def _read_capped(stream, cap):
+    """Read at most `cap` bytes from the HTTP response; refuse a body larger than that so a hostile or broken server
+    cannot make the app allocate an unbounded amount of memory (the size is also checked after unpacking, but that is
+    too late once the whole compressed body is already resident)."""
+    buf = bytearray()
+    while len(buf) <= cap:
+        chunk = stream.read(cap + 1 - len(buf))
+        if not chunk:
+            return bytes(buf)
+        buf += chunk
+    raise VelocityError('the Velocity API sent more than %d bytes' % cap)
+
+
 class VelocityCrypt:
     """The Velocity crypt backend. Two roles, same object:
       * the full-replacement W (SAVEGARAGE_CRYPT=velocity): stands in for GarlicSaves, no failover race.
@@ -139,7 +165,7 @@ class VelocityCrypt:
                  poll_timeout=POLL_TIMEOUT, http_timeout=HTTP_TIMEOUT, on_note=None):
         self.base_url = base_url.rstrip('/')
         self.user_agent = 'SaveGarage-Velocity/%s' % (version or 'test')
-        self._opener = opener or urllib.request.build_opener()
+        self._opener = opener or urllib.request.build_opener(_NoRedirect)
         self.poll_every = poll_every
         self.poll_timeout = poll_timeout
         self.http_timeout = http_timeout
@@ -159,9 +185,9 @@ class VelocityCrypt:
             req.add_header(k, v)
         try:
             resp = self._opener.open(req, timeout=self.http_timeout)
-            return resp.getcode(), resp.read(), dict(resp.headers)
-        except urllib.error.HTTPError as e:                 # 4xx / 5xx still carry a body to read
-            return e.code, e.read(), dict(e.headers or {})
+            return resp.getcode(), _read_capped(resp, MAX_RESPONSE), dict(resp.headers)
+        except urllib.error.HTTPError as e:                 # 4xx / 5xx (and a refused 3xx) still carry a short body
+            return e.code, _read_capped(e, MAX_ERROR_BODY), dict(e.headers or {})
         except urllib.error.URLError as e:
             raise VelocityError('could not reach the Velocity API at %s: %s' % (self.base_url, e.reason))
         except OSError as e:
