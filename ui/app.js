@@ -31432,6 +31432,7 @@
     const list = Object.entries(job.crypto || {});
     if (!list.length) return '';
     const rows = list.map(([key, c]) => {
+      if (!c) return '';   // defensive: the engine only ever writes a populated crypto entry, never null, but never let one break the job box
       const slot = list.length > 1 ? slotOf(key) : null;
       // state.job.crypto[key].by names which off-device service is working, so a community console in the pool reads
       // as such and not as the maintainer's own backup service (app.py crypto_kw)
