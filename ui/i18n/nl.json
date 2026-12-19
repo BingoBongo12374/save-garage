@@ -10635,5 +10635,6 @@
 "Cash in your safehouse bed stash, up to ${0}.": "Contant geld in de bedbergplek van je safehouse, tot ${0}.",
 "Mailbox and other property cash is left untouched.": "Contant geld in brievenbussen en andere eigendommen blijft ongemoeid.",
 "Your PS5": "Je PS5",
-"Handling the save: {0}": "Verwerkt de save: {0}"
+"Handling the save: {0}": "Verwerkt de save: {0}",
+"This save can’t have Jason’s Key Lento house restored: it has no property storage, or no estate entry for the house, so it isn’t a story save Save Garage can restore it in.": "This save can’t have Jason’s Key Lento house restored: it has no property storage, or no estate entry for the house, so it isn’t a story save Save Garage can restore it in."
 }

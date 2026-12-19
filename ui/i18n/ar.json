@@ -10635,5 +10635,6 @@
 "Cash in your safehouse bed stash, up to ${0}.": "النقود في مخبأ السرير في ملجئك، حتى ${0}.",
 "Mailbox and other property cash is left untouched.": "النقود في صناديق البريد والممتلكات الأخرى تبقى دون تغيير.",
 "Your PS5": "جهاز PS5 الخاص بك",
-"Handling the save: {0}": "يعالج ملف الحفظ: {0}"
+"Handling the save: {0}": "يعالج ملف الحفظ: {0}",
+"This save can’t have Jason’s Key Lento house restored: it has no property storage, or no estate entry for the house, so it isn’t a story save Save Garage can restore it in.": "This save can’t have Jason’s Key Lento house restored: it has no property storage, or no estate entry for the house, so it isn’t a story save Save Garage can restore it in."
 }

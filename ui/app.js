@@ -407,6 +407,8 @@
     // GIVING A SAFEHOUSE OUT OF STORY ORDER (garage.py, #544)
     save_give_breaks_story: 'A story safehouse, a garage the game never sells or the not-in-game Ocean Beach garage can’t be part of a blanket give: giving one out of order can break the map and the Y Hotel valet. Tick it on its own under Experimental, with its warning, if you really need it.',
     save_safehouse_kept: 'The Y Hotel is kept so its valet (car service) can work. The recovery never removes it.',
+    // RESTORE JASON'S KEY LENTO HOUSE (safehouse.py, GitHub #499, experimental)
+    save_safehouse_not_restorable: 'This save can’t have Jason’s Key Lento house restored: it has no property storage, or no estate entry for the house, so it isn’t a story save Save Garage can restore it in.',
     save_garage_has_cars: 'A car belongs to that garage. Move it to another garage in the game first, then download the save again.',
     save_not_given_by_save_garage: 'That garage stays: the save doesn’t show that Save Garage gave it, so it may have been bought in the game.',
     save_unknown_model: 'A vehicle in the edit isn’t one Save Garage knows. Reload the page and try again.',

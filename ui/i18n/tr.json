@@ -10635,5 +10635,6 @@
 "Cash in your safehouse bed stash, up to ${0}.": "Sığınağındaki yatak zulasındaki nakit, en fazla ${0}.",
 "Mailbox and other property cash is left untouched.": "Posta kutularındaki ve diğer mülklerdeki nakit değiştirilmez.",
 "Your PS5": "PS5’iniz",
-"Handling the save: {0}": "Kaydı işliyor: {0}"
+"Handling the save: {0}": "Kaydı işliyor: {0}",
+"This save can’t have Jason’s Key Lento house restored: it has no property storage, or no estate entry for the house, so it isn’t a story save Save Garage can restore it in.": "This save can’t have Jason’s Key Lento house restored: it has no property storage, or no estate entry for the house, so it isn’t a story save Save Garage can restore it in."
 }

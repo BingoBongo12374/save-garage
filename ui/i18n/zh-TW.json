@@ -10635,5 +10635,6 @@
 "Cash in your safehouse bed stash, up to ${0}.": "藏在安全屋床下藏錢處的現金，最多 ${0}。",
 "Mailbox and other property cash is left untouched.": "信箱和其他房產裡的現金保持不變。",
 "Your PS5": "你的 PS5",
-"Handling the save: {0}": "正在處理存檔：{0}"
+"Handling the save: {0}": "正在處理存檔：{0}",
+"This save can’t have Jason’s Key Lento house restored: it has no property storage, or no estate entry for the house, so it isn’t a story save Save Garage can restore it in.": "This save can’t have Jason’s Key Lento house restored: it has no property storage, or no estate entry for the house, so it isn’t a story save Save Garage can restore it in."
 }

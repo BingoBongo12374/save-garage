@@ -10635,5 +10635,6 @@
 "Cash in your safehouse bed stash, up to ${0}.": "隠れ家のベッドの隠し場所にある現金、最大${0}。",
 "Mailbox and other property cash is left untouched.": "郵便受けやその他の物件の現金はそのままです。",
 "Your PS5": "自分のPS5",
-"Handling the save: {0}": "セーブを処理中: {0}"
+"Handling the save: {0}": "セーブを処理中: {0}",
+"This save can’t have Jason’s Key Lento house restored: it has no property storage, or no estate entry for the house, so it isn’t a story save Save Garage can restore it in.": "This save can’t have Jason’s Key Lento house restored: it has no property storage, or no estate entry for the house, so it isn’t a story save Save Garage can restore it in."
 }

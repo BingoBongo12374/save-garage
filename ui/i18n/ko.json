@@ -10635,5 +10635,6 @@
 "Cash in your safehouse bed stash, up to ${0}.": "은신처 침대 밑 은닉처에 있는 현금, 최대 ${0}.",
 "Mailbox and other property cash is left untouched.": "우편함과 다른 자산의 현금은 그대로 둡니다.",
 "Your PS5": "내 PS5",
-"Handling the save: {0}": "세이브 처리 중: {0}"
+"Handling the save: {0}": "세이브 처리 중: {0}",
+"This save can’t have Jason’s Key Lento house restored: it has no property storage, or no estate entry for the house, so it isn’t a story save Save Garage can restore it in.": "This save can’t have Jason’s Key Lento house restored: it has no property storage, or no estate entry for the house, so it isn’t a story save Save Garage can restore it in."
 }

@@ -10635,5 +10635,6 @@
 "Cash in your safehouse bed stash, up to ${0}.": "Dinero en el escondite bajo la cama de tu refugio, hasta ${0}.",
 "Mailbox and other property cash is left untouched.": "El dinero de los buzones y otras propiedades no se toca.",
 "Your PS5": "Tu PS5",
-"Handling the save: {0}": "Procesando la partida: {0}"
+"Handling the save: {0}": "Procesando la partida: {0}",
+"This save can’t have Jason’s Key Lento house restored: it has no property storage, or no estate entry for the house, so it isn’t a story save Save Garage can restore it in.": "This save can’t have Jason’s Key Lento house restored: it has no property storage, or no estate entry for the house, so it isn’t a story save Save Garage can restore it in."
 }
