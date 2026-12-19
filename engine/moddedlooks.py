@@ -72,7 +72,7 @@ THE TACTICAL LOOK (1.64.0, group modded, experimental, not tested on a PS5): "SW
 VICKI'S OWN OUTFITS (1.64.0, group modded, experimental, not tested on a console): Vicki's clothes made available to
   wear on Lucia (owner, relaying dari.anis). The garment hashes are mined from Vicki's own game data, not guessed: the
   worn record of a genuine game-written save where the character is Vicki (saves/SARC0007) and her ped looks the engine
-  already catalogues (npcgarments.SWAPPED_LOOKS "Vicki's look" and "Vicki's beach look"). Four looks:
+  already catalogues (npcgarments.SWAPPED_LOOKS "Vicki's look" and "Vicki's beach look"). Three looks:
    * "Vicki": the look worn in the confirmed Vicki save, her cropped tank 0505c0fb, jean shorts c679fde8, flip-flops
      2bef8f94, a pendant necklace cb5ba5db, a smart watch 4c8626cc and painted nails 614a8cef.
    * "Vicki's street look": her ped casual look, a casual tank f851c44b, jean shorts f92ec956, flip-flops 2bef8f94, a
@@ -80,13 +80,22 @@ VICKI'S OWN OUTFITS (1.64.0, group modded, experimental, not tested on a console
    * "Vicki's beach look": her ped beach look, a bikini top aa0bc8d2, fishnet tights 11a1bdcf and 18b3299a, swim undies
      54451fcd, a pendant necklace 5981b546 and multi piercings 222a479c. Without her dancer boots b9871841, which the
      game drops from Lucia (tryonpieces NOT_SHOWN, GitHub #263), so it is left out rather than ship a piece a PS5 drops.
-   * "Vicki's Delights look (Chapter 2)": her Chapter 2 outfit (outfit 4 in her game data), the black distressed
-     Delights tank 532cd958, the light-blue ripped jeans 42df9030 and the pink bandana 95291f3d. The tank is an NPC
-     only garment with no 3D model in the catalogue; the bandana has a 3D model. Experimental, not console tested.
   Each piece is an NPC garment (npcpiecedata, not a wardrobe item), so each look carries allowUnwritten (the Outfit
   editor refuses them as unverified_garment otherwise) and the combo 'npc_clothes'. The three branded outfits in the
   reference photos (Delights Cabaret, Love Fist, Luxury City tanks) are not here: no distinct garment hash resolves to
   those printed tops in the save or the engine's tables, so they are not written rather than guessed.
+
+VICKI'S DELIGHTS LOOK, REMOVED (1.66.0, vickifit-166): the Chapter 2 Delights look (l-md-vicki-delights, tank 532cd958,
+  ripped jeans 42df9030, pink bandana 95291f3d) did not show in game and has been removed. A worn NPC garment draws on a
+  retail PS5/Xbox only when the save carries its 0xcabbe057 render-cache entry; a Saved-outfit slot written through this
+  module's Outfit-editor path never carries one (outfiteditor.py writes no render cache), so an NPC-only garment put in a
+  slot has nothing to draw. The Delights tank 532cd958 is worse: its template chain (28948af1 -> 1278387f) carries the
+  3b7601de runtime field, so tools/gen_charlookscache.py can build no entry for it at all (entry() returns
+  'runtime_field'); it can never render from a save edit. Vicki's own outfits render only as the active look through the
+  NPC-swap preset (Lucia -> NPC swap, "Vicki"), which writes the worn record 9d26590d with the render-cache entries from
+  the confirmed Vicki save (charlooksworn.py). That preset already wears Vicki's main outfit (c679fde8, 2bef8f94,
+  0505c0fb, 614a8cef). The same render limit applies to l-md-vicki, -street and -beach (NPC garments in a Saved slot); they
+  were left in place as experimental, untested-on-console looks, but do not rely on them rendering on a console.
 
 IDEAS NOT USED
   Two pieces at one wardrobe slot (a second pair of trousers, a mask over a ski mask): 'slot_clash', which hid a whole
@@ -318,14 +327,8 @@ LOOKS = [
               ['54451fcd', BASE],                                       # swim undies (undiesswimming_fr1_002)
               ['5981b546', BASE],                                       # pendant necklace (necklacependant_fr1_014)
               ['222a479c', BASE]]},                                     # multi piercings (piercingsmulti_fr1_006)
-    # 1.65.0: Vicki's Chapter 2 Delights outfit (owner, relaying dari.anis; outfit 4 in Vicki's own game data).
-    # Pieces mined from Vicki's worn record, not guessed: the pink bandana (has a 3D model), the black distressed
-    # Delights tank (NPC only, no 3D in the catalogue) and the light-blue ripped jeans.
-    {'id': 'l-md-vicki-delights', 'who': 'lucia', 'title': 'Vicki’s Delights look (Chapter 2)', 'base': None,
-     'combos': ['npc_clothes'], 'allowUnwritten': True,
-     'kits': [['532cd958', BASE],                                       # black distressed Delights tank (tanktopcasual_fr1_023_disheveled)
-              ['42df9030', BASE],                                       # light-blue ripped jeans (pantsjeans_fr1_019_slim)
-              ['95291f3d', BASE]]},                                     # pink bandana (bandanaheadband_fr1_000)
+    # 1.66.0 (vickifit-166): the Chapter 2 "Delights" look was removed (it did not render; see VICKI'S DELIGHTS LOOK,
+    # REMOVED in the module docstring). Vicki's outfits render only through the NPC-swap preset (Lucia -> NPC swap).
 ]
 
 # ---- 1.54.0: costume looks (COSTUME LOOKS above). Pieces marked (try on) are tryonpieces.py's; (costume) a game
