@@ -60,8 +60,10 @@ def fetch(url, dest, curl=None):
     import garlic
     curl = curl or _curl()
     part = dest.with_name(dest.name + '.part')
-    cmd = [curl, '-q', '-sS', '-f', '-L', '--max-redirs', '2', '-m', str(TIMEOUT), '--connect-timeout', '15',
-           '--max-filesize', str(MAX_BYTES)] \
+    # The asset fetch is always https://savegarage.dev/..., so pin the scheme for both the request and any redirect:
+    # a 3xx that tried to bounce the download to http, or to localhost or a LAN or cloud-metadata address, is refused.
+    cmd = [curl, '-q', '-sS', '-f', '-L', '--max-redirs', '2', '--proto', '=https', '--proto-redir', '=https',
+           '-m', str(TIMEOUT), '--connect-timeout', '15', '--max-filesize', str(MAX_BYTES)] \
         + garlic.revoke_args(curl) + ['-o', str(part), url]
     try:
         r = subprocess.run(cmd, capture_output=True, timeout=TIMEOUT + 10, creationflags=NOWIN, env=garlic.curl_env())
