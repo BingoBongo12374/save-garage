@@ -32395,10 +32395,12 @@
     }
     if (a === 'restore') {
       if (!confirm(T('Put the original saves back? Every edit you saved here is undone. You still need to send the save to the PS5 afterwards.'))) return;
-      // keepedits: a copy with the edits is kept first (stash-edits), so undoing never loses them for good
+      // keepedits: a copy with the edits is kept first (stash-edits), so undoing never loses them for good. If that
+      // copy cannot be made, the edits are left in place and the undo does NOT run, so nothing is lost silently.
       const undo = () => act('/api/restore', {selectionId: S.state.selectionId}, () => { S.drafts = {}; });
       if ((S.state.slots || []).some(x => x.modified) && !S.state.localEdit)
-        api('/api/stash-edits', {}).then(() => { toast(T('A copy with your edits is kept in your downloads.'), 'ok'); undo(); }, undo);
+        api('/api/stash-edits', {}).then(() => { toast(T('A copy with your edits is kept in your downloads.'), 'ok'); undo(); },
+          e => problemNear(b, {code: e.code || 'internal', detail: e.detail || ''}));
       else undo();
       return;
     }

@@ -7869,8 +7869,13 @@ def stash_edits():
             if not (root / name).exists():
                 break
             t += 1
-    shutil.copytree(src, root / name, ignore=lambda d, names: [n for n in names if Path(d) == src and n in STASH_SKIP])
-    (root / name / 'stashed-from.txt').write_text(src.name, 'ascii')
+    dest = root / name
+    try:
+        shutil.copytree(src, dest, ignore=lambda d, names: [n for n in names if Path(d) == src and n in STASH_SKIP])
+        (dest / 'stashed-from.txt').write_text(src.name, 'ascii')
+    except Exception:
+        shutil.rmtree(dest, ignore_errors=True)   # keepedits: a half-copied folder must never be left for the downloads list to show as a real download
+        raise
     scans_changed()                             # the downloads list reads the folder again
     log('Your edits are kept in a copy of this download (%s). Open it from the downloads list to send them later.' % name)
     return {'id': name}
