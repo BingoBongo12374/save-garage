@@ -4647,7 +4647,6 @@
 "Unlock all clothing picks every garment for Lucia and for Jason, nothing else; Saved outfits has the outfits.": "「二人の服をすべてアンロック」は、LuciaとJasonの服をすべて選び、それ以外は選びません。衣装は「保存済みの衣装」にあります。",
 "Wallet cash and Family Savings balances of 0 aren’t stored in the save, so they don’t show here.": "残高0の財布の現金と家族の貯金はセーブデータに保存されないため、ここには表示されません。",
 "An empty bank account or bed stash can be filled below (experimental).": "空の銀行口座やベッドの隠し場所は、下で入れられます（実験的）。",
-"Cash hidden in your safehouse stash, up to ${0} across {1} stash spots.": "隠れ家の隠し場所にある現金。{1}か所の隠し場所に合計で最大${0}。",
 "Nothing to fix: no piercing she isn’t wearing is left in her looks or outfits.": "直すものはありません：着けていないピアスは見た目にも衣装にも残っていません。",
 "taken out of the outfit she has on": "今着ている衣装から外す",
 "taken out of an outfit": "衣装から外す",
@@ -10633,5 +10632,7 @@
 "Send the originals, keep my edits": "オリジナルを送り、編集は残す",
 "Send the saves as they were downloaded? Save Garage first keeps a copy of this download with your edits, so you can open it and send them later.": "セーブをダウンロードしたそのままの状態で送りますか？ Save Garage はまず、あなたの編集を含むこのダウンロードのコピーを保存するので、あとで開いて送れます。",
 "Your edits are kept in a copy of this download. Putting the originals back to send…": "あなたの編集はこのダウンロードのコピーに保存されます。送信のためにオリジナルを戻しています…",
-"A copy with your edits is kept in your downloads.": "あなたの編集を含むコピーがダウンロードに保存されます。"
+"A copy with your edits is kept in your downloads.": "あなたの編集を含むコピーがダウンロードに保存されます。",
+"Cash in your safehouse bed stash, up to ${0}.": "隠れ家のベッドの隠し場所にある現金、最大${0}。",
+"Mailbox and other property cash is left untouched.": "郵便受けやその他の物件の現金はそのままです。"
 }

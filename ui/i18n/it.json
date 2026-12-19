@@ -4647,7 +4647,6 @@
 "Unlock all clothing picks every garment for Lucia and for Jason, nothing else; Saved outfits has the outfits.": "Sblocca tutti i vestiti per entrambi sceglie ogni capo per Lucia e per Jason, nient’altro; gli outfit sono in Outfit salvati.",
 "Wallet cash and Family Savings balances of 0 aren’t stored in the save, so they don’t show here.": "Il contante nel portafoglio e i Family Savings a 0 non sono salvati nel salvataggio, quindi qui non compaiono.",
 "An empty bank account or bed stash can be filled below (experimental).": "Un conto bancario o un nascondiglio nel letto vuoti si possono riempire qui sotto (sperimentale).",
-"Cash hidden in your safehouse stash, up to ${0} across {1} stash spots.": "Contanti nascosti nel nascondiglio del tuo rifugio, fino a ${0} in {1} nascondigli.",
 "Nothing to fix: no piercing she isn’t wearing is left in her looks or outfits.": "Niente da sistemare: nei suoi look e nei suoi outfit non resta alcun piercing che non indossa.",
 "taken out of the outfit she has on": "rimosso dall’outfit che indossa",
 "taken out of an outfit": "rimosso da un outfit",
@@ -10633,5 +10632,7 @@
 "Send the originals, keep my edits": "Invia gli originali, mantieni le mie modifiche",
 "Send the saves as they were downloaded? Save Garage first keeps a copy of this download with your edits, so you can open it and send them later.": "Inviare i salvataggi come sono stati scaricati? Save Garage conserva prima una copia di questo download con le tue modifiche, così puoi aprirla e inviarle più tardi.",
 "Your edits are kept in a copy of this download. Putting the originals back to send…": "Le tue modifiche vengono conservate in una copia di questo download. Ripristino degli originali per l’invio…",
-"A copy with your edits is kept in your downloads.": "Una copia con le tue modifiche viene conservata nei tuoi download."
+"A copy with your edits is kept in your downloads.": "Una copia con le tue modifiche viene conservata nei tuoi download.",
+"Cash in your safehouse bed stash, up to ${0}.": "Contanti nel nascondiglio sotto il letto del tuo rifugio, fino a ${0}.",
+"Mailbox and other property cash is left untouched.": "I contanti nelle cassette postali e nelle altre proprietà restano intatti."
 }

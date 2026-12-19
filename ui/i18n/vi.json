@@ -4673,7 +4673,6 @@
 "Unlock all clothing picks every garment for Lucia and for Jason, nothing else; Saved outfits has the outfits.": "Mở khóa tất cả các lựa chọn quần áo cho Lucia và Jason, không có gì khác; Trang phục đã lưu có trang phục.",
 "Wallet cash and Family Savings balances of 0 aren’t stored in the save, so they don’t show here.": "Tiền mặt trong ví và số dư Family Savings bằng 0 không được lưu trong tệp lưu, vì vậy chúng không hiển thị ở đây.",
 "An empty bank account or bed stash can be filled below (experimental).": "Một tài khoản ngân hàng trống hoặc kho lưu trữ trên giường có thể được điền vào bên dưới (thử nghiệm).",
-"Cash hidden in your safehouse stash, up to ${0} across {1} stash spots.": "Tiền mặt được giấu trong kho an toàn của bạn, lên tới ${0} tại các điểm cất giữ {1}.",
 "Nothing to fix: no piercing she isn’t wearing is left in her looks or outfits.": "Không có gì để sửa: không có chiếc khuyên nào mà cô ấy không đeo trên ngoại hình hoặc trang phục của cô ấy.",
 "taken out of the outfit she has on": "cởi ra khỏi bộ trang phục cô ấy đang mặc",
 "taken out of an outfit": "cởi ra khỏi trang phục",
@@ -10633,5 +10632,7 @@
 "Send the originals, keep my edits": "Gửi bản gốc, giữ các chỉnh sửa của tôi",
 "Send the saves as they were downloaded? Save Garage first keeps a copy of this download with your edits, so you can open it and send them later.": "Gửi các bản lưu đúng như khi tải về? Save Garage trước tiên giữ một bản sao của lần tải này cùng các chỉnh sửa của bạn, để bạn có thể mở và gửi chúng sau.",
 "Your edits are kept in a copy of this download. Putting the originals back to send…": "Các chỉnh sửa của bạn được giữ trong một bản sao của lần tải này. Đang đưa bản gốc trở lại để gửi…",
-"A copy with your edits is kept in your downloads.": "Một bản sao với các chỉnh sửa của bạn được giữ trong mục tải xuống của bạn."
+"A copy with your edits is kept in your downloads.": "Một bản sao với các chỉnh sửa của bạn được giữ trong mục tải xuống của bạn.",
+"Cash in your safehouse bed stash, up to ${0}.": "Tiền mặt trong kho giấu dưới giường ở nhà an toàn của bạn, lên tới ${0}.",
+"Mailbox and other property cash is left untouched.": "Tiền trong hòm thư và các bất động sản khác được giữ nguyên."
 }

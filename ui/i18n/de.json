@@ -4647,7 +4647,6 @@
 "Unlock all clothing picks every garment for Lucia and for Jason, nothing else; Saved outfits has the outfits.": "„Alle Kleidung für beide freischalten“ wählt jedes Kleidungsstück für Lucia und für Jason, sonst nichts; die Outfits findest du unter „Gespeicherte Outfits“.",
 "Wallet cash and Family Savings balances of 0 aren’t stored in the save, so they don’t show here.": "Bargeld in der Brieftasche und Family Savings mit einem Stand von 0 werden nicht im Spielstand gespeichert, deshalb erscheinen sie hier nicht.",
 "An empty bank account or bed stash can be filled below (experimental).": "Ein leeres Bankkonto oder Bettversteck kannst du unten auffüllen (experimentell).",
-"Cash hidden in your safehouse stash, up to ${0} across {1} stash spots.": "Bargeld im Versteck deines Unterschlupfs, bis zu ${0} in {1} Verstecken.",
 "Nothing to fix: no piercing she isn’t wearing is left in her looks or outfits.": "Nichts zu reparieren: In ihren Looks und Outfits ist kein Piercing übrig, das sie nicht trägt.",
 "taken out of the outfit she has on": "aus dem Outfit entfernt, das sie anhat",
 "taken out of an outfit": "aus einem Outfit entfernt",
@@ -10633,5 +10632,7 @@
 "Send the originals, keep my edits": "Die Originale senden, meine Änderungen behalten",
 "Send the saves as they were downloaded? Save Garage first keeps a copy of this download with your edits, so you can open it and send them later.": "Die Spielstände so senden, wie sie heruntergeladen wurden? Save Garage behält zuerst eine Kopie dieses Downloads mit deinen Änderungen, damit du sie später öffnen und senden kannst.",
 "Your edits are kept in a copy of this download. Putting the originals back to send…": "Deine Änderungen werden in einer Kopie dieses Downloads aufbewahrt. Die Originale werden zum Senden zurückgelegt…",
-"A copy with your edits is kept in your downloads.": "Eine Kopie mit deinen Änderungen wird in deinen Downloads aufbewahrt."
+"A copy with your edits is kept in your downloads.": "Eine Kopie mit deinen Änderungen wird in deinen Downloads aufbewahrt.",
+"Cash in your safehouse bed stash, up to ${0}.": "Bargeld im Bett-Versteck deines Unterschlupfs, bis zu ${0}.",
+"Mailbox and other property cash is left untouched.": "Bargeld in Briefkästen und anderen Immobilien bleibt unberührt."
 }

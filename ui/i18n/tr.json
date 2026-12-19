@@ -4647,7 +4647,6 @@
 "Unlock all clothing picks every garment for Lucia and for Jason, nothing else; Saved outfits has the outfits.": "Tüm giysilerin kilidini aç, Lucia ve Jason için her giysiyi seçer, başka hiçbir şey seçmez; kıyafetler Kayıtlı kıyafetler’de.",
 "Wallet cash and Family Savings balances of 0 aren’t stored in the save, so they don’t show here.": "0 olan cüzdan nakdi ve Family Savings bakiyeleri kayıtta saklanmaz, bu yüzden burada görünmez.",
 "An empty bank account or bed stash can be filled below (experimental).": "Boş bir banka hesabı veya yatak zulası aşağıdan doldurulabilir (deneysel).",
-"Cash hidden in your safehouse stash, up to ${0} across {1} stash spots.": "Sığınak zulanızda saklı nakit, {1} zula yeri boyunca en fazla ${0}.",
 "Nothing to fix: no piercing she isn’t wearing is left in her looks or outfits.": "Düzeltilecek bir şey yok: görünümlerinde veya kıyafetlerinde takmadığı hiçbir piercing kalmadı.",
 "taken out of the outfit she has on": "giydiği kıyafetten çıkarıldı",
 "taken out of an outfit": "bir kıyafetten çıkarıldı",
@@ -10633,5 +10632,7 @@
 "Send the originals, keep my edits": "Orijinalleri gönder, düzenlemelerimi tut",
 "Send the saves as they were downloaded? Save Garage first keeps a copy of this download with your edits, so you can open it and send them later.": "Kayıtlar indirildiği haliyle gönderilsin mi? Save Garage önce bu indirmenin düzenlemelerinizi içeren bir kopyasını tutar, böylece onu açıp daha sonra gönderebilirsiniz.",
 "Your edits are kept in a copy of this download. Putting the originals back to send…": "Düzenlemeleriniz bu indirmenin bir kopyasında saklanır. Göndermek için orijinaller geri konuluyor…",
-"A copy with your edits is kept in your downloads.": "Düzenlemelerinizi içeren bir kopya indirmelerinizde saklanır."
+"A copy with your edits is kept in your downloads.": "Düzenlemelerinizi içeren bir kopya indirmelerinizde saklanır.",
+"Cash in your safehouse bed stash, up to ${0}.": "Sığınağındaki yatak zulasındaki nakit, en fazla ${0}.",
+"Mailbox and other property cash is left untouched.": "Posta kutularındaki ve diğer mülklerdeki nakit değiştirilmez."
 }

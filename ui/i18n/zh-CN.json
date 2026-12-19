@@ -4650,7 +4650,6 @@
 "Unlock all clothing picks every garment for Lucia and for Jason, nothing else; Saved outfits has the outfits.": "“为两人解锁全部服装”只选择 Lucia 和 Jason 的每件服装，不选别的；服装套装在“已保存的服装”里。",
 "Wallet cash and Family Savings balances of 0 aren’t stored in the save, so they don’t show here.": "余额为 0 的钱包现金和家庭储蓄不会存在存档里，所以这里不显示。",
 "An empty bank account or bed stash can be filled below (experimental).": "空的银行账户或床下藏钱处可以在下面填入（实验性）。",
-"Cash hidden in your safehouse stash, up to ${0} across {1} stash spots.": "藏在安全屋藏钱处的现金，{1} 个藏钱处最多共 ${0}。",
 "Nothing to fix: no piercing she isn’t wearing is left in her looks or outfits.": "无需修复：她的造型和服装中没有残留她未佩戴的穿孔饰品。",
 "taken out of the outfit she has on": "已从她正穿着的服装中移除",
 "taken out of an outfit": "已从一套服装中移除",
@@ -10636,5 +10635,7 @@
 "Send the originals, keep my edits": "发送原件，保留我的编辑",
 "Send the saves as they were downloaded? Save Garage first keeps a copy of this download with your edits, so you can open it and send them later.": "按下载时的原样发送这些存档吗？Save Garage 会先保留这份下载的一个带有你编辑的副本，这样你以后可以打开它并发送它们。",
 "Your edits are kept in a copy of this download. Putting the originals back to send…": "你的编辑保存在这份下载的一个副本中。正在把原件放回以便发送…",
-"A copy with your edits is kept in your downloads.": "带有你编辑的一个副本保存在你的下载中。"
+"A copy with your edits is kept in your downloads.": "带有你编辑的一个副本保存在你的下载中。",
+"Cash in your safehouse bed stash, up to ${0}.": "藏在安全屋床下藏钱处的现金，最多 ${0}。",
+"Mailbox and other property cash is left untouched.": "信箱和其他房产里的现金保持不变。"
 }

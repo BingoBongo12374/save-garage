@@ -4647,7 +4647,6 @@
 "Unlock all clothing picks every garment for Lucia and for Jason, nothing else; Saved outfits has the outfits.": "Desbloquear toda la ropa para ambos elige cada prenda para Lucia y para Jason, nada más; los atuendos están en Atuendos guardados.",
 "Wallet cash and Family Savings balances of 0 aren’t stored in the save, so they don’t show here.": "El efectivo y los Family Savings con saldo 0 no se guardan en la partida, así que no aparecen aquí.",
 "An empty bank account or bed stash can be filled below (experimental).": "Una cuenta bancaria o un escondite de la cama vacíos se pueden llenar abajo (experimental).",
-"Cash hidden in your safehouse stash, up to ${0} across {1} stash spots.": "Dinero escondido en el escondite de tu refugio, hasta ${0} repartido en {1} escondites.",
 "Nothing to fix: no piercing she isn’t wearing is left in her looks or outfits.": "Nada que arreglar: no queda en sus looks ni en sus conjuntos ningún piercing que no lleve.",
 "taken out of the outfit she has on": "quitado del conjunto que lleva puesto",
 "taken out of an outfit": "quitado de un conjunto",
@@ -10633,5 +10632,7 @@
 "Send the originals, keep my edits": "Enviar los originales, conservar mis cambios",
 "Send the saves as they were downloaded? Save Garage first keeps a copy of this download with your edits, so you can open it and send them later.": "¿Enviar las partidas tal como se descargaron? Save Garage primero guarda una copia de esta descarga con tus cambios, para que puedas abrirla y enviarlos más tarde.",
 "Your edits are kept in a copy of this download. Putting the originals back to send…": "Tus cambios se guardan en una copia de esta descarga. Volviendo a poner los originales para enviarlos…",
-"A copy with your edits is kept in your downloads.": "Se guarda una copia con tus cambios en tus descargas."
+"A copy with your edits is kept in your downloads.": "Se guarda una copia con tus cambios en tus descargas.",
+"Cash in your safehouse bed stash, up to ${0}.": "Dinero en el escondite bajo la cama de tu refugio, hasta ${0}.",
+"Mailbox and other property cash is left untouched.": "El dinero de los buzones y otras propiedades no se toca."
 }

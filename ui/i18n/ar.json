@@ -4647,7 +4647,6 @@
 "Unlock all clothing picks every garment for Lucia and for Jason, nothing else; Saved outfits has the outfits.": "فتح كل الملابس للاثنين يختار كل قطعة ملابس لـ Lucia ولـ Jason، لا شيء غير ذلك؛ والأزياء موجودة في الأزياء المحفوظة.",
 "Wallet cash and Family Savings balances of 0 aren’t stored in the save, so they don’t show here.": "النقد في المحفظة ومدخرات العائلة برصيد 0 لا تُحفظ في ملف الحفظ، لذلك لا تظهر هنا.",
 "An empty bank account or bed stash can be filled below (experimental).": "يمكن ملء حساب مصرفي أو مخبأ سرير فارغ أدناه (تجريبي).",
-"Cash hidden in your safehouse stash, up to ${0} across {1} stash spots.": "نقود مخبأة في مخبأ ملجئك، حتى ${0} موزعة على {1} مخابئ.",
 "Nothing to fix: no piercing she isn’t wearing is left in her looks or outfits.": "لا شيء لإصلاحه: لا يوجد في إطلالاتها أو ملابسها ثقب لا ترتديه.",
 "taken out of the outfit she has on": "أُزيل من الزي الذي ترتديه",
 "taken out of an outfit": "أُزيل من زي",
@@ -10633,5 +10632,7 @@
 "Send the originals, keep my edits": "أرسل النسخ الأصلية واحتفظ بتعديلاتي",
 "Send the saves as they were downloaded? Save Garage first keeps a copy of this download with your edits, so you can open it and send them later.": "هل تريد إرسال الحفظات كما تم تنزيلها؟ يحتفظ Save Garage أولًا بنسخة من هذا التنزيل تتضمن تعديلاتك، حتى تتمكن من فتحها وإرسالها لاحقًا.",
 "Your edits are kept in a copy of this download. Putting the originals back to send…": "يتم الاحتفاظ بتعديلاتك في نسخة من هذا التنزيل. جارٍ إعادة النسخ الأصلية للإرسال…",
-"A copy with your edits is kept in your downloads.": "يتم الاحتفاظ بنسخة تتضمن تعديلاتك في تنزيلاتك."
+"A copy with your edits is kept in your downloads.": "يتم الاحتفاظ بنسخة تتضمن تعديلاتك في تنزيلاتك.",
+"Cash in your safehouse bed stash, up to ${0}.": "النقود في مخبأ السرير في ملجئك، حتى ${0}.",
+"Mailbox and other property cash is left untouched.": "النقود في صناديق البريد والممتلكات الأخرى تبقى دون تغيير."
 }

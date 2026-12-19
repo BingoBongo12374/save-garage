@@ -4647,7 +4647,6 @@
 "Unlock all clothing picks every garment for Lucia and for Jason, nothing else; Saved outfits has the outfits.": "Alle kleding voor beiden vrijspelen kiest elk kledingstuk voor Lucia en voor Jason, verder niets; de outfits staan onder Opgeslagen outfits.",
 "Wallet cash and Family Savings balances of 0 aren’t stored in the save, so they don’t show here.": "Contant geld en Family Savings met een saldo van 0 worden niet in de savegame opgeslagen, dus ze staan hier niet.",
 "An empty bank account or bed stash can be filled below (experimental).": "Een lege bankrekening of bedverstop kun je hieronder vullen (experimenteel).",
-"Cash hidden in your safehouse stash, up to ${0} across {1} stash spots.": "Contant geld in de verstopplek van je safehouse, tot ${0} verdeeld over {1} verstopplekken.",
 "Nothing to fix: no piercing she isn’t wearing is left in her looks or outfits.": "Niets te herstellen: er zit geen piercing in haar looks of outfits die ze niet draagt.",
 "taken out of the outfit she has on": "verwijderd uit de outfit die ze aanheeft",
 "taken out of an outfit": "verwijderd uit een outfit",
@@ -10633,5 +10632,7 @@
 "Send the originals, keep my edits": "De originelen sturen, mijn bewerkingen behouden",
 "Send the saves as they were downloaded? Save Garage first keeps a copy of this download with your edits, so you can open it and send them later.": "De opgeslagen spellen sturen zoals ze zijn gedownload? Save Garage bewaart eerst een kopie van deze download met jouw bewerkingen, zodat je die later kunt openen en versturen.",
 "Your edits are kept in a copy of this download. Putting the originals back to send…": "Je bewerkingen worden bewaard in een kopie van deze download. De originelen worden teruggezet om te versturen…",
-"A copy with your edits is kept in your downloads.": "Een kopie met jouw bewerkingen wordt bewaard in je downloads."
+"A copy with your edits is kept in your downloads.": "Een kopie met jouw bewerkingen wordt bewaard in je downloads.",
+"Cash in your safehouse bed stash, up to ${0}.": "Contant geld in de bedbergplek van je safehouse, tot ${0}.",
+"Mailbox and other property cash is left untouched.": "Contant geld in brievenbussen en andere eigendommen blijft ongemoeid."
 }

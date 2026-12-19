@@ -4647,7 +4647,6 @@
 "Unlock all clothing picks every garment for Lucia and for Jason, nothing else; Saved outfits has the outfits.": "Открыть всю одежду для обоих выбирает каждый предмет одежды для Lucia и для Jason, и больше ничего; наряды находятся в разделе «Сохранённые наряды».",
 "Wallet cash and Family Savings balances of 0 aren’t stored in the save, so they don’t show here.": "Наличные и Семейные сбережения с балансом 0 не хранятся в сохранении, поэтому здесь их не видно.",
 "An empty bank account or bed stash can be filled below (experimental).": "Пустой банковский счёт или тайник в кровати можно пополнить ниже (экспериментально).",
-"Cash hidden in your safehouse stash, up to ${0} across {1} stash spots.": "Наличные в тайнике твоего убежища, до ${0} в {1} тайниках.",
 "Nothing to fix: no piercing she isn’t wearing is left in her looks or outfits.": "Нечего исправлять: в её образах и нарядах нет пирсинга, который она не носит.",
 "taken out of the outfit she has on": "убран из наряда, который на ней",
 "taken out of an outfit": "убран из наряда",
@@ -10633,5 +10632,7 @@
 "Send the originals, keep my edits": "Отправить оригиналы, сохранить мои правки",
 "Send the saves as they were downloaded? Save Garage first keeps a copy of this download with your edits, so you can open it and send them later.": "Отправить сохранения в том виде, в каком они были скачаны? Save Garage сначала сохраняет копию этой загрузки с вашими правками, чтобы вы могли открыть её и отправить их позже.",
 "Your edits are kept in a copy of this download. Putting the originals back to send…": "Ваши правки сохранены в копии этой загрузки. Возвращаем оригиналы для отправки…",
-"A copy with your edits is kept in your downloads.": "Копия с вашими правками сохранена в ваших загрузках."
+"A copy with your edits is kept in your downloads.": "Копия с вашими правками сохранена в ваших загрузках.",
+"Cash in your safehouse bed stash, up to ${0}.": "Наличные в тайнике под кроватью в твоём убежище, до ${0}.",
+"Mailbox and other property cash is left untouched.": "Наличные в почтовых ящиках и других владениях остаются нетронутыми."
 }

@@ -4647,7 +4647,6 @@
 "Unlock all clothing picks every garment for Lucia and for Jason, nothing else; Saved outfits has the outfits.": "두 사람의 모든 의류 잠금 해제는 Lucia와 Jason의 모든 의류만 골라요. 의상은 저장된 의상에 있어요.",
 "Wallet cash and Family Savings balances of 0 aren’t stored in the save, so they don’t show here.": "잔액이 0인 지갑 현금과 가족 저축은 세이브에 저장되지 않아서 여기에 나오지 않아요.",
 "An empty bank account or bed stash can be filled below (experimental).": "비어 있는 은행 계좌나 침대 은닉처는 아래에서 채울 수 있어요(실험적).",
-"Cash hidden in your safehouse stash, up to ${0} across {1} stash spots.": "은신처 은닉처에 숨긴 현금, {1}곳의 은닉처에 최대 ${0}.",
 "Nothing to fix: no piercing she isn’t wearing is left in her looks or outfits.": "고칠 것이 없습니다: 착용하지 않은 피어싱이 룩이나 의상에 남아 있지 않습니다.",
 "taken out of the outfit she has on": "지금 입은 의상에서 제거됨",
 "taken out of an outfit": "의상에서 제거됨",
@@ -10633,5 +10632,7 @@
 "Send the originals, keep my edits": "원본을 보내고 내 편집은 유지",
 "Send the saves as they were downloaded? Save Garage first keeps a copy of this download with your edits, so you can open it and send them later.": "저장 데이터를 다운로드한 그대로 보낼까요? Save Garage는 먼저 이 다운로드의 편집 포함 사본을 보관하므로, 나중에 열어서 보낼 수 있습니다.",
 "Your edits are kept in a copy of this download. Putting the originals back to send…": "편집 내용은 이 다운로드의 사본에 보관됩니다. 보내기 위해 원본을 되돌리는 중…",
-"A copy with your edits is kept in your downloads.": "편집 내용이 포함된 사본이 다운로드에 보관됩니다."
+"A copy with your edits is kept in your downloads.": "편집 내용이 포함된 사본이 다운로드에 보관됩니다.",
+"Cash in your safehouse bed stash, up to ${0}.": "은신처 침대 밑 은닉처에 있는 현금, 최대 ${0}.",
+"Mailbox and other property cash is left untouched.": "우편함과 다른 자산의 현금은 그대로 둡니다."
 }

@@ -219,55 +219,99 @@ class EmptyBank(unittest.TestCase):
         self.assertEqual(by_kind(out, 'bank')[0]['value'], 100000)
 
 
-class BedStash(unittest.TestCase):
-    def test_stash_separated_from_wallet_and_preferred_box_filled_first(self):
-        # Empty 10-box stash + Lucia's $20,000 wallet
-        b0 = money_save(tier=2, bank_money={0: [5000]}, stash_boxes=[(h, None) for h in STASH_BOXES], wallet=(20000, 12000))
-        stashes = by_kind(b0, 'stash')
-        cashes = by_kind(b0, 'cash', inv=0)
-        self.assertEqual(len(stashes), 1)
-        self.assertEqual(len(cashes), 1)                           # Lucia has only her wallet as 'cash'
-        self.assertEqual((stashes[0]['value'], stashes[0]['max'], stashes[0]['boxes'], stashes[0]['empty'], stashes[0]['experimental']),
-                         (0, 200000, 10, True, True))
-        # Filling from $0 to $20,000 uses STASH_PREFERRED_BOX first
-        out1, _ = M.patch(b0, [{'inv': 0, 'idx': stashes[0]['idx'], 'value': 0, 'newValue': 20000}])
-        v1 = M._inventory(synth.sections(out1)[M.SEC_INV], 0)
-        filled1 = {x['box']: x['qty'] for x in M._stash(v1) if x['qty']}
-        self.assertEqual(filled1, {M.STASH_PREFERRED_BOX: 20000})
-        # With the stash filled (same slotid_currency_cash_20000 as wallet), wallet still stays separate!
-        self.assertEqual(len(by_kind(out1, 'cash', inv=0)), 1)
-        self.assertEqual(by_kind(out1, 'cash', inv=0)[0]['value'], 20000)
-        self.assertEqual(by_kind(out1, 'stash')[0]['value'], 20000)
-        self.assertFalse(by_kind(out1, 'stash')[0]['empty'])
-        # Stats for both Lucia and Jason started at 0, so both stepped by +20,000
-        st1 = money_stats(out1)
-        self.assertEqual((st1[(M.STAT_STASH, 1)], st1[(M.STAT_CASH_PLUS_CHECKING, 1)]), (20000, 45000))
-        self.assertEqual((st1[(M.STAT_STASH, 2)], st1[(M.STAT_CASH_PLUS_CHECKING, 2)]), (20000, 37000))
+SAFE = 0xf03af3b9                      # property_jason_safehouse_cash_storage: the real bed stash
+BRIAN = 0x809f0363                     # property_jason_mailbox_cash_storage_from_brian: uncollected fence payout
+DONNIE = 0xfc1a7563                    # property_jason_mailbox_cash_storage_from_donnie
 
-    def test_raise_lower_and_single_character_stash_stat(self):
-        # Like a real PS5 save where Jason stashed $20,000 (Lucia stash stat = 0, Jason stash stat = 20,000)
-        boxes = [(h, 20000 if h == M.STASH_PREFERRED_BOX else None) for h in STASH_BOXES]
+
+def ps_boxes(b, inv=0):
+    """{box hash: total cash} for every property_storage box in the save (safehouse + mailboxes + other properties)."""
+    v = M._inventory(synth.sections(b)[M.SEC_INV], inv)
+    out = {}
+    for r in M._children(v, v['item'].index(M.PROPERTY_STORAGE)):
+        if v['slot'][r] != M.BOX_SLOT:
+            continue
+        out[v['item'][r]] = sum(v['qty'][c] for c in M._children(v, r) if v['item'][c] == M.MONEY_CAT)
+    return out
+
+
+class BedStash(unittest.TestCase):
+    def test_scan_reads_only_safehouse_box_not_mailboxes(self):
+        # Day-1-like save: safehouse box empty (no money row), Brian's $120 and Donnie's $100 uncollected in mailboxes,
+        # plus Lucia's $20,000 wallet. The game's stash stat counts only the safehouse box.
+        boxes = [(SAFE, None), (BRIAN, 120), (DONNIE, 100)] + [(h, None) for h in STASH_BOXES if h not in (SAFE, BRIAN, DONNIE)]
+        stats = [(M.STAT_STASH, 1, 0), (M.STAT_STASH, 2, 0)]
+        b0 = money_save(tier=2, bank_money={0: [5000]}, stash_boxes=boxes, wallet=(20000, None), stats=stats)
+        stashes = by_kind(b0, 'stash')
+        self.assertEqual(len(stashes), 1)
+        self.assertEqual((stashes[0]['value'], stashes[0]['max'], stashes[0]['empty'], stashes[0]['experimental']),
+                         (0, 20000, True, True))
+        self.assertNotIn('boxes', stashes[0])                      # no longer a ten-box total
+        # the mailbox cash is never offered as an editable 'other' money row
+        self.assertEqual(by_kind(b0, 'other', inv=0), [])
+        # Lucia's wallet still reads separately
+        self.assertEqual([x['value'] for x in by_kind(b0, 'cash', inv=0)], [20000])
+
+    def test_regression_619_stash_write_never_eats_mailbox_cash(self):
+        # The data-loss bug (GitHub #619, PS5-confirmed by StackTheFennec): safehouse box empty, uncollected mailbox
+        # cash waiting. The old editor filled the first box that already had a row (Brian's mailbox) and left the
+        # safehouse at 0, so the money moved into a box the game never shows.
+        boxes = [(SAFE, None), (BRIAN, 120), (DONNIE, 100)] + [(h, None) for h in STASH_BOXES if h not in (SAFE, BRIAN, DONNIE)]
+        stats = [(M.STAT_STASH, 1, 0), (M.STAT_STASH, 2, 0),
+                 (M.STAT_CASH_PLUS_CHECKING, 1, 0), (M.STAT_CASH_PLUS_CHECKING, 2, 0)]
+        b = money_save(tier=1, stash_boxes=boxes, stats=stats)
+        before = ps_boxes(b)
+        self.assertNotIn(SAFE, {h: q for h, q in before.items() if q})   # safehouse starts with no cash row
+        sx = by_kind(b, 'stash')[0]
+        self.assertEqual((sx['value'], sx['empty']), (0, True))
+        out, log = M.patch(b, [{'inv': 0, 'idx': sx['idx'], 'value': 0, 'newValue': 5000}])
+        after = ps_boxes(out)
+        # the stash went into the safehouse box, and the mailbox cash is byte-for-byte untouched
+        self.assertEqual(after[SAFE], 5000)
+        self.assertEqual(after[BRIAN], 120)
+        self.assertEqual(after[DONNIE], 100)
+        self.assertEqual(by_kind(out, 'stash')[0]['value'], 5000)
+        # not a single dollar moved out of a mailbox or any other box
+        self.assertEqual({h: q for h, q in after.items() if h != SAFE}, {h: q for h, q in before.items() if h != SAFE})
+        # the stash stat (safehouse only) moved, and the mailbox rows stay off the 'other' list
+        st = money_stats(out)
+        self.assertEqual(st[(M.STAT_STASH, 2)], 5000)
+        self.assertEqual(by_kind(out, 'other', inv=0), [])
+        self.assertIn('stat_stash', [e['what'] for e in log])
+
+    def test_cap_20000_spill_does_not_reach_mailboxes(self):
+        # The over-$20k case: the old editor spilled the excess into the generic mailbox / Kenton's / the motel.
+        boxes = [(SAFE, None), (BRIAN, 120), (DONNIE, 100)] + [(h, None) for h in STASH_BOXES if h not in (SAFE, BRIAN, DONNIE)]
+        b = money_save(tier=1, stash_boxes=boxes, stats=[(M.STAT_STASH, 2, 0)])
+        sx = by_kind(b, 'stash')[0]
+        out, _ = M.patch(b, [{'inv': 0, 'idx': sx['idx'], 'value': 0, 'newValue': 30000}])
+        after = ps_boxes(out)
+        self.assertEqual(after[SAFE], 20000)                       # capped at the game's $20,000 stash cap
+        self.assertEqual((after[BRIAN], after[DONNIE]), (120, 100))
+        self.assertEqual(by_kind(out, 'stash')[0]['value'], 20000)
+        # direct call past the cap is refused cleanly rather than spilling
+        with self.assertRaises(M.SaveError) as e:
+            M._set_stash(synth.sections(b)[M.SEC_INV], 0, 25000)
+        self.assertEqual(str(e.exception), 'out_of_range')
+
+    def test_raise_lower_in_place_and_stash_stat(self):
+        # Jason stashed $20,000 in the safehouse box (Lucia stash stat 0, Jason 20,000); mailbox cash also waiting.
+        boxes = [(SAFE, 20000), (BRIAN, 120)] + [(h, None) for h in STASH_BOXES if h not in (SAFE, BRIAN)]
         stats = [(M.STAT_CHECKING, 1, 10000), (M.STAT_CASH, 1, 5000), (M.STAT_STASH, 1, 0), (M.STAT_CASH_PLUS_CHECKING, 1, 15000),
                  (M.STAT_CHECKING, 2, 10000), (M.STAT_CASH, 2, 5000), (M.STAT_STASH, 2, 20000), (M.STAT_CASH_PLUS_CHECKING, 2, 35000)]
         b = money_save(tier=2, bank_money={0: [10000]}, stash_boxes=boxes, wallet=(5000, 5000), stats=stats)
         sx = by_kind(b, 'stash')[0]
-        # Raise to $50,000: keeps preferred box at 20,000 and fills 2 more boxes (20,000 + 10,000)
-        up, _ = M.patch(b, [{'inv': 0, 'idx': sx['idx'], 'value': 20000, 'newValue': 50000}])
-        self.assertEqual(by_kind(up, 'stash')[0]['value'], 50000)
-        v_up = M._inventory(synth.sections(up)[M.SEC_INV], 0)
-        self.assertEqual(next(x['qty'] for x in M._stash(v_up) if x['box'] == M.STASH_PREFERRED_BOX), 20000)
-        self.assertEqual(sorted(x['qty'] for x in M._stash(v_up) if x['qty']), [10000, 20000, 20000])
-        st = money_stats(up)
-        # Only Jason matched old=20,000, so only Jason's stash and combined stats moved
-        self.assertEqual((st[(M.STAT_STASH, 2)], st[(M.STAT_CASH_PLUS_CHECKING, 2)]), (50000, 65000))
-        self.assertEqual((st[(M.STAT_STASH, 1)], st[(M.STAT_CASH_PLUS_CHECKING, 1)]), (0, 15000))
-        # Lower to $0 in place (no new rows added)
+        self.assertEqual(sx['value'], 20000)
+        before_items = len(M._inventory(synth.sections(b)[M.SEC_INV], 0)['item'])
+        # Lower to $0 in place (the money row stays at 0, no rows added or removed), mailbox untouched
         down, _ = M.patch(b, [{'inv': 0, 'idx': sx['idx'], 'value': 20000, 'newValue': 0}])
         self.assertEqual(by_kind(down, 'stash')[0]['value'], 0)
-        self.assertEqual(len(M._inventory(synth.sections(down)[M.SEC_INV], 0)['item']),
-                         len(M._inventory(synth.sections(b)[M.SEC_INV], 0)['item']))
+        self.assertEqual(ps_boxes(down)[BRIAN], 120)
+        self.assertEqual(len(M._inventory(synth.sections(down)[M.SEC_INV], 0)['item']), before_items)
         st_down = money_stats(down)
+        # Only Jason matched old=20,000, so only Jason's stash and combined stats moved
         self.assertEqual((st_down[(M.STAT_STASH, 2)], st_down[(M.STAT_CASH_PLUS_CHECKING, 2)]), (0, 15000))
+        self.assertEqual((st_down[(M.STAT_STASH, 1)], st_down[(M.STAT_CASH_PLUS_CHECKING, 1)]), (0, 15000))
 
     def test_stash_stat_protected_when_named_and_copy_edits(self):
         names = [J('other_%d' % i) for i in range(300)]
@@ -281,14 +325,14 @@ class BedStash(unittest.TestCase):
         with self.assertRaises(savedit.SaveError) as e:
             savedit.apply(b, {'stats': [{'group': savedit.MONEY_GROUP, 'row': 0, 'base': 14, 'qual': 0, 'owner': 1, 'value': 0, 'newValue': 5}]})
         self.assertEqual(str(e.exception), 'protected_stat')
-        # Copy stash edit to another save with stash, and skip when destination has no stash
-        dst_with = money_save(tier=1, bank_money={0: [1000]}, stash_boxes=[(h, None) for h in STASH_BOXES[:3]])
+        # Copy stash edit to another save with a safehouse box, capped at the single-box $20,000; skip when absent
+        dst_with = money_save(tier=1, bank_money={0: [1000]}, stash_boxes=[(SAFE, None), (BRIAN, None)])
         dst_none = money_save(tier=1, bank_money={0: [1000]})
         sx = by_kind(b, 'stash')[0]
         edits = {'money': [{'inv': 0, 'idx': sx['idx'], 'value': 0, 'newValue': 100000, 'label': 'Bed stash'}]}
         c1, sk1 = copyedits.translate(b, dst_with, edits)
         self.assertEqual(sk1, [])
-        self.assertEqual(c1['money'][0]['newValue'], 60000)         # capped to destination's 3 boxes ($60,000)
+        self.assertEqual(c1['money'][0]['newValue'], 20000)        # capped to the safehouse box's $20,000
         c2, sk2 = copyedits.translate(b, dst_none, edits)
         self.assertEqual(c2['money'], [])
         self.assertEqual(sk2[0]['why'], 'not_in_save')
@@ -297,10 +341,10 @@ class BedStash(unittest.TestCase):
         b = money_save(tier=2, bank_money={0: [5000]}, foreign=True, stash_boxes=[(h, None) for h in STASH_BOXES], wallet=(3000, None))
         bx, sx, cx = by_kind(b, 'bank')[0], by_kind(b, 'stash')[0], by_kind(b, 'cash', inv=0)[0]
         out, _ = M.patch(b, [{'inv': 0, 'idx': bx['idx'], 'value': 5000, 'newValue': 10000, 'repair': True},
-                             {'inv': 0, 'idx': sx['idx'], 'value': 0, 'newValue': 25000},
+                             {'inv': 0, 'idx': sx['idx'], 'value': 0, 'newValue': 15000},
                              {'inv': 0, 'idx': cx['idx'], 'value': 3000, 'newValue': 7000}])
         self.assertEqual((by_kind(out, 'bank')[0]['value'], by_kind(out, 'stash')[0]['value'], by_kind(out, 'cash', inv=0)[0]['value']),
-                         (10000, 25000, 7000))
+                         (10000, 15000, 7000))
         self.assertEqual(by_kind(out, 'bank')[0]['foreignBoxes'], 0)
 
     def test_item_limit_refusal(self):

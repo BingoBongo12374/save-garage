@@ -57,9 +57,12 @@ PENDING_MAX_ENTRIES = 100                               # cap on queued ledger e
 # A pending change with 'stacks': True (experimental, 1.52.0) goes past chunkSize x PENDING_MAX_ENTRIES up to BANK_CEILING:
 # _pending_chunks then writes chunks larger than half the BuckMe limit, still at most PENDING_MAX_ENTRIES of them.
 CASH_MAX = 20000
-PROPERTY_STORAGE = joaat('property_storage')            # holds the safehouse bed-stash cash boxes (10 x $20,000)
-# The box under property_storage seen holding stashed cash in game-written PS5 saves; filled first when starting empty.
-STASH_PREFERRED_BOX = 0xf03af3b9
+PROPERTY_STORAGE = joaat('property_storage')            # roots ten cash boxes: the safehouse bed stash, five mailboxes and four other properties
+# property_jason_safehouse_cash_storage: the one property_storage box the game treats as the bed stash (stat
+# moneyownednowstash counts only this box, PS5-confirmed, GitHub #619). The other nine boxes are per-sender mailboxes
+# (uncollected fence/payout cash) and other properties; the game never shows them as the stash, so they are read-only
+# here and must never be written (writing into them moves cash the player can never see, which eats it).
+SAFEHOUSE_BOX = 0xf03af3b9
 # The three large boxes (box item, money slot, capacity): Family Savings' third to fifth boxes, one numbered family with
 # its first two. Under checking they show in the BuckMe app but the game does not spend from them (issue #3).
 BIG_BOXES = ((0xa61b8949, joaat('slotid_currency_cash_400000'), 400000),
@@ -487,22 +490,37 @@ def _account(v, kind):
     return out
 
 
-def _stash(v):
-    """Safehouse bed-stash money boxes under property_storage: [{box, box_row, money_row or None, rows, qty, first,
-    cap}], or None when property_storage has no cash boxes. Game-written saves hold ten $20,000 boxes here (each taking
-    currency_cash at slotid_currency_cash_20000)."""
+def _safehouse_box(v):
+    """The safehouse bed-stash money box (property_jason_safehouse_cash_storage) under property_storage:
+    {box, box_row, money_row or None, rows, qty, first, cap}, or None when property_storage or that box is absent.
+    This is the only box the game shows as the bed stash (GitHub #619); the mailbox and other-property boxes are left
+    out, so reads and writes never touch them. cap is $20,000 (CASH_MAX), or what the box already holds if somehow
+    more (a save is never refused for what it already has)."""
     if PROPERTY_STORAGE not in v['item']:
         return None
-    out = []
     for r in _children(v, v['item'].index(PROPERTY_STORAGE)):
-        if v['slot'][r] != BOX_SLOT:
+        if v['slot'][r] != BOX_SLOT or v['item'][r] != SAFEHOUSE_BOX:
             continue
         rows = [c for c in _children(v, r) if v['item'][c] == MONEY_CAT]
         m = rows[0] if rows else None
         first = v['qty'][m] if m is not None else 0
-        out.append({'box': v['item'][r], 'box_row': r, 'money_row': m, 'rows': rows, 'qty': sum(v['qty'][c] for c in rows),
-                    'first': first, 'cap': max(CASH_MAX, first)})
-    return out or None
+        return {'box': v['item'][r], 'box_row': r, 'money_row': m, 'rows': rows,
+                'qty': sum(v['qty'][c] for c in rows), 'first': first, 'cap': max(CASH_MAX, first)}
+    return None
+
+
+def _stash_rows(v):
+    """Every currency_cash row under every property_storage box (the safehouse box plus the mailboxes and other
+    properties). The scan keeps all of them out of the editable 'other' money list: only the safehouse box is the
+    editable stash, and the rest stay read-only so an edit can never move cash into a box the game does not show."""
+    if PROPERTY_STORAGE not in v['item']:
+        return []
+    out = []
+    for r in _children(v, v['item'].index(PROPERTY_STORAGE)):
+        if v['slot'][r] != BOX_SLOT:
+            continue
+        out += [c for c in _children(v, r) if v['item'][c] == MONEY_CAT]
+    return out
 
 
 def _pending(v):
@@ -634,14 +652,14 @@ def scan(b):
                           # tested on a PS5 by NexusRisen (2 Dec 2026, 1.43): the queued money showed as pending in
                           # BuckMe and the game paid it into the account ("you get paid legit by an unknown employer")
                           'tested': True})
-        sboxes = _stash(v)
-        if sboxes:
-            seen |= {r for x in sboxes for r in x['rows']}
-            srows = [x['money_row'] for x in sboxes if x['money_row'] is not None]
-            items.append({'inv': n, 'idx': srows[0] if srows else sboxes[0]['box_row'],
-                          'type': v['slot'][srows[0]] if srows else CASH_SLOT, 'kind': 'stash',
-                          'value': sum(x['qty'] for x in sboxes), 'max': sum(x['cap'] for x in sboxes),
-                          'boxes': len(sboxes), 'empty': not srows, 'experimental': True})
+        seen |= set(_stash_rows(v))             # every property_storage money row (mailboxes and other properties too) stays read-only
+        sbox = _safehouse_box(v)
+        if sbox is not None:
+            srow = sbox['money_row']
+            items.append({'inv': n, 'idx': srow if srow is not None else sbox['box_row'],
+                          'type': v['slot'][srow] if srow is not None else CASH_SLOT, 'kind': 'stash',
+                          'value': sbox['qty'], 'max': sbox['cap'],
+                          'empty': srow is None, 'experimental': True})
         for k, q in enumerate(v['qty']):
             if v['item'][k] == MONEY_CAT and k not in seen:
                 cash = v['slot'][k] == CASH_SLOT
@@ -852,45 +870,30 @@ def _set_account(txt, nth, kind, target):
 
 
 def _set_stash(txt, nth, target):
-    """Set the safehouse bed stash total under property_storage to target: update existing money rows first, then fill
-    the remaining existing boxes (starting with the box seen used in game-written PS5 saves) up to $20,000 each. Never
-    adds new boxes under property_storage."""
+    """Set the safehouse bed stash (property_jason_safehouse_cash_storage) to target. Writes only that one box, capped
+    at $20,000 (CASH_MAX), and creates its currency_cash row when the box has none (the common case: after the stash has
+    been taken from the bed, or whenever uncollected mailbox payouts leave the safehouse box empty). Never touches the
+    mailbox or other property_storage boxes, so a stash edit can no longer move cash into a box the game never shows and
+    eat it (GitHub #619)."""
     v = _inventory(txt, nth)
-    boxes = _stash(v)
-    if not boxes:
+    box = _safehouse_box(v)
+    if box is None:
         raise SaveError('layout_changed')
-    if target > sum(x['cap'] for x in boxes):
+    if target > box['cap']:
         raise SaveError('out_of_range')
-    ordered = ([x for x in boxes if x['money_row'] is not None]
-               + [x for x in boxes if x['money_row'] is None and x['box'] == STASH_PREFERRED_BOX]
-               + [x for x in boxes if x['money_row'] is None and x['box'] != STASH_PREFERRED_BOX])
-    need, rem = 0, target
-    for x in ordered:
-        amount = min(x['cap'], rem); rem -= amount
-        if amount and x['money_row'] is None:
-            need += 1
-    if item_over(v['items_n'], need, who=_who(nth)):
-        raise _item_limit(nth, v['items_n'], need)
-    zero = {r: (v['qty'][r], 0) for x in boxes for r in x['rows'][1:] if v['qty'][r]}
+    if box['money_row'] is None:
+        if not target:
+            return txt
+        if item_over(v['items_n'], 1, who=_who(nth)):
+            raise _item_limit(nth, v['items_n'], 1)
+        txt, box_idx = _parent_index(txt, nth, v['guid'][box['box_row']])
+        txt, _, _ = _add_row(txt, nth, _inventory(txt, nth), box_idx, MONEY_CAT, CASH_SLOT, target)
+        return txt
+    zero = {r: (v['qty'][r], 0) for r in box['rows'][1:] if v['qty'][r]}   # any extra rows under the safehouse box only
     if zero:
         txt = _set_many(txt, _qty_span(txt, nth), zero)
-    left = target
-    for x in ordered:
-        amount = min(x['cap'], left); left -= amount
-        v = _inventory(txt, nth)
-        cur = next((b for b in _stash(v) or () if b['box_row'] == x['box_row']), None)
-        if not cur:
-            raise SaveError('layout_changed')
-        if cur['money_row'] is not None:
-            if cur['first'] != amount:
-                txt = _set(txt, _qty_span(txt, nth), cur['money_row'], cur['first'], amount)
-            continue
-        if not amount:
-            continue
-        txt, box_idx = _parent_index(txt, nth, v['guid'][cur['box_row']])
-        txt, _, _ = _add_row(txt, nth, _inventory(txt, nth), box_idx, MONEY_CAT, CASH_SLOT, amount)
-    if left:
-        raise SaveError('out_of_range')
+    if box['first'] != target:
+        txt = _set(txt, _qty_span(txt, nth), box['money_row'], box['first'], target)
     return txt
 
 

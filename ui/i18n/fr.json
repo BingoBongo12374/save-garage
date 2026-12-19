@@ -4647,7 +4647,6 @@
 "Unlock all clothing picks every garment for Lucia and for Jason, nothing else; Saved outfits has the outfits.": "Débloquer tous les vêtements pour les deux choisit chaque vêtement pour Lucia et pour Jason, rien d’autre ; les tenues sont dans Tenues enregistrées.",
 "Wallet cash and Family Savings balances of 0 aren’t stored in the save, so they don’t show here.": "L’argent liquide et les Family Savings à 0 ne sont pas enregistrés dans la sauvegarde, donc ils n’apparaissent pas ici.",
 "An empty bank account or bed stash can be filled below (experimental).": "Un compte bancaire ou une cachette sous le lit vide peut être rempli ci-dessous (expérimental).",
-"Cash hidden in your safehouse stash, up to ${0} across {1} stash spots.": "Argent caché dans la cachette de ta planque, jusqu’à ${0} réparti sur {1} cachettes.",
 "Nothing to fix: no piercing she isn’t wearing is left in her looks or outfits.": "Rien à réparer : aucun piercing qu’elle ne porte pas ne reste dans ses looks ni ses tenues.",
 "taken out of the outfit she has on": "retiré de la tenue qu’elle porte",
 "taken out of an outfit": "retiré d’une tenue",
@@ -10633,5 +10632,7 @@
 "Send the originals, keep my edits": "Envoyer les originaux, garder mes modifications",
 "Send the saves as they were downloaded? Save Garage first keeps a copy of this download with your edits, so you can open it and send them later.": "Envoyer les sauvegardes telles qu’elles ont été téléchargées ? Save Garage garde d’abord une copie de ce téléchargement avec tes modifications, pour que tu puisses l’ouvrir et les envoyer plus tard.",
 "Your edits are kept in a copy of this download. Putting the originals back to send…": "Tes modifications sont conservées dans une copie de ce téléchargement. Remise en place des originaux pour l’envoi…",
-"A copy with your edits is kept in your downloads.": "Une copie avec tes modifications est conservée dans tes téléchargements."
+"A copy with your edits is kept in your downloads.": "Une copie avec tes modifications est conservée dans tes téléchargements.",
+"Cash in your safehouse bed stash, up to ${0}.": "Argent dans la planque sous le lit de ton refuge, jusqu’à ${0}.",
+"Mailbox and other property cash is left untouched.": "L’argent des boîtes aux lettres et des autres propriétés n’est pas touché."
 }

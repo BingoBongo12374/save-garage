@@ -4647,7 +4647,6 @@
 "Unlock all clothing picks every garment for Lucia and for Jason, nothing else; Saved outfits has the outfits.": "Odblokuj wszystkie ubrania dla obojga wybiera każde ubranie dla postaci Lucia i Jason, nic więcej; stroje są w Zapisanych strojach.",
 "Wallet cash and Family Savings balances of 0 aren’t stored in the save, so they don’t show here.": "Gotówka w portfelu i Oszczędności rodzinne z saldem 0 nie są zapisywane w zapisie, więc ich tu nie widać.",
 "An empty bank account or bed stash can be filled below (experimental).": "Puste konto bankowe lub skrytkę w łóżku możesz wypełnić poniżej (eksperymentalne).",
-"Cash hidden in your safehouse stash, up to ${0} across {1} stash spots.": "Gotówka ukryta w skrytce twojej kryjówki, do ${0} w {1} skrytkach.",
 "Nothing to fix: no piercing she isn’t wearing is left in her looks or outfits.": "Nic do naprawy: w jej wyglądach i strojach nie ma kolczyka, którego nie nosi.",
 "taken out of the outfit she has on": "usunięty ze stroju, który ma na sobie",
 "taken out of an outfit": "usunięty ze stroju",
@@ -10633,5 +10632,7 @@
 "Send the originals, keep my edits": "Wyślij oryginały, zachowaj moje zmiany",
 "Send the saves as they were downloaded? Save Garage first keeps a copy of this download with your edits, so you can open it and send them later.": "Wysłać zapisy w takiej postaci, w jakiej zostały pobrane? Save Garage najpierw zachowuje kopię tego pobrania z Twoimi zmianami, abyś mógł ją otworzyć i wysłać je później.",
 "Your edits are kept in a copy of this download. Putting the originals back to send…": "Twoje zmiany są zachowywane w kopii tego pobrania. Przywracanie oryginałów do wysłania…",
-"A copy with your edits is kept in your downloads.": "Kopia z Twoimi zmianami jest zachowywana w Twoich pobraniach."
+"A copy with your edits is kept in your downloads.": "Kopia z Twoimi zmianami jest zachowywana w Twoich pobraniach.",
+"Cash in your safehouse bed stash, up to ${0}.": "Gotówka w skrytce pod łóżkiem w twojej kryjówce, do ${0}.",
+"Mailbox and other property cash is left untouched.": "Gotówka w skrzynkach i innych posiadłościach pozostaje nienaruszona."
 }
