@@ -9435,12 +9435,15 @@
   }
   function b3dFilter(ph, R) {
     const grid = ph.closest('.bs-grid'), {region, before, dots} = B3.choice;
-    const parts = new Map(R.sliders.map(x => [x.id, b3dRegion(x.name)]));
-    let heading;
-    for (const row of grid.querySelector('.cl-sl-list').children) {
-      if (row.classList.contains('cl-sl-g')) { heading = row; heading.hidden = true; continue; }
-      row.hidden = region !== 'All' && parts.get(row.querySelector('input').dataset.clSlider) !== region;
-      if (!row.hidden && heading) heading.hidden = false;
+    const list = grid && grid.querySelector('.cl-sl-list');   // null when the sliders section is collapsed (Experimental off, no staged edit)
+    if (list) {
+      const parts = new Map(R.sliders.map(x => [x.id, b3dRegion(x.name)]));
+      let heading;
+      for (const row of list.children) {
+        if (row.classList.contains('cl-sl-g')) { heading = row; heading.hidden = true; continue; }
+        row.hidden = region !== 'All' && parts.get(row.querySelector('input').dataset.clSlider) !== region;
+        if (!row.hidden && heading) heading.hidden = false;
+      }
     }
     for (const b of grid.querySelectorAll('[data-b3d-region]')) b.setAttribute('aria-pressed', String(b.dataset.b3dRegion === region));
     for (const [key, on] of Object.entries({before, dots})) ph.querySelector('[data-act="bs-' + key + '"]').setAttribute('aria-pressed', String(on));

@@ -122,3 +122,14 @@ class Preview(unittest.TestCase):
         result = nodescript.run(['node', '--input-type=module', '-e', CHECK], cwd=ROOT,
                                 capture_output=True, text=True, timeout=60)
         self.assertEqual(result.returncode, 0, result.stderr[-1200:])
+
+
+class Guards(unittest.TestCase):
+    def test_b3dfilter_guards_a_collapsed_slider_list(self):
+        # the slider list (.cl-sl-list) is only rendered when the sliders section is open; the 3D preview button shows
+        # regardless, so b3dFilter must not dereference a null .cl-sl-list (would throw inside the render).
+        app = (ROOT / 'ui' / 'app.js').read_text('utf-8')
+        body = app[app.index('function b3dFilter('):app.index('function b3dFilter(') + 900]
+        self.assertNotIn(".querySelector('.cl-sl-list').children", body)
+        self.assertIn("grid.querySelector('.cl-sl-list')", body)   # still looked up, but guarded
+        self.assertIn('if (list)', body)
