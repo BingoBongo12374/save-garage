@@ -21,6 +21,17 @@ const SLOT_OF = Object.freeze({top: 'tops', bottom: 'bottoms', feet: 'shoes', ou
   full: 'full', neck: 'neck', gloves: 'gloves', mask: 'masks', watch: 'watches', bracelet: 'bracelets',
   accessory: 'accessories', hair: 'hair', beard: 'beards'});
 export function filterOf(slot) { return SLOT_OF[String(slot || '')] || 'other'; }
+// forcelocalscope-166: a garment that carries its own body skin or dresses the whole ped. These are a body/skin
+// piece (the manifest's kind==='body', so item.body), body hair, legs-that-are-skin, or a "Full outfits" one-piece
+// (slot 'full'). Forcing one resets the character's own face and torso (a full-ped garment overrides the rendered
+// ped, and a body-skin drawable mismatches the custom body), so it stays behind the outfit's Experimental "allow
+// pieces the game hasn't given" switch instead of forcing by default like ordinary clothing. Classified from the 3D
+// manifest item (its body/kind flag and raw slot word, 'body upper'/'body_lower'/'body_hair' in any delimiter form).
+export function skinOrFull(item) {
+  if (!item) return false;
+  const slot = String(item.slot || '');
+  return item.body === true || slot === 'full' || /^body/i.test(slot);
+}
 // the filter chips, in order: [key, English label, sprite icon]
 export const SLOT_FILTERS = Object.freeze([
   ['all', 'All', 'grid'], ['tops', 'Tops', 'shirt'], ['bottoms', 'Bottoms', 'pants'], ['shoes', 'Shoes', 'shoe'],
@@ -46,17 +57,44 @@ const icon = (name, cls = '') => `<svg class="icon${cls ? ' ' + cls : ''}" aria-
 // pure: build the catalogue for one character from a parsed manifest (host.models3d().manifest). Every garment the
 // manifest holds for that character, body and face pieces included, each with its raw slot and whether a 3D file is
 // there. Exported for the tests (they mock a tiny manifest).
-export function catalogFrom(manifest, who) {
+// names is the optional shipped names index (npcNames(), item_id hex -> {name, cat}); when a garment carries no
+// friendly g.n, its real item name is taken from there, and the hash still shows as the small secondary line. Without
+// an index (as the tests call it) the name falls back to the hash, exactly as before.
+export function catalogFrom(manifest, who, names) {
   const items = manifest && manifest.items && manifest.items[who] ? manifest.items[who] : {};
+  const idx = names && typeof names === 'object' ? names : null;
   const out = [];
   for (const id of Object.keys(items)) {
     if (!HEX8.test(id)) continue;
     const g = items[id] || {};
-    out.push({id, who, slot: String(g.slot || ''), filter: filterOf(g.slot),
-      name: typeof g.n === 'string' && g.n ? g.n : id, hasModel: !!(g.src && g.src.web)});
+    const gn = typeof g.n === 'string' && g.n ? g.n : '';
+    const nm = idx && idx[id] && typeof idx[id].name === 'string' && idx[id].name ? idx[id].name : '';
+    out.push({id, who, slot: String(g.slot || ''), filter: filterOf(g.slot), body: g.body === true,
+      name: gn || nm || id, hasModel: !!(g.src && g.src.web)});
   }
   out.sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : a.id < b.id ? -1 : 1));
   return out;
+}
+
+// npcclothesnames-166: the shipped names index (ui/wardrobe/npc-names.json, item_id hex -> {name, cat}), so a tile
+// shows a real item name instead of its 8-hex hash. Lazy-loaded once the first time an NPC-clothes view opens, parsed
+// once and cached at module scope (both mounts, the new Wardrobe panel and the classic Outfit editor, share it) for
+// O(1) lookup by id. Fetched relative to this module (the bundled offline asset the app and the demo both serve from
+// ui/), never from the network. A failure just leaves the hashes showing.
+let NAMES = null, namesPending = null;
+export function npcNames() { return NAMES; }
+export function loadNames() {
+  if (NAMES) return Promise.resolve(NAMES);
+  if (namesPending) return namesPending;
+  if (typeof fetch === 'undefined' || typeof import.meta === 'undefined') { NAMES = {}; return Promise.resolve(NAMES); }
+  let url;
+  try { const base = new URL(import.meta.url); url = new URL('./npc-names.json' + base.search, base).href; }
+  catch { NAMES = {}; return Promise.resolve(NAMES); }
+  namesPending = fetch(url, {credentials: 'omit', referrerPolicy: 'no-referrer', cache: 'force-cache'})
+    .then(r => (r && r.ok ? r.json() : {}))
+    .then(j => { NAMES = j && typeof j === 'object' ? j : {}; namesPending = null; return NAMES; })
+    .catch(() => { NAMES = {}; namesPending = null; return NAMES; });
+  return namesPending;
 }
 
 export function create(ctx = {}) {
@@ -74,7 +112,7 @@ export function create(ctx = {}) {
   function catalogue(who) {
     if (cat[who]) return cat[who];
     const m = manifest();
-    cat[who] = m ? catalogFrom(m, who) : [];
+    cat[who] = m ? catalogFrom(m, who, NAMES) : [];
     return cat[who];
   }
   function drawable(id, who) {
@@ -180,14 +218,19 @@ export function create(ctx = {}) {
     if (w === 'both' || w === curWho()) return;
     if (typeof ctx.setWho === 'function') { try { await ctx.setWho(w); } catch { /* stays */ } }
   }
+  // whether a garment carries its own body skin or dresses the whole ped (skinOrFull), from the live manifest item
+  function skinFull(id, who) { try { const m = manifest(); return skinOrFull(m && m.items && m.items[who] ? m.items[who][id] : null); } catch { return false; } }
   async function tryOn(id, who) {
     if (!HEX8.test(id || '')) return;
     if (who && who !== 'both') await ensureWho(who);
+    const w = who && who !== 'both' ? who : curWho();
     // forceunlock-165: every tile here is an arbitrary garment, other characters' pieces included, so forcing a piece
     // the game hasn't given no longer needs the Experimental switch. force:true tells the builder to write it as an
     // 'unwritten_garment' by default; the engine's own gates (bad_state, not_compatible, not_shown on Xbox,
     // hides_outfit, garment_dropped) still refuse an impossible write, and the red warning carries the risk.
-    emit('item:try', {id, who: who && who !== 'both' ? who : curWho(), force: true});
+    // forcelocalscope-166: skin tells the builder (and the classic editor's oeAddHash, which re-checks) that this is a
+    // body/skin or full-outfit piece, which keeps needing the outfit's Experimental switch (it would reset the face/body).
+    emit('item:try', {id, who: w, force: true, skin: skinFull(id, w)});
     setTimeout(markWorn, 0);
   }
   function previewOn(id, who) {
@@ -278,6 +321,8 @@ export function create(ctx = {}) {
     if (box) box.hidden = false;
     charFilter = charFilter || curWho();
     if (!manifest() && typeof host.loadModels3d === 'function') { try { host.loadModels3d(); } catch { /* the page says why */ } }
+    // real item names: load the shipped index once, then rebuild the catalogue and redraw so hashes turn into names
+    if (!NAMES) { try { loadNames().then(() => { cat = {lucia: null, jason: null}; if (active) draw(); }).catch(() => {}); } catch { /* hashes then */ } }
     try { if (ctx.data && ctx.data.load && !(ctx.data.ready && ctx.data.ready(curWho()))) await ctx.data.load(curWho()); } catch { /* icons then */ }
     draw();
   }

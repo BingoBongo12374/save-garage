@@ -144,6 +144,12 @@
   // delete step stays, but it now comes only after this notice and only once the engine has checked the original and
   // its backup on this computer (state.backupReady). A tick the first time (SEND_SAFE_KEY); shown, ticked, every time
   // after. Its folder button opens where the open download is kept.
+  // 1.66.0 (Discord, a renewed data-loss surge): players deleted their only console save, then couldn't send the edited
+  // one back while GarlicSaves' free queue was jammed and lost progress. So the delete-step notice now carries a louder,
+  // plain warning: don't delete your only copy unless you're sure you can send back, the free transfer can be busy and
+  // slow right now, keep a backup first, and the pool toggle (Use the Save Garage pool for transfer keys, under Advanced
+  // options on the Sign in step) as the way past the GarlicSaves free queue. Only in the delete path, not when the
+  // experimental replace option is on. Honest, no promises the queue will clear and no times.
   const SEND_SAFE_KEY = 'save-garage-send-safe';
   const folderButton = (id, primary) => `<button class="btn small${primary ? ' primary' : ''}" type="button" data-act="open-folder" data-id="${esc(id || '')}">${ic('folder')}Open the folder</button>`;
   function sendSafeNotice() {
@@ -152,6 +158,9 @@
       <strong>${over ? 'Don’t delete the save on your PS5.' : 'Don’t delete the save on your PS5 until the step below.'}</strong>
       <p>${over ? 'Save Garage writes your edited save over it. Your original and a backup stay on this computer.'
         : 'Your original save and a backup stay on this computer. The PS5 only takes your edited save once its old one is gone, so you delete it right before you send, not earlier. If sending fails, your save is still here and you can send it again.'}</p>
+      ${over ? '' : `<p><strong>Don’t delete your only copy of this save unless you are sure you can send the edited one back.</strong></p>
+      <p>The free transfer through GarlicSaves can be busy and slow right now, so sending back may not be straight away. Keep a backup of your current save first, for example to PS Plus cloud, as well as the original Save Garage keeps on this computer.</p>
+      <p>To avoid waiting on GarlicSaves’ free queue, turn on “Use the Save Garage pool for transfer keys” under Advanced options on the Sign in step. It sends only the pairing handshake to community volunteers’ PS5s, not your save.</p>`}
       ${onThisComputer() ? `<div class="row">${folderButton('open')}</div>` : ''}
       <label class="check"><input type="checkbox" data-act="send-safe" ${S.sendSafe ? 'checked' : ''}><span>${over ? 'I understand. My original and a backup stay on this computer.'
         : 'I understand. I delete the save on my PS5 only at the step below, right before I send.'}</span></label></div>`;
@@ -2757,6 +2766,7 @@
     gn3dMount();                                 // Weapon parts' gun in 3D, the same way
     b3dMount();                                  // Body sliders' approximate 3D preview (GitHub #465), the same way
     nw3Mount();                                  // the new Wardrobe (preview), moved into this drawing (or closed)
+    ocatMount();                                 // the classic Outfit editor's NPC clothes catalogue, moved in (or let go)
     if (main.querySelector('[data-gp3d-host]')) gpMount(); else if (GP.viewer || S.ga.pol.want) gpClose();   // the Police section's 3D preview
     if (main.querySelector('[data-ge3d-host]')) geMount(); else if (GE.viewer || S.ga.ge.want) geClose();   // the 3D garage editor
     // the long texts shortened (More help) and the warnings folded now, not a frame later: the page has its final height
@@ -7283,6 +7293,65 @@
     NW3.root = null; NW3.inst = null;
   }
 
+  // ---- NPC clothes in the classic Outfit editor (npcclothesoe-166): the new Wardrobe's "NPC clothes" catalogue
+  // (ui/wardrobe/browse-other.js) mounted inside the classic Outfit editor's clothes picker, so the editor you know
+  // offers the same worn-by-other-characters catalogue, with the same into-it category drill-down, Lucia/Jason/Both
+  // filter and search. It is the SAME module, not a copy: a small adapter gives it what it reads (the 3D manifest, the
+  // page's own garment thumbnails, a tiny event bus). Trying a piece on emits item:try, which goes through the editor's
+  // own oeAddHash (the Add any item force path, allowUnwritten); this file never writes to a save itself. The
+  // catalogue's root is made once and moved into each drawing (as the 3D view's is), so a re-render keeps the grid's
+  // filters, search and scroll.
+  const OCAT = {root: null, inst: null, run: null, again: false, bus: null};
+  function ocatBus() {
+    if (OCAT.bus) return OCAT.bus;
+    const map = new Map();
+    const bus = {
+      on(name, fn) { if (typeof fn !== 'function') return () => {}; (map.get(name) || map.set(name, new Set()).get(name)).add(fn); return () => map.get(name)?.delete(fn); },
+      emit(name, d) { for (const fn of [...(map.get(name) || [])]) { try { fn(d); } catch (e) { console.error('NPC clothes:', e); } } return 0; }};
+    bus.on('item:try', d => ocatWear(d?.id));
+    bus.on('error', d => console.error('NPC clothes:', d));
+    return (OCAT.bus = bus);
+  }
+  function ocatCtx() {
+    return {
+      bus: ocatBus(), esc, t: T,
+      // a stylesheet of ui/wardrobe/ by file name, added once (the same link the new Wardrobe uses, so neither doubles it)
+      css: name => { if (!/^[a-z0-9-]+\.css$/.test(name) || typeof document === 'undefined') return;
+        if (!document.querySelector(`link[data-wdx-css="${name}"]`)) document.head.insertAdjacentHTML('beforeend', `<link rel="stylesheet" href="wardrobe/${name}${m3dVer()}" data-wdx-css="${name}">`); },
+      host: {who: () => (S.wd.who === 'jason' ? 'jason' : 'lucia'), models3d: () => { m3dRenew(); return S.models3d || null; }, loadModels3d: () => m3dLoad()},
+      // the page's own garment thumbnails (w3eThumb, the same the picker draws), as browse-other expects ({url})
+      data: {thumb: (id, who) => { const u = w3eThumb(who, id); return u ? {url: u} : null; }}};
+  }
+  // wear a catalogue piece: the editor's own force path (oeAddHash), onto the outfit slot being edited, for the
+  // character being dressed. The catalogue only shows while an outfit slot is picked, so sel is a real slot here.
+  async function ocatWear(id) {
+    if (!/^[0-9a-f]{8}$/.test(String(id || ''))) return;
+    const s = slotOf(S.slot); if (!s) return;
+    const who = S.wd.who, f = s.file, sel = OE.sel[f]?.[who];
+    if (!sel || sel === 'current') { toast(T('Pick one of your outfits above, then add an NPC piece to it.')); return; }
+    await oeAddHash(s, who, sel, id);
+  }
+  function ocatMount() {
+    const ph = main.querySelector('[data-oe-npc-host]');
+    if (!ph) { ocatClose(); return; }
+    if (!OCAT.root) { OCAT.root = document.createElement('div'); OCAT.root.className = 'w3e-npc-root'; }
+    if (OCAT.root.parentNode !== ph) ph.append(OCAT.root);
+    if (OCAT.inst) { OCAT.inst.refresh?.(); return; }
+    if (OCAT.run) { OCAT.again = true; return; }
+    const root = OCAT.root;
+    OCAT.again = false;
+    OCAT.run = import('./wardrobe/browse-other.js' + m3dVer())
+      .then(m => { if (OCAT.root !== root) return null; const inst = m.create(ocatCtx()); inst.mount(root); return Promise.resolve(inst.activate?.()).then(() => inst); })
+      .then(inst => { if (!inst) return; if (OCAT.root === root) { OCAT.inst = inst; if (OCAT.again) { OCAT.again = false; inst.refresh?.(); } } else inst.dispose?.(); })
+      .catch(e => { console.error('NPC clothes:', e); })
+      .finally(() => { OCAT.run = null; });
+  }
+  function ocatClose() {
+    try { OCAT.inst?.dispose?.(); } catch (e) { console.error('NPC clothes:', e); }
+    OCAT.root?.remove();
+    OCAT.root = null; OCAT.inst = null;
+  }
+
   // ---- The Wardrobe's 3D outfit view (Outfit editor, Saved outfits): Lucia or Jason, from the Save Garage assets,
   // wearing what the preview lists, kept in step with every change (a piece added, removed or swapped, Take off and
   // Keep on). One live view at a time: its element (and WebGL context) moves into whichever preview the page drew last
@@ -7585,7 +7654,7 @@
   // itself after each change, and its findings show on the pieces and above Save edits to this save. With no 3D models (or no
   // WebGL) the same layout shows the outfit's picture and the item catalogue's clothes.
   const W3E = {cat: 'all', sub: 'all', q: '', limit: 36, sheet: false, adv: false, open: new Set(), order: null, top: null, typed: false, layer: null, code: '',
-    fav: false, favBk: false, favText: ''};   // typed: a search was just typed (w3ePicker may go to Everything); fav: only the favourites
+    fav: false, favBk: false, favText: '', npc: false};   // typed: a search was just typed (w3ePicker may go to Everything); fav: only the favourites; npc: the NPC clothes catalogue is open in the picker
   // the picker remembers its category and search for the session (the page loads again after an update, say), and its
   // place in the list while the same list shows (W3E.top: {list, y}, kept as it scrolls)
   const W3E_KEY = 'sg-w3e-picker';
@@ -8233,9 +8302,17 @@
       <label class="w3e-favpaste"><span>Paste favourites here</span><textarea class="in" rows="2" spellcheck="false" data-w3e="favtext" data-no-i18n>${esc(W3E.favText)}</textarea></label>
       <div class="w3e-adv-row"><button type="button" class="btn small" data-act="w3e-fav-import">${ic('upload')}<span>Import favourites</span></button></div></details>` : '';
     const undo = !readOnly && (OE.hist[slotOf(S.slot)?.file] || []).length;
+    // NPC clothes (npcclothesoe-166): a source toggle like the new Wardrobe's (Your wardrobe | NPC clothes), only while
+    // an outfit slot is being edited; when NPC clothes is chosen, browse-other.js is mounted into the host below in
+    // place of the normal picker (ocatMount)
+    const showNpc = W3E.npc && !readOnly;
+    const srcToggle = !readOnly ? `<div class="w3e-src" role="group" aria-label="${esc(T('What to browse'))}">
+      <button type="button" class="w3e-srcb${showNpc ? '' : ' is-on'}" data-act="w3e-src" data-k="wardrobe" aria-pressed="${!showNpc}">${ic('hanger')}<span>Your wardrobe</span></button>
+      <button type="button" class="w3e-srcb${showNpc ? ' is-on' : ''}" data-act="w3e-src" data-k="other" aria-pressed="${showNpc}">${ic('bag')}<span>NPC clothes</span></button></div>` : '';
     return `<section class="w3e-picker${W3E.sheet ? ' is-open' : ''}" id="w3e-picker" aria-labelledby="w3e-pick-h" data-keep="${esc(who)}" data-list="${esc(listKey)}">
       <button type="button" class="w3e-sheetb" data-act="w3e-sheet" aria-expanded="${W3E.sheet}" aria-controls="w3e-picker-body">${ic(W3E.sheet ? 'chevron-down' : 'plus')}<span>${esc(T(W3E.sheet ? 'Close the clothes' : 'Add clothes'))}</span></button>
       <div class="w3e-picker-body" id="w3e-picker-body">
+      ${srcToggle}${showNpc ? `<div class="w3e-npc wdx" data-oe-npc-host></div>` : ''}${showNpc ? '' : `
       <div class="w3e-sec-h"><h4 class="w3e-h" id="w3e-pick-h">Add clothes</h4><span class="w3e-count" role="status">${esc(words.length ? (nItems === 1 ? '1 match' : `${nf.format(nItems)} matches`) : nItems === 1 ? '1 item' : `${nf.format(nItems)} items`)}</span>
         <button type="button" class="btn small quiet w3e-pick-undo" data-act="oe-undo" ${undo ? '' : 'disabled'} title="${esc(T('Undo the last change'))}">${ic('restore')}<span>Undo</span></button></div>
       <search class="finder w3e-search"><span class="search">${ic('search')}<input type="search" class="in" data-w3e="q" aria-label="${esc(T('Search clothes'))}" aria-describedby="w3e-search-help" placeholder="${esc(T('Search clothes, like “bunny” or “boots”'))}" value="${esc(W3E.q)}" autocomplete="off" spellcheck="false" enterkeyhint="search"></span>
@@ -8249,7 +8326,7 @@
       ${words.length ? wlHtml(slotOf(S.slot), who, W3E.q) : ''}
       ${skel || (shown.length ? `<ul class="w3e-tiles" aria-label="${esc(T('Clothes'))}">${shown.map((k, i) => (i === firstPart ? `<li class="gg3-part" role="presentation"><span>${esc(T(firstPart ? 'Close matches: not every word matches' : 'Nothing matches every word. Close matches:'))}</span></li>` : '') + tile(k)).join('')}</ul>` : empty)}
       ${tiles.length > shown.length ? `<div class="more"><button class="btn small" data-act="w3e-more">${esc(`Show more (${nf.format(nLeft)} left)`)}</button></div>` : ''}
-      ${favBk}
+      ${favBk}`}
       </div></section>`;
   }
   // the whole editor
@@ -8292,6 +8369,10 @@
     else if (a === 'w3e-sheet') {
       W3E.sheet = !W3E.sheet; wdRender(true);
       (W3E.sheet ? $('[data-w3e="q"]') : $('[data-act="w3e-sheet"]'))?.focus({preventScroll: true}); return;
+    }
+    else if (a === 'w3e-src') {                  // Your wardrobe | NPC clothes: show the normal picker or the NPC clothes catalogue
+      W3E.npc = k === 'other'; wdRender(true);
+      $(`.w3e-picker [data-act="w3e-src"][data-k="${CSS.escape(k || '')}"]`)?.focus({preventScroll: true}); return;
     }
     wdRender(true);
     if (a === 'w3e-cat' || a === 'w3e-sub') w3eToList();
@@ -8923,11 +9004,28 @@
       ${on.map(([, , warn]) => `<div class="callout danger">${warn()}</div>`).join('')}${sbNote(s.file)}</div>`);
   }
   // 1.58.0 (storyblock.py): what the bulk buttons leave out for the story, said before they are used
+  // 1.66.0 (Discord: keisari22, hhhgrd, y4m33n04, aviolest, gh05tt, _nayyysss, d4rkxcha0s, 7m95, 8+ reports): the Bird
+  // in the Hand soft lock (its wardrobe in Giorgio's penthouse shows empty, so Lucia can't change or leave the room) is
+  // the worst and most reported, so Unlock all clothing carries its own plain warning, named, shown until the save is
+  // known to be past that mission. The bulk adds already leave its clothes out while it's pending (storyblock.py); this
+  // also covers "Include story items" on, an edit made on an older version, and a save whose story progress can't be
+  // read (sb.known false), where the leave-out can't apply. The way out (Completion, Experiments, Stuck story missions)
+  // and the dynamic story list live below in sbNote's info callout.
+  function sbBirdWarn(file) {
+    const sb = sbOf(file);
+    const bird = ((sb && sb.missions) || []).find(m => m.id === 'bird');
+    if (sb && sb.known && bird && bird.done) return '';   // the save is past Bird in the Hand: nothing to warn about
+    return `<div class="callout warn sb-bird" role="note">
+        <p>${esc('Chapter 5 “Bird in the Hand” (the wardrobe in Giorgio’s penthouse) can get stuck if you already own its clothes: the wardrobe there shows empty, so you can’t change clothes or leave the room.')}</p>
+        <p>${esc('Unlocking all clothing before that mission is the usual cause, above all with “Include story items” on. It is best to unlock everything after the story; if you are on or near that mission, hold off, or play it first.')}</p>
+        <p class="note">${esc('Already stuck there? Completion, Experiments, Stuck story missions takes its clothes out again and resets them, as the game had before the mission. Then play Bird in the Hand again from its start.')}</p></div>`;
+  }
   function sbNote(file) {
     const sb = sbOf(file);
-    if (sb && sb.known && !sbLeft(file).length) return sbShopNote(file, true);
+    const bird = sbBirdWarn(file);
+    if (sb && sb.known && !sbLeft(file).length) return bird + sbShopNote(file, true);
     const left = sbLeft(file);
-    return sbShopNote(file, true) + `<div class="callout info sb-note" role="note">${left.length ? `<p><span>${esc('Story missions not finished yet in this save:')}</span> <span data-no-i18n>${esc(left.map(m => m.title).join(', '))}</span></p>
+    return bird + sbShopNote(file, true) + `<div class="callout info sb-note" role="note">${left.length ? `<p><span>${esc('Story missions not finished yet in this save:')}</span> <span data-no-i18n>${esc(left.map(m => m.title).join(', '))}</span></p>
         <p>${esc('The bulk buttons leave out the clothes and guns these missions still give or sell, so a mission doesn’t get stuck on an item you already own. Pick one on its own if you want it now.')}</p>` : ''}
         <p>${esc('Adding everything can block story missions. It is best done after finishing the story.')}</p>
         <p class="note">${esc('Already stuck in a mission? Completion, Experiments, Stuck story missions takes its items out again.')}</p></div>`;
@@ -13699,6 +13797,16 @@
     // fires (bad_state, not_compatible, not_shown on Xbox, hides_outfit, garment_dropped), so an impossible write is
     // still refused, switch or not. A known catalogue piece is added as before, without flipping the slot's switch.
     const force = !!tr || !!np || (!known.name && !st), allowed = force || !!t.allowUnwritten;
+    // forcelocalscope-166: a body/skin, body-hair, legs-that-are-skin or full-outfit NPC piece carries its own body
+    // skin and would reset the character's face and torso (a full-ped garment overrides the rendered ped), so it is NOT
+    // forced by default like ordinary clothing: a forced one needs this outfit slot's Experimental "allow pieces the
+    // game hasn't given" switch on first (mirrors ui/wardrobe/browse-other.js skinOrFull). An owned or addable full-body
+    // piece (not forced) is unaffected. Classified from the 3D manifest item (its body/kind flag and raw slot word).
+    const m3it = w3dItem(who, id), m3slot = String(m3it?.slot || '');
+    if (force && !t.allowUnwritten && (m3it?.body === true || m3slot === 'full' || /^body/i.test(m3slot))) {
+      toast(T('A body, skin or full-outfit piece can reset the character’s face and body. Turn on “Allow pieces the game hasn’t given” (Experimental) for this outfit first.'));
+      return;
+    }
     oeSet(s.file, who, slot, {...t, kits: [...t.kits, [id, state]], ...(force ? {allowUnwritten: true} : {})});
     const maskTip = oeHeads(s.file).has(id) ? HEAD_TIP : oeMasks(s.file).has(id) ? MASK_TIP : '';   // 1.55.0: the car trunk tip; 1.61.0: HEAD_TIP
     const maskLine = maskTip ? ' ' + T(maskTip) : '';

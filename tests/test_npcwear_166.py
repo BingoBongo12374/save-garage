@@ -69,8 +69,10 @@ class Apply(unittest.TestCase):
     def test_read_offers_per_character(self):
         r = W.read(self.lb)
         self.assertTrue(r['lucia']['on'])
-        self.assertEqual({o['hash'] for o in r['lucia']['offer']}, {'10591fb9', 'd59862c3'})
-        self.assertEqual({o['hash'] for o in r['jason']['offer']}, {'c3eec7e4'})
+        self.assertEqual({o['hash'] for o in r['lucia']['offer']},
+                         {'10591fb9', 'd59862c3', 'feaf853e', 'a1f5ca2e', 'cb5ba5db', '4d64dcd4'})
+        self.assertEqual({o['hash'] for o in r['jason']['offer']},
+                         {'c3eec7e4', 'f3b237ff', '9a02f875', '9f6df893', '63bdda43'})
 
     def test_wear_chain_on_lucia(self):
         before = _worn(self.lb, 'lucia')

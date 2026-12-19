@@ -62,6 +62,16 @@ PIECES = {
     'c3eec7e4': {'who': 'jason', 'label': 'Chrome Hearts pants'},
     '10591fb9': {'who': 'lucia', 'label': 'Roxy Gold chain'},
     'd59862c3': {'who': 'lucia', 'label': 'Bae-Luxe chain'},
+    # 1.66.0 (chainrender): the reported NPC chains/necklaces/bracelets whose render-cache entry the generator builds and
+    # whose body fit is a player's (mr1 Jason, fr1 Lucia). See charlooks.NPC_WEAR_KITS for the ones left out and why.
+    'f3b237ff': {'who': 'jason', 'label': 'Kodak’s bracelet'},
+    '9a02f875': {'who': 'jason', 'label': 'S4S chain'},
+    '9f6df893': {'who': 'jason', 'label': 'Boobie Ike’s chain'},
+    '63bdda43': {'who': 'jason', 'label': 'Gold chain'},
+    'feaf853e': {'who': 'lucia', 'label': 'Sexyy Red’s chain'},
+    'a1f5ca2e': {'who': 'lucia', 'label': 'Roxy Silver chain'},
+    'cb5ba5db': {'who': 'lucia', 'label': 'Lucia’s pendant chain'},
+    '4d64dcd4': {'who': 'lucia', 'label': 'Police officer badge'},
 }
 
 assert set(PIECES) == set(L.NPC_WEAR_KITS), 'npcwear PIECES must match charlooks.NPC_WEAR_KITS'

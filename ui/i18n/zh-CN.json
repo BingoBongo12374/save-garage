@@ -10641,5 +10641,13 @@
 "Your PS5": "你的 PS5",
 "Handling the save: {0}": "正在处理存档：{0}",
 "This save can’t have Jason’s Key Lento house restored: it has no property storage, or no estate entry for the house, so it isn’t a story save Save Garage can restore it in.": "This save can’t have Jason’s Key Lento house restored: it has no property storage, or no estate entry for the house, so it isn’t a story save Save Garage can restore it in.",
-"Use this save on an Xbox, VIctory, Whiplash or VODKA": "在 Xbox、VIctory、Whiplash 或 VODKA 上使用这个存档"
+"Use this save on an Xbox, VIctory, Whiplash or VODKA": "在 Xbox、VIctory、Whiplash 或 VODKA 上使用这个存档",
+"Pick one of your outfits above, then add an NPC piece to it.": "Pick one of your outfits above, then add an NPC piece to it.",
+"A body, skin or full-outfit piece can reset the character’s face and body. Turn on “Allow pieces the game hasn’t given” (Experimental) for this outfit first.": "身体、皮肤或整套服装部件可能会重置角色的脸部和身体。请先为这套服装开启“允许游戏未给过的衣物”（实验性）。",
+"Don’t delete your only copy of this save unless you are sure you can send the edited one back.": "除非你确定能把编辑后的存档发回去，否则不要删除这个存档的唯一副本。",
+"The free transfer through GarlicSaves can be busy and slow right now, so sending back may not be straight away. Keep a backup of your current save first, for example to PS Plus cloud, as well as the original Save Garage keeps on this computer.": "通过 GarlicSaves 的免费传输现在可能很忙、很慢，所以发回去可能不是立刻完成。请先为你当前的存档做一份备份，例如备份到 PS Plus 云，除了 Save Garage 在这台电脑上保留的原始存档之外。",
+"To avoid waiting on GarlicSaves’ free queue, turn on “Use the Save Garage pool for transfer keys” under Advanced options on the Sign in step. It sends only the pairing handshake to community volunteers’ PS5s, not your save.": "为避免在 GarlicSaves 的免费排队中等待，请在登录步骤的高级选项中打开“使用 Save Garage 池获取传输密钥”。只会向社区志愿者的 PS5 发送配对握手，而不会发送你的存档。",
+"Chapter 5 “Bird in the Hand” (the wardrobe in Giorgio’s penthouse) can get stuck if you already own its clothes: the wardrobe there shows empty, so you can’t change clothes or leave the room.": "第5章“Bird in the Hand”（Giorgio 顶层公寓里的衣柜）如果你已经拥有它的衣服，就可能卡住：那里的衣柜显示为空，于是你无法换装，也无法离开房间。",
+"Unlocking all clothing before that mission is the usual cause, above all with “Include story items” on. It is best to unlock everything after the story; if you are on or near that mission, hold off, or play it first.": "在该任务之前解锁全部服装是常见原因，尤其是在开启“包含剧情物品”时。最好在通关剧情后再解锁全部；如果你正处于该任务或临近它，请先暂缓，或先把它打完。",
+"Already stuck there? Completion, Experiments, Stuck story missions takes its clothes out again and resets them, as the game had before the mission. Then play Bird in the Hand again from its start.": "已经卡在那里了？完成度、实验性项目、卡住的剧情任务会再次移除它的衣服并将其重置，恢复到游戏在该任务之前的状态。然后从头重新游玩 Bird in the Hand。"
 }

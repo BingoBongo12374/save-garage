@@ -492,14 +492,34 @@ export function create(ctx = {}) {
     switch (a.type) {
       case 'wear': {
         if (!HEX8.test(a.id || '')) return false;
-        // forceunlock-165: a.force (from the NPC clothes "Add any item" / try-on flow) turns on the outfit's
-        // allowUnwritten by default, so a piece the game hasn't given this character is written as 'unwritten_garment'
-        // without first turning on the Experimental switch. The engine's validity gates (bad_state, not_compatible,
-        // not_shown on Xbox, hides_outfit, garment_dropped) still refuse an impossible write; only the UX gate is gone.
-        const force = a.force ? {allowUnwritten: true} : {};
+        // forceunlock-165: a.force (from the NPC clothes "Add any item" / try-on flow) lets a piece the game hasn't
+        // given this character be written as 'unwritten_garment' without first turning on the Experimental switch. The
+        // engine's validity gates (bad_state, not_compatible, not_shown on Xbox, hides_outfit, garment_dropped) still
+        // refuse an impossible write; only the UX gate is gone.
+        // forcelocalscope-166: two scopes on that default force. (1) A body/skin, body-hair, legs-that-are-skin or full
+        // outfit piece (a.skin) carries its own body skin and resets the character's face and torso, so it is NOT forced
+        // by default like ordinary clothing: it still needs the outfit's Experimental switch (o.allowUnwritten) on first.
+        // (2) The switch is turned on only when the forced piece actually needs it (an unverified / unowned / NPC piece),
+        // not for every NPC-clothes tile (a plain catalogue piece reached through NPC clothes no longer flips the whole
+        // outfit's switch). The engine's allowUnwritten is per outfit slot, so it stays the outfit's one flag.
         const st = HEX8.test(a.state || '') ? a.state : null;
+        // the forced piece needs the slot's allowUnwritten only when it is NOT a plain game-given / addable catalogue
+        // piece: a try-on or NPC piece, an unverified or unowned piece, or one nothing here knows (estimate's codes,
+        // mirroring app.js oeAddHash's `!!tr || !!np || (!known.name && !st)`). A safe or addable piece reached through
+        // NPC clothes keeps the switch as it was, so it no longer flips the whole outfit's allowUnwritten.
+        const est = a.force ? estimate(a.id, w, o) : null;
+        const needsAllow = !!est && (est.s === 'unknown'
+          || ['try_on', 'unverified_garment', 'unowned_garment', 'unwritten_garment'].includes(est.code));
+        // a body/skin, body-hair, legs-that-are-skin or full-outfit piece that would be FORCED (needsAllow) is soft-
+        // blocked until the outfit's Experimental switch is on: it carries its own body skin and resets the face/torso.
+        // An owned or addable full-body piece (a dress the game gave this character) is not forced, so it is not blocked.
+        if (needsAllow && a.skin && !o.allowUnwritten) {
+          bus?.emit('toast', {text: 'A body, skin or full-outfit piece can reset the character’s face and body. Turn on “Allow pieces the game hasn’t given” (Experimental) for this outfit first.', kind: 'error'});
+          return false;
+        }
+        const force = needsAllow ? {allowUnwritten: true} : {};
         if (has(a.id)) {                                                  // worn already: only a new way of wearing it
-          if (!st || ps.find(p => p.id === a.id).state === st) { if (a.force && !o.allowUnwritten) { next = {...o, ...force}; label = 'Changed an option'; break; } return false; }
+          if (!st || ps.find(p => p.id === a.id).state === st) { if (needsAllow && !o.allowUnwritten) { next = {...o, ...force}; label = 'Changed an option'; break; } return false; }
           next = {...o, ...force, pieces: one(a.id, () => ({state: st}))}; label = 'Changed how it’s worn';
           break;
         }
@@ -984,7 +1004,7 @@ export function create(ctx = {}) {
     }
     if (bus) {
       // a tile already worn takes it off (Browse's one click either way, 1.60.0: item:try with off)
-      offs.push(bus.on('item:try', d => apply(d?.off ? {type: 'remove', id: d?.id, who: d?.who} : {type: 'wear', id: d?.id, who: d?.who, state: d?.state, force: d?.force})));
+      offs.push(bus.on('item:try', d => apply(d?.off ? {type: 'remove', id: d?.id, who: d?.who} : {type: 'wear', id: d?.id, who: d?.who, state: d?.state, force: d?.force, skin: d?.skin})));
       offs.push(bus.on('look:wear', d => apply({type: 'load', outfit: d?.look?.outfit, who: d?.look?.who})));
       offs.push(bus.on('write:request', d => { stage(d?.who); }));
       offs.push(bus.on('viewer:pick', d => { if (HEX8.test(d?.id || '') && now().pieces.some(p => p.id === d.id)) { store.set({selected: d.id}); bus.emit('item:select', {id: d.id}); } }));

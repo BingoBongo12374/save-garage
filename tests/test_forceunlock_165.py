@@ -122,7 +122,13 @@ class WardrobeOtherClothing(unittest.TestCase):
         self.assertIn("emit('item:try'", OTHER)
         self.assertIn('force: true', OTHER)                                         # browse-other asks the builder to force
         self.assertIn('force: d?.force', BUILDER)                                   # the builder reads it off item:try
-        self.assertIn('a.force ? {allowUnwritten: true} : {}', BUILDER)             # and turns on allowUnwritten by default
+        # forcelocalscope-166: the builder no longer flips the whole outfit's switch on every forced tile. It turns on
+        # allowUnwritten only when the forced piece actually needs it (an unverified / unowned / NPC piece), mirroring
+        # ui/app.js oeAddHash; a plain catalogue piece reached through NPC clothes no longer flips the switch.
+        self.assertIn('skin: d?.skin', BUILDER)                                     # the builder reads the skin/full flag too
+        self.assertIn('const est = a.force ? estimate(a.id, w, o) : null', BUILDER)
+        self.assertIn("['try_on', 'unverified_garment', 'unowned_garment', 'unwritten_garment'].includes(est.code)", BUILDER)
+        self.assertIn('const force = needsAllow ? {allowUnwritten: true} : {}', BUILDER)
 
     def test_big_red_warning_present_and_uses_the_red_token(self):
         # the wardrobe contract forbids non-wdx- classes, so this surface uses a wdx- class styled with the project's
@@ -135,12 +141,44 @@ class WardrobeOtherClothing(unittest.TestCase):
         self.assertIn('var(--sg-sign-red)', OTHER_CSS)
 
 
+class SkinOrFullBehindExperimental(unittest.TestCase):
+    """forcelocalscope-166: a body/skin, body-hair, legs-that-are-skin or "Full outfits" NPC piece is NOT forced by
+    default like ordinary clothing (it carries its own body skin and resets the character's face and torso). It is
+    soft-blocked until the outfit's Experimental "allow pieces the game hasn't given" switch is on. Both force surfaces
+    gate it: the new Wardrobe (browse-other.js classifies and passes skin; builder.js refuses) and the classic Outfit
+    editor (app.js oeAddHash re-classifies from the 3D manifest). Source-level pins; the engine is untouched."""
+
+    def test_browse_other_classifies_body_and_full(self):
+        self.assertIn('export function skinOrFull', OTHER)
+        self.assertIn("slot === 'full'", OTHER)
+        self.assertIn('item.body === true', OTHER)
+        self.assertIn('/^body/i.test(slot)', OTHER)
+        self.assertIn('skin: skinFull(id, w)', OTHER)                               # passed to the builder on item:try
+        self.assertIn('body: g.body === true', OTHER)                              # catalogFrom carries the body/kind flag
+
+    def test_builder_refuses_skin_or_full_without_the_switch(self):
+        self.assertIn('needsAllow && a.skin && !o.allowUnwritten', BUILDER)
+
+    def test_classic_editor_refuses_skin_or_full_without_the_switch(self):
+        self.assertIn("m3slot === 'full' || /^body/i.test(m3slot)", APP)
+        self.assertIn('!t.allowUnwritten', APP)
+
+    def test_clothing_still_forces_by_default_both_surfaces(self):
+        # ordinary clothing keeps the easy default: browse-other still emits force:true, and oeAddHash's force stays
+        self.assertIn('force: true', OTHER)
+        self.assertIn('const force = !!tr || !!np || (!known.name && !st)', APP)
+
+
 class Words(unittest.TestCase):
+    SKIN_WARN = ('A body, skin or full-outfit piece can reset the character’s face and body. Turn on '
+                 '“Allow pieces the game hasn’t given” (Experimental) for this outfit first.')
+
     def test_warning_strings_in_every_language_no_dashes(self):
-        for s in (WARN_HEAD, WARN_BODY):
+        for s in (WARN_HEAD, WARN_BODY, self.SKIN_WARN):
             for lang, d in LANGS.items():
                 with self.subTest(lang=lang, s=s[:24]):
                     self.assertIn(s, d)
+                    self.assertNotEqual(d[s], s, 'translated, not left in English')
                     for ch in ('—', '–'):
                         self.assertNotIn(ch, d[s])
 

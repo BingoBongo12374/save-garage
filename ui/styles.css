@@ -1721,6 +1721,19 @@ button.w3e-wpic { cursor: pointer; }
 .w3e-empty-acts { display: flex; flex-wrap: wrap; gap: .4rem; }
 .w3e-empty-acts:empty { display: none; }
 .w3e-sheetb { display: none; }
+/* NPC clothes (npcclothesoe-166): the source toggle at the top of the picker, and the host the browse-other catalogue
+   is mounted into. The catalogue's own look comes from ui/wardrobe/browse-other.css, scoped under .wdx (the host root
+   carries .wdx), so only a bounded height and a flex column are needed here for its windowed grid to scroll. */
+.w3e-src { display: flex; gap: 2px; padding: 3px; margin-bottom: .2rem; border: 1px solid var(--sg-line-1); border-radius: var(--sg-radius-md); background: var(--sg-surface-2); }
+.w3e-srcb { flex: 1 1 0; display: inline-flex; align-items: center; justify-content: center; gap: .4rem; min-height: 2.4rem; border: 0; border-radius: var(--sg-radius-sm); background: transparent; color: var(--sg-text-2); font: inherit; font-weight: 650; cursor: pointer; }
+.w3e-srcb .icon { width: 1.05em; height: 1.05em; }
+.w3e-srcb.is-on { background: var(--sg-surface-1); color: var(--sg-text-1); box-shadow: var(--sg-elev-1); }
+.w3e-srcb:focus-visible { outline: 2px solid var(--sg-accent-solid); outline-offset: 2px; }
+/* higher specificity than shell.css's .wdx base rule, which may be loaded if the new Wardrobe preview was opened this
+   session and would otherwise override display on the .wdx-tagged host */
+.w3e-picker-body .w3e-npc { display: flex; min-block-size: 20rem; block-size: min(66vh, 36rem); }
+.w3e-npc .w3e-npc-root { display: flex; flex: 1 1 auto; min-block-size: 0; min-inline-size: 0; }
+@media (forced-colors: active) { .w3e-srcb.is-on { outline: 2px solid Highlight; outline-offset: -2px; } }
 .w3e-search .search { width: 100%; }
 .w3e-cats { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 5.3rem), 1fr)); gap: .4rem; }
 .w3e-catb { position: relative; display: grid; justify-items: center; align-content: center; gap: .3rem; min-height: 4.2rem; padding: .5rem .3rem;

@@ -10638,5 +10638,13 @@
 "Your PS5": "自分のPS5",
 "Handling the save: {0}": "セーブを処理中: {0}",
 "This save can’t have Jason’s Key Lento house restored: it has no property storage, or no estate entry for the house, so it isn’t a story save Save Garage can restore it in.": "This save can’t have Jason’s Key Lento house restored: it has no property storage, or no estate entry for the house, so it isn’t a story save Save Garage can restore it in.",
-"Use this save on an Xbox, VIctory, Whiplash or VODKA": "このセーブデータをXbox、VIctory、Whiplash、VODKAで使う"
+"Use this save on an Xbox, VIctory, Whiplash or VODKA": "このセーブデータをXbox、VIctory、Whiplash、VODKAで使う",
+"Pick one of your outfits above, then add an NPC piece to it.": "Pick one of your outfits above, then add an NPC piece to it.",
+"A body, skin or full-outfit piece can reset the character’s face and body. Turn on “Allow pieces the game hasn’t given” (Experimental) for this outfit first.": "身体・肌・全身の衣装のアイテムは、キャラクターの顔や身体をリセットすることがあります。先にこの衣装で「ゲームが与えていないアイテムを許可する」（試験的）をオンにしてください。",
+"Don’t delete your only copy of this save unless you are sure you can send the edited one back.": "編集したものを送り返せると確信できないかぎり、このセーブデータの唯一のコピーを削除しないでください。",
+"The free transfer through GarlicSaves can be busy and slow right now, so sending back may not be straight away. Keep a backup of your current save first, for example to PS Plus cloud, as well as the original Save Garage keeps on this computer.": "GarlicSaves 経由の無料転送は今、混雑して遅くなっていることがあるため、送り返しがすぐに終わらない場合があります。まず現在のセーブデータのバックアップを、たとえば PS Plus クラウドに取ってください。Save Garage がこのコンピューターに保持している元のデータに加えてです。",
+"To avoid waiting on GarlicSaves’ free queue, turn on “Use the Save Garage pool for transfer keys” under Advanced options on the Sign in step. It sends only the pairing handshake to community volunteers’ PS5s, not your save.": "GarlicSaves の無料の順番待ちを避けるには、サインインの手順の詳細オプションで“転送キーに Save Garage プールを使う”をオンにしてください。コミュニティのボランティアの PS5 に送られるのはペアリングのハンドシェイクだけで、セーブデータは送られません。",
+"Chapter 5 “Bird in the Hand” (the wardrobe in Giorgio’s penthouse) can get stuck if you already own its clothes: the wardrobe there shows empty, so you can’t change clothes or leave the room.": "チャプター5の“Bird in the Hand”（Giorgio のペントハウスのワードローブ）は、その服をすでに持っていると詰まることがあります。そこのワードローブが空で表示され、着替えも部屋から出ることもできなくなります。",
+"Unlocking all clothing before that mission is the usual cause, above all with “Include story items” on. It is best to unlock everything after the story; if you are on or near that mission, hold off, or play it first.": "そのミッションの前にすべての服を解放することが主な原因で、特に“ストーリーアイテムを含める”をオンにしているときです。すべての解放はストーリーの後にするのがおすすめです。そのミッションにいる、または近いときは、見送るか、先にプレイしてください。",
+"Already stuck there? Completion, Experiments, Stuck story missions takes its clothes out again and resets them, as the game had before the mission. Then play Bird in the Hand again from its start.": "すでにそこで詰まっていますか？達成率、実験的な項目、進まないストーリーミッションで、その服を再び取り除き、ミッション前にゲームが持っていた状態に戻せます。そのあと Bird in the Hand を最初からやり直してください。"
 }

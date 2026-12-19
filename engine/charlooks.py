@@ -790,7 +790,22 @@ PIECE_KITS = frozenset(k for d in list(LOOK_PIECES.values()) + list(RECIPE_PIECE
 # Whether a worn NPC garment with its cache entry actually draws on a retail console is UNPROVEN here (one console A/B
 # per piece is the remaining gate); npcwear is gated Experimental and can only ever place an entry into an empty render-
 # cache slot (it never moves or overwrites a save's own entries), so it cannot corrupt a save.
-NPC_WEAR_KITS = frozenset({'c3eec7e4', '10591fb9', 'd59862c3'})
+# 1.66.0 (chainrender; ~80+ Discord reports: NPC chains/necklaces/bracelets do not render when put on another ped unless
+# the save already carries their render-cache entry). The reported pieces whose entry gen_charlookscache.py builds from
+# the game's wardrobe records AND whose body fit is a player's (necklacechain/pendant/multi/festoon/bracelet _mr1_ for
+# Jason, _fr1_ for Lucia) are added here so they are in GEN_CACHE -> ALL_CACHE and npcwear can wear them: Kodak's
+# bracelet f3b237ff (mr1), the necklacependant_mr1_044 9a02f875 (S4S, labelled Raymond by one user; mr1), Sexyy Red's
+# feaf853e (fr1), Roxy Silver a1f5ca2e (cs_roxy_necklacefestoon_fr1_000), Boobie Ike's 9f6df893 (necklacechain_mr1_002),
+# cb5ba5db (necklacependant_fr1_005), the gold necklacemulti_mr1_000 63bdda43, and the badgepoliceofficer_fr1_001 top
+# 4d64dcd4 (reported as not rendering; a top, not a chain, but fr1 and buildable). Already present and not re-listed:
+# the Kodak chain 958612ae (LOOK_PIECES) and Niko's chain 708d30f7 (RECIPE_PIECES) are already in GEN_CACHE, and Roxy
+# Gold 10591fb9 / Bae-Luxe d59862c3 are already here. CANNOT be made to render by this method, so left out: a5431c7e
+# (the other "Raymond" hash: no f795e8ba record in the game data at all), and 2262edaf ("S4S alt": its record builds,
+# but the garment is necklacependant_mo1_000 on the NPC ped body mo1, not Jason's mr1 or Lucia's fr1, so its entry is
+# body-specific to an NPC and would not draw on a player character).
+NPC_WEAR_KITS = frozenset({'c3eec7e4', '10591fb9', 'd59862c3',
+                           'f3b237ff', '9a02f875', 'feaf853e', 'a1f5ca2e', '9f6df893', 'cb5ba5db', '63bdda43',
+                           '4d64dcd4'})
 # 1.66.0 (eyecolour, EXPERIMENTAL, NOT console tested in Save Garage): the eye-colour kits the "change eye colour"
 # feature (eyecolour.py) can swap a character's worn eye kit to. Eye colour is baked into the eye kit (its Drawable and
 # Albedo asset, not a tint), so changing colour means swapping the whole eye kit in the character's look records (the
